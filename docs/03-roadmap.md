@@ -72,16 +72,32 @@ publicar. Comprobado localmente con `npm run check` y
 | Header y Hero | Primera versión funcional completada; sujeta a rediseño | c41508c |
 | Servicios | Primera versión funcional completada; sujeta a rediseño | c052dc7 |
 | Destacados (Wis Barbers y Peninsula Constructora) | Primera versión funcional completada; capturas solo para revisión local | 5f041a5 |
-| Nosotros y Contacto | No iniciados; solo existen anclas provisionales | — |
+| Hardware y soluciones complementarias | Primera versión funcional completada; sujeta a rediseño | f6910d2 |
+| Nosotros | Primera versión funcional completada; sujeta a rediseño | 43b4f8d |
+| Contacto y Footer | Primera versión visual completada; integración de canales pendiente | c387090 |
+
+La primera versión de la estructura completa de la landing
+(Header, Hero, Servicios, Destacados, Hardware, Nosotros,
+Contacto y Footer) está implementada y no quedan secciones
+provisionales.
+
+La integración de contacto no está completada: no hay canales
+oficiales confirmados. content/contact.ts está vacío, por lo
+que Contacto y Footer no muestran correos, teléfonos, WhatsApp
+ni redes sociales, y no existe formulario. Un aviso de
+integración pendiente se muestra solo en desarrollo.
 
 ### 3.3. Pendiente
 
-- Nosotros, Contacto y Footer.
+- Integración de los canales oficiales de contacto en
+  content/contact.ts, una vez confirmados y autorizados.
 - Motion design avanzado (docs/06-motion.md): revelados al
   hacer scroll, revelado progresivo de capturas, transiciones
-  entre secciones e interacciones gráficas. Servicios y
-  Destacados solo incluyen transiciones básicas y marcan con
-  `data-reveal` los elementos preparados para esos efectos.
+  entre secciones e interacciones gráficas. Las secciones solo
+  incluyen transiciones básicas y marcan con `data-reveal` los
+  elementos preparados para esos efectos.
+- Sección de metodología: pendiente de aprobación
+  (docs/08-structure.md, sección 5).
 - Selector de temas.
 - Rediseño iterativo tras las pruebas en escritorio y móvil.
 - Autorización de publicación de las capturas: hasta
