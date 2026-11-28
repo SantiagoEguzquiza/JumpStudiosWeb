@@ -118,20 +118,26 @@ monotonía, diagramas pequeños, composiciones repetitivas e
 identidad insuficientemente diferenciada. Informe en
 design/review/visual-audit.md (bff819d).
 
-**Laboratorio de motion (2.5.2):** en curso.
+**Laboratorio de motion (2.5.2):** completado como laboratorio.
 
-- Ruta de desarrollo /motion-lab con tres conceptos (System
-  Assembly, From Input to Output e Interactive Blueprint) y
-  cinco microinteracciones independientes. En producción
-  devuelve 404.
-- Solo tecnología nativa (CSS 3D, SVG, `@property`,
-  `animation-timeline`, Web Animations API, Pointer Events);
-  no se instaló ninguna dependencia.
-- Prototipos, controles y mediciones documentados en
-  docs/06-motion.md, sección 10.
-- Pendiente: revisión del responsable en el navegador,
-  medición en dispositivos reales y elección del concepto del
-  Hero. La landing no se modificó.
+- Ruta de desarrollo /motion-lab con los conceptos A, B y C y
+  cinco microinteracciones. En producción devuelve 404.
+- Solo tecnología nativa; no se instaló ninguna dependencia.
+
+**Validación y refinamiento (2.5.3):** en curso.
+
+- Evaluación del responsable: C, el más impresionante; B, el
+  más adecuado. Selección provisional: B2 para el Hero, C para
+  Servicios y A como recurso secundario.
+- Variante B2 (Hero) con modalidad automática y por scroll, y
+  variante C2 con optimizaciones medidas por separado.
+- Validación en Firefox sobre un build de producción aislado:
+  rendimiento, ejecución prolongada, limpieza al desmontar,
+  pestaña oculta, movimiento reducido, contenido sin
+  JavaScript y teclado (docs/06-motion.md, sección 11).
+- Pendiente: pruebas en Chromium (no instalado), Safari (sin
+  entorno compatible) y móviles reales. La landing no se
+  modificó.
 
 ## 4. Decisiones del cierre del Sprint 1
 
