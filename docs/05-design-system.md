@@ -274,7 +274,19 @@ forma de incorporarlo se decidirá durante la implementación.
 
 ## 7. Logotipo
 
-- Utilizar los archivos SVG oficiales.
+- Utilizar los archivos SVG oficiales de public/assets/logos:
+
+| Archivo | Contenido | Fondo |
+| --- | --- | --- |
+| jump-logo-blanco.svg | Símbolo Green y texto White | Oscuro (Midnight, Black) |
+| jump-logo-negro.svg | Símbolo Green y texto Black | Claro (White) |
+| jump-isologo-verde.svg | Símbolo Green | Oscuro preferentemente |
+
+- El símbolo Green sobre White alcanza 2,4:1. Mientras no se
+  disponga del manual de identidad, el isologo independiente
+  se usa preferentemente sobre fondos oscuros.
+- Los PNG de la misma carpeta son copias rasterizadas; en la
+  web se prefieren los SVG.
 - Ancho mínimo orientativo del logotipo horizontal: 160 px.
 - Tamaño mínimo del símbolo independiente: 24 px.
 - Área de protección: 1/10 de la altura del logotipo.
@@ -283,8 +295,9 @@ forma de incorporarlo se decidirá durante la implementación.
 
 ## 8. Pendientes
 
-- Incorporar los SVG oficiales del logotipo y sus variantes
-  (no existen en el repositorio).
+- Incorporar el manual de identidad (no existe en el
+  repositorio) y confirmar con él el uso del isologo sobre
+  fondos claros.
 - Definir la superficie del contexto claro.
 - Validar breakpoints, márgenes, separaciones, IBM Plex Mono
   y Lucide durante la implementación.

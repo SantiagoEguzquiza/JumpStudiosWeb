@@ -2,6 +2,7 @@
 // landing: solo responde en desarrollo y en producción devuelve 404.
 // Eliminar la carpeta src/app/design-system antes de publicar la web.
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
@@ -74,6 +75,8 @@ const radii = ["--radius-none", "--radius-sm", "--radius-md"];
 function ContextDemo({ context }: { context: "dark" | "light" }) {
   const name = context === "dark" ? "oscuro" : "claro";
   const id = `contexto-${context}`;
+  // Variante blanca sobre fondo oscuro y negra sobre fondo claro.
+  const logoVariant = context === "dark" ? "blanco" : "negro";
 
   return (
     <Section context={context} aria-labelledby={id}>
@@ -85,6 +88,26 @@ function ContextDemo({ context }: { context: "dark" | "light" }) {
           intro="Los componentes son los mismos en ambos contextos; solo cambian las variables semánticas."
           className={styles.full}
         />
+
+        <div className={`${styles.block} ${styles.full}`}>
+          <h3 className={styles.blockTitle}>Logotipo</h3>
+          <div className={styles.logos}>
+            <Image
+              src={`/assets/logos/jump-logo-${logoVariant}.svg`}
+              alt="Jump Studios"
+              width={1372}
+              height={508}
+              className={styles.logo}
+            />
+            <Image
+              src="/assets/logos/jump-isologo-verde.svg"
+              alt="Isologo de Jump Studios"
+              width={950}
+              height={950}
+              className={styles.isologo}
+            />
+          </div>
+        </div>
 
         <div className={`${styles.block} ${styles.wide}`}>
           <h3 className={styles.blockTitle}>Tipografía</h3>
@@ -219,14 +242,6 @@ export default function DesignSystemPage() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className={`${styles.block} ${styles.narrow}`}>
-            <h2 className={styles.blockTitle}>Logotipos oficiales</h2>
-            <p className={styles.note}>
-              No disponibles en el repositorio (public/assets/logos). No se
-              muestran sustitutos.
-            </p>
           </div>
         </Container>
       </Section>

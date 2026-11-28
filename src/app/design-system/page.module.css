@@ -104,6 +104,24 @@
   color: var(--color-text-muted);
 }
 
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-48);
+}
+
+/* Por encima del ancho mínimo de 160 px del logotipo horizontal. */
+.logo {
+  width: 15rem;
+  height: auto;
+}
+
+.isologo {
+  width: var(--space-48);
+  height: auto;
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;

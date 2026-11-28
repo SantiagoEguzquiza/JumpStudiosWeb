@@ -131,8 +131,8 @@ Durante las pruebas y el rediseño se comprobará que:
 
 ## 9. Pendientes
 
-- Incorporar al repositorio el manual de identidad y los
-  logotipos oficiales en SVG (public/assets/logos está vacío).
+- Incorporar al repositorio el manual de identidad. Los
+  logotipos oficiales en SVG ya están en public/assets/logos.
 - Obtener capturas reales de Wis Barbers y
   Peninsula Constructora con autorización para su uso.
 - Definir el estilo concreto de los diagramas técnicos
