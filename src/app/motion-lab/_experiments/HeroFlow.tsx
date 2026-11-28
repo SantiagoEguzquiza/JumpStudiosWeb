@@ -419,7 +419,7 @@ export default function HeroFlow({ mode }: { mode: HeroFlowMode }) {
 
           <svg
             className={styles.svg}
-            viewBox="100 100 590 380"
+            viewBox="86 100 604 380"
             role="img"
             aria-label="Fragmentos dispersos de una necesidad se analizan, se ordenan en una estructura, se convierten en componentes conectados y terminan revelando la interfaz de una solución."
           >
