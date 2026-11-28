@@ -1,0 +1,4 @@
+# Documentación aprobada y archivos generados: no se reformatean.
+docs/
+*.md
+package-lock.json
