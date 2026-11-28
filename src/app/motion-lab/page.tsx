@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import LabToolbar from "./_components/LabToolbar";
+import Mountable from "./_components/Mountable";
 import Blueprint from "./_experiments/Blueprint";
 import InputOutput from "./_experiments/InputOutput";
 import SystemAssembly from "./_experiments/SystemAssembly";
@@ -58,7 +59,7 @@ function Experiment({
           ))}
         </ul>
       </header>
-      {children}
+      <Mountable>{children}</Mountable>
     </section>
   );
 }

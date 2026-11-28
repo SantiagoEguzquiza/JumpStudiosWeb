@@ -124,6 +124,11 @@
   margin-block-end: var(--space-48);
 }
 
+.mount {
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin: 0 auto var(--space-16);
+}
+
 /* Barra de control de cada experimento. */
 .controls {
   display: flex;
