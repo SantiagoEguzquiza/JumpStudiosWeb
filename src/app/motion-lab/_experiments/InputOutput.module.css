@@ -1,0 +1,129 @@
+.root {
+  display: grid;
+  gap: var(--space-32);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin: var(--space-32) auto 0;
+}
+
+/* Sin JavaScript los cuatro textos se leen como lista; con la línea de
+   tiempo activa se superponen y se muestran de uno en uno. */
+.captions {
+  display: grid;
+  gap: var(--space-16);
+  min-height: 7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.root[data-ready="true"] .caption {
+  grid-area: 1 / 1;
+}
+
+.caption {
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+}
+
+.captionIndex {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  color: var(--color-accent);
+}
+
+.captionTitle {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-heading);
+}
+
+.captionText {
+  font-size: var(--font-size-intro);
+  color: var(--color-text-muted);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  border-block: var(--border-width) solid var(--color-border);
+}
+
+.svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.grid {
+  fill: none;
+  stroke: var(--color-grid);
+}
+
+.terminal rect {
+  fill: none;
+  stroke: var(--color-text);
+}
+
+.terminal text {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  fill: var(--color-text-muted);
+}
+
+.terminal .resultBox {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+/* En móvil el texto del SVG sería ilegible: los rótulos HTML bastan. */
+@media (max-width: 767px) {
+  .terminal text {
+    display: none;
+  }
+}
+
+.flow,
+.mesh {
+  fill: none;
+  stroke-dasharray: 1;
+}
+
+.flow {
+  stroke: var(--color-accent);
+}
+
+.mesh {
+  stroke: var(--color-text-muted);
+}
+
+.point {
+  fill: var(--color-accent);
+}
+
+.signal {
+  fill: var(--color-text);
+  opacity: 0;
+}
+
+.block,
+.blockAccent {
+  fill: color-mix(in srgb, var(--color-text) 6%, transparent);
+  stroke: var(--color-text);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.blockAccent {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+@media (min-width: 1024px) {
+  .root {
+    grid-template-columns: minmax(16rem, 24rem) 1fr;
+    align-items: center;
+  }
+}

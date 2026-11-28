@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import LabToolbar from "./_components/LabToolbar";
+import InputOutput from "./_experiments/InputOutput";
 import SystemAssembly from "./_experiments/SystemAssembly";
 import styles from "./lab.module.css";
 
@@ -75,6 +76,9 @@ export default function MotionLabPage() {
             <li>
               <a href="#system-assembly">A · System Assembly</a>
             </li>
+            <li>
+              <a href="#input-output">B · From Input to Output</a>
+            </li>
           </ul>
         </nav>
         <LabToolbar />
@@ -94,6 +98,16 @@ export default function MotionLabPage() {
         ]}
       >
         <SystemAssembly />
+      </Experiment>
+
+      <Experiment
+        id="input-output"
+        index="Experimento B"
+        title="From Input to Output"
+        concept="Una necesidad sin forma se estructura, se conecta y toma forma de solución. El texto avanza sincronizado con la misma línea de tiempo."
+        tech={["SVG", "Web Animations API", "IntersectionObserver"]}
+      >
+        <InputOutput />
       </Experiment>
     </main>
   );
