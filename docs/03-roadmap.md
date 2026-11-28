@@ -1,9 +1,9 @@
 # Roadmap y seguimiento — Jump Studios
 
 **Proyecto:** JumpStudiosWeb
-**Versión del documento:** 1.2
+**Versión del documento:** 1.3
 **Fecha:** 28/11/2026
-**Etapa:** Cierre del Sprint 1
+**Etapa:** Sprint 2 en curso
 
 ## 1. Flujo acordado
 
@@ -36,14 +36,56 @@ probando la web.
 
 ## 3. Sprint 2 — Primera implementación funcional
 
-**Estado:** no iniciado.
+**Estado:** en curso.
 
-Alcance previsto: implementar una versión web funcional con
-el tema híbrido, según la estructura y el sistema de diseño
+Alcance: implementar una versión web funcional con el tema
+híbrido, según la estructura y el sistema de diseño
 documentados, para su posterior prueba en escritorio y móvil.
 
-La base de Next.js (desarrollador B) permanece pendiente de
-integración en main.
+### 3.1. Infraestructura técnica (desarrollador B)
+
+**Estado:** integrada en main.
+
+- Base de Next.js integrada mediante el Pull Request #6.
+- feature/technical-foundation (b60a42c) integrada mediante
+  el Pull Request #7 (merge 330827d).
+- Scripts `typecheck` (`next typegen && tsc --noEmit`) y
+  `check` (lint, typecheck y format:check).
+- GitHub Actions (.github/workflows/ci.yml) en Pull Requests
+  y pushes a main: npm ci, lint, typecheck, format:check y
+  build. Ejecuciones correctas para el Pull Request #7
+  (b60a42c) y el push a main (330827d), consultadas en la API
+  pública de GitHub. Las ramas del desarrollador A todavía no
+  se ejecutaron en CI porque no se publicaron.
+
+### 3.2. Implementación visual (desarrollador A)
+
+Rama feature/visual-foundation, sincronizada con main y sin
+publicar. Comprobado localmente con `npm run check` y
+`npm run build`.
+
+| Tarea | Estado | Commits |
+|---|---|---|
+| Fundación visual: tokens, componentes base y fuentes locales | Completada | 2e2708f, 13cf215 |
+| Logotipos oficiales en SVG | Incorporados | 6c9560c |
+| Capturas de Wis Barbers y Peninsula Constructora | Incorporadas en WebP; publicación pendiente de autorización | 46f2917, b88d227 |
+| Header y Hero | Primera versión funcional completada; sujeta a rediseño | c41508c |
+| Servicios | No iniciado; solo existe un ancla provisional | — |
+| Destacados | No iniciado; solo existe un ancla provisional | — |
+
+### 3.3. Pendiente
+
+- Servicios y Destacados.
+- Motion design avanzado (docs/06-motion.md).
+- Selector de temas.
+- Rediseño iterativo tras las pruebas en escritorio y móvil.
+- Autorización de publicación de las capturas.
+
+### 3.4. Deuda técnica
+
+- Migración a ESLint 10: bloqueada porque los plugins de
+  eslint-config-next 16.4.6 no admiten ESLint 10 en sus peer
+  dependencies. Se mantiene ESLint 9.39.5.
 
 ## 4. Decisiones del cierre del Sprint 1
 
@@ -75,9 +117,10 @@ integración en main.
 ## 6. Bloqueos y decisiones pendientes
 
 - Decisiones pendientes de docs/04-architecture.md (sección 20).
-- Integración en main de la base de Next.js.
-- Logotipos oficiales en SVG: no existen en el repositorio.
+- Manual de identidad: no incorporado.
 - Dossier corporativo original: no incorporado.
 - Canales y datos de contacto.
-- Capturas reales de Wis Barbers y Peninsula Constructora.
+- Autorización de publicación de las capturas. La captura
+  completa de Peninsula Constructora queda excluida
+  (docs/07-art-direction.md, sección 9).
 - Material aprobado de Provider.
