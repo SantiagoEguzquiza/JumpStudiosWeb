@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import LabToolbar from "./_components/LabToolbar";
+import Blueprint from "./_experiments/Blueprint";
 import InputOutput from "./_experiments/InputOutput";
 import SystemAssembly from "./_experiments/SystemAssembly";
 import styles from "./lab.module.css";
@@ -79,6 +80,9 @@ export default function MotionLabPage() {
             <li>
               <a href="#input-output">B · From Input to Output</a>
             </li>
+            <li>
+              <a href="#blueprint">C · Interactive Blueprint</a>
+            </li>
           </ul>
         </nav>
         <LabToolbar />
@@ -108,6 +112,21 @@ export default function MotionLabPage() {
         tech={["SVG", "Web Animations API", "IntersectionObserver"]}
       >
         <InputOutput />
+      </Experiment>
+
+      <Experiment
+        id="blueprint"
+        index="Experimento C"
+        title="Interactive Blueprint"
+        concept="Un plano técnico en capas que se inclina con el puntero y se separa en profundidad. Las etiquetas giran en sentido contrario para seguir legibles."
+        tech={[
+          "CSS 3D",
+          "@property",
+          "Pointer Events",
+          "requestAnimationFrame",
+        ]}
+      >
+        <Blueprint />
       </Experiment>
     </main>
   );
