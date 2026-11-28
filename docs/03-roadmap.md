@@ -110,20 +110,28 @@ integración pendiente se muestra solo en desarrollo.
   eslint-config-next 16.4.6 no admiten ESLint 10 en sus peer
   dependencies. Se mantiene ESLint 9.39.5.
 
-### 3.5. Auditoría visual y preparación del rediseño (Sprint 2.5.1)
+### 3.5. Auditoría visual y laboratorio de motion (Sprint 2.5)
 
-**Estado:** en curso.
+**Auditoría visual (2.5.1):** completada y revisada. El
+diagnóstico se aceptó: la landing funciona, pero presenta
+monotonía, diagramas pequeños, composiciones repetitivas e
+identidad insuficientemente diferenciada. Informe en
+design/review/visual-audit.md (bff819d).
 
-- Informe inicial en design/review/visual-audit.md: auditoría
-  por sección, oportunidades de motion, evaluación técnica de
-  CSS nativo frente a GSAP, Motion y Three.js, línea base de
-  rendimiento y propuesta priorizada con tres conceptos para
-  el Hero.
-- Pendiente de revisión por el responsable del proyecto antes
-  de iniciar el rediseño.
-- La implementación visual no se modificó durante la
-  auditoría. Las capturas de referencia son locales y no se
-  versionan porque incluyen capturas de clientes.
+**Laboratorio de motion (2.5.2):** en curso.
+
+- Ruta de desarrollo /motion-lab con tres conceptos (System
+  Assembly, From Input to Output e Interactive Blueprint) y
+  cinco microinteracciones independientes. En producción
+  devuelve 404.
+- Solo tecnología nativa (CSS 3D, SVG, `@property`,
+  `animation-timeline`, Web Animations API, Pointer Events);
+  no se instaló ninguna dependencia.
+- Prototipos, controles y mediciones documentados en
+  docs/06-motion.md, sección 10.
+- Pendiente: revisión del responsable en el navegador,
+  medición en dispositivos reales y elección del concepto del
+  Hero. La landing no se modificó.
 
 ## 4. Decisiones del cierre del Sprint 1
 
