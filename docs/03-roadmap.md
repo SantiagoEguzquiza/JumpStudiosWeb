@@ -70,16 +70,22 @@ publicar. Comprobado localmente con `npm run check` y
 | Logotipos oficiales en SVG | Incorporados | 6c9560c |
 | Capturas de Wis Barbers y Peninsula Constructora | Incorporadas en WebP; publicación pendiente de autorización | 46f2917, b88d227 |
 | Header y Hero | Primera versión funcional completada; sujeta a rediseño | c41508c |
-| Servicios | No iniciado; solo existe un ancla provisional | — |
-| Destacados | No iniciado; solo existe un ancla provisional | — |
+| Servicios | Primera versión funcional completada; sujeta a rediseño | c052dc7 |
+| Destacados (Wis Barbers y Peninsula Constructora) | Primera versión funcional completada; capturas solo para revisión local | 5f041a5 |
+| Nosotros y Contacto | No iniciados; solo existen anclas provisionales | — |
 
 ### 3.3. Pendiente
 
-- Servicios y Destacados.
-- Motion design avanzado (docs/06-motion.md).
+- Nosotros, Contacto y Footer.
+- Motion design avanzado (docs/06-motion.md): revelados al
+  hacer scroll, revelado progresivo de capturas, transiciones
+  entre secciones e interacciones gráficas. Servicios y
+  Destacados solo incluyen transiciones básicas y marcan con
+  `data-reveal` los elementos preparados para esos efectos.
 - Selector de temas.
 - Rediseño iterativo tras las pruebas en escritorio y móvil.
-- Autorización de publicación de las capturas.
+- Autorización de publicación de las capturas: hasta
+  obtenerla, Destacados solo se revisa en local.
 
 ### 3.4. Deuda técnica
 
