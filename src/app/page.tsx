@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header/Header";
 import Hero from "@/components/sections/Hero/Hero";
+import Services from "@/components/sections/Services/Services";
 import Container from "@/components/ui/Container/Container";
 import Section from "@/components/ui/Section/Section";
 import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
@@ -7,7 +8,6 @@ import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
 // Secciones provisionales: solo existen para probar la navegación del
 // Header. Se sustituirán por los componentes de src/components/sections.
 const placeholders = [
-  { id: "servicios", title: "Servicios", context: "light" },
   { id: "destacados", title: "Destacados", context: "light" },
   { id: "nosotros", title: "Nosotros", context: "light" },
   { id: "contacto", title: "Contacto", context: "dark" },
@@ -19,6 +19,7 @@ export default function Home() {
       <Header />
       <main id="contenido">
         <Hero />
+        <Services />
         {placeholders.map(({ id, title, context }) => (
           <Section
             key={id}
