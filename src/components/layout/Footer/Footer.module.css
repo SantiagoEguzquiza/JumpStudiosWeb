@@ -1,0 +1,83 @@
+/* Cierre sobrio: continúa el fondo de Contacto, separado por un borde fino. */
+.footer {
+  padding-block: var(--space-64) var(--space-32);
+  border-block-start: var(--border-width) solid var(--color-border);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.layout {
+  row-gap: var(--space-48);
+}
+
+.brand,
+.nav,
+.channels,
+.legal {
+  grid-column: 1 / -1;
+}
+
+/* Ancho mínimo del logotipo horizontal: 160 px (docs/05-design-system.md). */
+.logo {
+  width: 10rem;
+  height: auto;
+}
+
+.slogan {
+  margin-block-start: var(--space-16);
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list a {
+  text-decoration: none;
+}
+
+.list a:hover {
+  text-decoration: underline;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block-start: var(--space-24);
+  border-block-start: var(--border-width) solid var(--color-border);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .brand {
+    grid-column: 1 / span 4;
+  }
+
+  .nav {
+    grid-column: 6 / span 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    grid-column: 1 / span 5;
+  }
+
+  .nav {
+    grid-column: 7 / span 3;
+  }
+
+  .channels {
+    grid-column: 10 / span 3;
+  }
+}
