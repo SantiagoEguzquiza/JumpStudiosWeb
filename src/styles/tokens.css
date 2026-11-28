@@ -1,0 +1,140 @@
+/*
+ * Tokens del sistema de diseño (docs/05-design-system.md y docs/06-motion.md).
+ * Base experimental: los valores se validarán tras probar la primera landing.
+ * Los componentes usan solo variables semánticas, nunca la paleta directa.
+ */
+
+:root {
+  /* Paleta oficial */
+  --jump-midnight: #18222b;
+  --jump-green: #02bf60;
+  --jump-white: #ffffff;
+  --jump-black: #000000;
+
+  /* Tipografía. --font-lato y --font-plex-mono los define next/font. */
+  --font-family-base: var(--font-lato), system-ui, sans-serif;
+  --font-family-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* Escala fluida entre 375 px y 1440 px de viewport */
+  --font-size-h1: clamp(2.625rem, 1.789rem + 3.568vw, 5rem);
+  --font-size-h2: clamp(2rem, 1.648rem + 1.502vw, 3rem);
+  --font-size-h3: clamp(1.5rem, 1.412rem + 0.3756vw, 1.75rem);
+  --font-size-intro: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  --font-size-body: 1rem;
+  --font-size-button: 1rem;
+  --font-size-label: 0.75rem;
+
+  /* Valores iniciales, pendientes de ajuste visual */
+  --line-height-heading: 1.1;
+  --line-height-body: 1.5;
+  --letter-spacing-label: 0.08em;
+
+  /* Escala de espaciado: 4, 8, 12, 16, 24, 32, 48, 64, 96 y 128 px */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+  --space-128: 8rem;
+
+  /* Grilla y separación entre secciones (móvil, < 768 px) */
+  --grid-columns: 4;
+  --grid-margin: 1.25rem;
+  --grid-gap: var(--space-24);
+  --content-max-width: 90rem;
+  --section-space: var(--space-64);
+
+  /* Bordes y radios */
+  --border-width: 1px;
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --focus-width: 2px;
+
+  /* Movimiento */
+  --motion-instant: 100ms;
+  --motion-fast: 180ms;
+  --motion-normal: 300ms;
+  --motion-slow: 600ms;
+  --motion-reveal: 900ms;
+  --motion-stagger: 80ms;
+
+  --motion-ease-enter: ease-out;
+  --motion-ease-state: ease-in-out;
+  --motion-ease-flow: linear;
+}
+
+/* Tablet: 768–1023 px */
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 8;
+    --grid-margin: var(--space-32);
+    --section-space: var(--space-96);
+  }
+}
+
+/* Escritorio: 1024 px o más */
+@media (min-width: 1024px) {
+  :root {
+    --grid-columns: 12;
+    --grid-margin: var(--space-64);
+    --section-space: clamp(6rem, -1.385rem + 11.54vw, 9rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+    --motion-slow: 0ms;
+    --motion-reveal: 0ms;
+    --motion-stagger: 0ms;
+  }
+}
+
+/*
+ * Contextos cromáticos del tema híbrido. Cada sección declara
+ * data-context="dark" o data-context="light"; el documento usa el
+ * contexto oscuro por defecto.
+ *
+ * Los temas claro y oscuro se añadirán con un atributo data-theme en
+ * <html> que reasigne estos mismos valores a cada contexto. El tema
+ * híbrido no requiere atributo.
+ */
+:root,
+[data-context="dark"] {
+  --color-bg: var(--jump-midnight);
+  --color-surface: var(--jump-black);
+  --color-text: var(--jump-white);
+  --color-text-muted: color-mix(in srgb, var(--jump-white) 72%, transparent);
+  --color-accent: var(--jump-green);
+  --color-accent-border: var(--jump-green);
+  --color-on-accent: var(--jump-midnight);
+  --color-border: color-mix(in srgb, var(--jump-white) 16%, transparent);
+  --color-grid: color-mix(in srgb, var(--jump-white) 8%, transparent);
+  --color-focus: var(--jump-green);
+}
+
+[data-context="light"] {
+  --color-bg: var(--jump-white);
+  /* Pendiente de definición: la paleta no incluye un gris claro. */
+  --color-surface: var(--jump-white);
+  --color-text: var(--jump-midnight);
+  --color-text-muted: color-mix(in srgb, var(--jump-midnight) 72%, transparent);
+  /* Verde solo como relleno: no alcanza 3:1 sobre blanco. */
+  --color-accent: var(--jump-green);
+  --color-accent-border: var(--jump-midnight);
+  --color-on-accent: var(--jump-midnight);
+  --color-border: color-mix(in srgb, var(--jump-midnight) 16%, transparent);
+  --color-grid: color-mix(in srgb, var(--jump-midnight) 8%, transparent);
+  --color-focus: var(--jump-midnight);
+}
