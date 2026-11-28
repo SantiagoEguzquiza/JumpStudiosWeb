@@ -2,10 +2,10 @@
 # Arquitectura y propuesta tecnológica — Jump Studios
 
 **Proyecto:** JumpStudiosWeb
-**Versión del documento:** 1.0
-**Fecha:** 26/11/2026
-**Etapa:** Sprint 1
-**Estado:** Stack tecnológico aprobado. Resto de la propuesta pendiente de aprobación
+**Versión del documento:** 1.1
+**Fecha:** 28/11/2026
+**Etapa:** Sprint 2 — Etapa 2
+**Estado:** Stack tecnológico aprobado e implementado. Resto de la propuesta pendiente de aprobación
 
 ## 1. Objetivo
 
@@ -96,28 +96,57 @@ React, TypeScript y CSS Modules.
 
 ## 4. Stack tecnológico
 
-| Tecnología | Finalidad |
-|---|---|
-| Next.js | Framework principal |
-| React | Desarrollo de componentes |
-| TypeScript | Lenguaje de programación |
-| CSS Modules | Estilos de componentes |
-| CSS Custom Properties | Variables del sistema visual |
-| Motion | Animaciones avanzadas, si se requieren |
-| Node.js | Entorno de desarrollo |
-| npm | Gestión de dependencias |
-| ESLint | Análisis estático del código |
-| Prettier | Formato del código |
-| Git | Control de versiones |
-| GitHub | Repositorio y colaboración |
+| Tecnología | Finalidad | Versión | Estado |
+|---|---|---|---|
+| Next.js | Framework principal | 16.4.6 | Implementado |
+| React | Desarrollo de componentes | 19.3.0 | Implementado |
+| TypeScript | Lenguaje de programación | 5.9.3 | Implementado |
+| CSS Modules | Estilos de componentes | — | Implementado |
+| CSS Custom Properties | Variables del sistema visual | — | Previsto |
+| Motion | Animaciones avanzadas, si se requieren | — | Posibilidad futura, no instalado |
+| Node.js | Entorno de desarrollo | 22.23.1 | Implementado |
+| npm | Gestión de dependencias | 10.9.8 | Implementado |
+| ESLint | Análisis estático del código | 9.39.5 | Implementado |
+| Prettier | Formato del código | 3.10.1 | Implementado |
+| Git | Control de versiones | — | Implementado |
+| GitHub | Repositorio y colaboración | — | Implementado |
+| GitHub Actions | Integración continua | — | Implementado |
 
 Se utilizarán versiones estables y compatibles.
 
-La versión de Node.js se fijará durante la inicialización
-del proyecto mediante un archivo .nvmrc.
+La versión de Node.js está fijada en el archivo .nvmrc.
 
-Las dependencias quedarán registradas en package.json
-y package-lock.json.
+Las dependencias están registradas en package.json
+y package-lock.json. La instalación reproducible se
+realiza mediante npm ci.
+
+### 4.1. Configuración implementada
+
+- App Router en src/app, con Server Components por
+  defecto.
+- TypeScript en modo estricto (strict en tsconfig.json).
+- Alias @/* hacia ./src/*.
+- ESLint con configuración plana (eslint.config.mjs):
+  reglas de eslint-config-next (core-web-vitals y
+  typescript) y eslint-config-prettier para desactivar
+  las reglas de formato.
+- Prettier con la configuración predeterminada.
+  .prettierignore excluye docs/, los archivos .md y
+  package-lock.json.
+- next.config.ts con agentRules: false, para que
+  next dev no modifique AGENTS.md.
+- .gitignore excluye dependencias, artefactos de
+  compilación, tipos generados y archivos .env*.
+- @types/node en la línea 22, alineado con Node.js 22.
+
+### 4.2. Versión de ESLint
+
+Se mantiene ESLint 9. eslint-config-next 16.4.6 depende
+de eslint-plugin-react 7.37.5, eslint-plugin-import 2.32.0
+y eslint-plugin-jsx-a11y 6.10.2, cuyas dependencias peer
+no admiten ESLint 10. La actualización se reevaluará
+cuando eslint-config-next y esos complementos declaren
+compatibilidad.
 
 No se incorporarán librerías adicionales sin una
 justificación técnica.
@@ -146,12 +175,15 @@ No se realizarán solicitudes a una base de datos.
 
 ## 6. Estructura de directorios
 
-Se propone conservar la estructura existente del repositorio
-y ampliarla durante la implementación.
+Se conserva la estructura existente del repositorio y se
+amplía durante la implementación. Los elementos marcados
+como (previsto) todavía no existen en main.
 
 JumpStudiosWeb/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── docs/
-│   └── 04-architecture.md
 ├── design/
 ├── content/
 ├── public/
@@ -163,8 +195,9 @@ JumpStudiosWeb/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components/
+│   │   ├── page.tsx
+│   │   └── page.module.css
+│   ├── components/              (previsto)
 │   │   ├── layout/
 │   │   │   ├── Header/
 │   │   │   └── Footer/
@@ -176,19 +209,25 @@ JumpStudiosWeb/
 │   │   │   ├── About/
 │   │   │   └── Contact/
 │   │   └── ui/
-│   ├── styles/
+│   ├── styles/                  (previsto)
 │   │   ├── globals.css
 │   │   └── tokens.css
-│   ├── hooks/
-│   └── lib/
+│   ├── hooks/                   (previsto)
+│   └── lib/                     (previsto)
 ├── AGENTS.md
+├── CLAUDE.md
 ├── README.md
 ├── package.json
 ├── package-lock.json
 ├── next.config.ts
 ├── tsconfig.json
+├── eslint.config.mjs
+├── .prettierignore
 ├── .nvmrc
 └── .gitignore
+
+page.tsx y page.module.css son provisionales: solo
+verifican la base técnica.
 
 Los archivos y directorios nuevos se crearán únicamente
 cuando sean necesarios.
@@ -484,11 +523,47 @@ Antes de integrar cambios se deberá comprobar:
 - Adaptabilidad a diferentes resoluciones.
 - Comportamiento correcto de las animaciones.
 
-Se propone configurar GitHub Actions para automatizar
-las comprobaciones de compilación, tipos y linting.
+### 17.1. Scripts de desarrollo
 
-Los comandos definitivos se documentarán en README.md
-una vez inicializado el proyecto.
+| Script | Comando | Finalidad |
+|---|---|---|
+| dev | next dev | Servidor de desarrollo |
+| build | next build | Compilación de producción |
+| start | next start | Ejecución de producción |
+| lint | eslint | Verificación de ESLint |
+| typecheck | next typegen && tsc --noEmit | Verificación de TypeScript |
+| format | prettier --write . | Aplicación de Prettier |
+| format:check | prettier --check . | Comprobación de formato |
+| check | lint, typecheck y format:check | Comprobaciones estáticas conjuntas |
+
+typecheck genera primero los tipos de rutas de Next.js
+(next typegen), por lo que funciona desde una instalación
+limpia sin ejecutar antes el servidor ni el build.
+
+check no modifica archivos. Los scripts solo utilizan
+comandos de npm y &&, compatibles con Linux, macOS y
+Windows.
+
+Las instrucciones de uso se documentan en README.md.
+
+### 17.2. Integración continua
+
+Implementado en .github/workflows/ci.yml.
+
+- Se ejecuta en Pull Requests dirigidos a main y en
+  pushes a main.
+- Permisos: contents: read.
+- Pasos: checkout, Node.js según .nvmrc con caché de npm,
+  npm ci, lint, typecheck, format:check y build.
+- Concurrencia por workflow y rama: un nuevo push a un
+  Pull Request cancela la ejecución anterior del mismo
+  Pull Request. Las ejecuciones de main no se cancelan.
+- No utiliza secretos ni servicios externos y no realiza
+  despliegues.
+
+Las comprobaciones manuales de esta sección (consola del
+navegador, enlaces, resoluciones y animaciones) no están
+automatizadas.
 
 ## 18. Seguridad
 
@@ -537,6 +612,16 @@ No se establece todavía un proveedor definitivo.
 - Confirmación del dominio.
 - Aprobación del contenido comercial.
 - Definición de los requisitos de analítica web.
+- Actualización a ESLint 10 (ver sección 4.2).
+
+### 20.1. Decisiones técnicas resueltas
+
+- Framework: Next.js con App Router, React, TypeScript y
+  CSS Modules (sección 3.5).
+- Versión de Node.js fijada en .nvmrc: 22.23.1.
+- Gestor de dependencias: npm, con package-lock.json.
+- Análisis estático y formato: ESLint 9 y Prettier.
+- Integración continua: GitHub Actions (sección 17.2).
 
 ## 21. Referencias técnicas
 
@@ -547,6 +632,8 @@ No se establece todavía un proveedor definitivo.
 - https://vite.dev/guide/
 - https://docs.astro.build/
 - https://motion.dev/docs/react
+- https://docs.github.com/actions
+- https://eslint.org/version-support
 - https://developer.mozilla.org/
 - https://www.w3.org/TR/WCAG22/
 
