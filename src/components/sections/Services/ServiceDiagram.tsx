@@ -6,38 +6,6 @@ import styles from "./ServiceDiagram.module.css";
 // sección ya describe las capacidades, por eso se ocultan a los lectores
 // de pantalla. Usan las variables del contexto en el que se muestran.
 
-// Software a medida: sistemas conectados a través de una capa de integración.
-function Integration() {
-  return (
-    <svg className={styles.svg} viewBox="0 0 400 200" aria-hidden="true">
-      {[20, 80, 140].map((y) => (
-        <g key={y}>
-          <rect className={styles.box} x="10" y={y} width="100" height="40" />
-          <path
-            className={styles.detail}
-            d={`M24 ${y + 14}h48M24 ${y + 26}h28`}
-          />
-          <path className={styles.line} d={`M110 ${y + 20}H200`} />
-        </g>
-      ))}
-      {[45, 115].map((y) => (
-        <g key={y}>
-          <rect className={styles.box} x="290" y={y} width="100" height="40" />
-          <path
-            className={styles.detail}
-            d={`M304 ${y + 14}h48M304 ${y + 26}h28`}
-          />
-          <path className={styles.line} d={`M200 ${y + 20}H290`} />
-        </g>
-      ))}
-      <path className={styles.bus} d="M200 24V176" />
-      {[40, 65, 100, 135, 160].map((y) => (
-        <circle key={y} className={styles.node} cx="200" cy={y} r="4" />
-      ))}
-    </svg>
-  );
-}
-
 // Desarrollo web: estructura de una interfaz con sus cotas.
 function Interface() {
   return (
@@ -103,14 +71,16 @@ function Planning() {
   );
 }
 
+// Software a medida usa el plano interactivo (ServiceBlueprint).
+type DiagramId = Exclude<Service["id"], "software">;
+
 const diagrams = {
-  software: Integration,
   web: Interface,
   mobile: Devices,
   consulting: Planning,
-} satisfies Record<Service["id"], () => ReactElement>;
+} satisfies Record<DiagramId, () => ReactElement>;
 
-export default function ServiceDiagram({ id }: { id: Service["id"] }) {
+export default function ServiceDiagram({ id }: { id: DiagramId }) {
   const Diagram = diagrams[id];
   return <Diagram />;
 }

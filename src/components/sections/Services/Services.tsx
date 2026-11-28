@@ -2,6 +2,7 @@ import Container from "@/components/ui/Container/Container";
 import Section from "@/components/ui/Section/Section";
 import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
 import { services } from "../../../../content/services";
+import ServiceBlueprint from "./ServiceBlueprint";
 import ServiceDiagram from "./ServiceDiagram";
 import styles from "./Services.module.css";
 
@@ -40,9 +41,16 @@ export default function Services() {
                 <li key={capability}>{capability}</li>
               ))}
             </ul>
-            <div className={styles.diagram}>
-              <ServiceDiagram id={id} />
-            </div>
+            {/* Software a medida: plano interactivo como pieza destacada. */}
+            {id === "software" ? (
+              <div className={styles.blueprint}>
+                <ServiceBlueprint />
+              </div>
+            ) : (
+              <div className={styles.diagram}>
+                <ServiceDiagram id={id} />
+              </div>
+            )}
           </article>
         ))}
       </Container>

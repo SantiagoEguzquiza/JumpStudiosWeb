@@ -62,6 +62,17 @@
   max-width: 26rem;
 }
 
+.blueprint {
+  min-width: 0;
+}
+
+/* Móvil: el plano llega a los bordes de la tarjeta para ganar ancho. */
+@media (max-width: 767px) {
+  .blueprint {
+    margin-inline: calc(-1 * var(--space-24));
+  }
+}
+
 /* Servicios complementarios: filas secundarias de menor altura, sin caja. */
 .mobile,
 .consulting {
@@ -105,27 +116,34 @@
   }
 }
 
-/* Escritorio: Software a medida (7 columnas) y Desarrollo web (5). */
+/* Escritorio: Software a medida ocupa todo el ancho con la proporción
+   del Hero (texto en 5 columnas, plano en 7). Debajo, Desarrollo web y
+   los servicios complementarios apilados a su lado. */
 @media (min-width: 1024px) {
   .software {
-    grid-column: 1 / span 7;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--grid-gap);
+  }
+
+  .software .blueprint {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
   }
 
   .web {
-    grid-column: 8 / span 5;
-  }
-
-  .mobile {
     grid-column: 1 / span 6;
-  }
-
-  .consulting {
-    grid-column: 7 / span 6;
+    grid-row: span 2;
   }
 
   .mobile,
   .consulting {
-    margin-block-start: var(--space-24);
+    grid-column: 7 / span 6;
     grid-template-columns: 1fr 12rem;
+  }
+
+  .consulting {
+    margin-block-start: var(--space-24);
   }
 }

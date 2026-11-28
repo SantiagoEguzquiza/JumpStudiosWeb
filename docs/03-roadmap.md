@@ -136,8 +136,24 @@ design/review/visual-audit.md (bff819d).
   pestaña oculta, movimiento reducido, contenido sin
   JavaScript y teclado (docs/06-motion.md, sección 11).
 - Pendiente: pruebas en Chromium (no instalado), Safari (sin
-  entorno compatible) y móviles reales. La landing no se
-  modificó.
+  entorno compatible) y móviles reales.
+
+### 3.6. Integración de motion en la landing
+
+**Estado:** implementada en la rama feature/motion-integration;
+pendiente de revisión del responsable.
+
+- B2 integrado en el Hero (modalidad automática, leyenda de
+  etapas y control de pausa) en sustitución de SystemDiagram.
+- C2 integrado en Software a medida, dentro de Servicios, con
+  la tarjeta a todo el ancho y el plano limitado a 40rem.
+- Validación en Firefox sobre el build de producción: 6 anchos,
+  rendimiento, ejecución prolongada, teclado, movimiento
+  reducido y contenido sin JavaScript (docs/06-motion.md,
+  sección 12).
+- /motion-lab se conserva hasta que se apruebe su eliminación.
+- Pendiente: Chromium, Safari y móviles reales antes de
+  publicar.
 
 ## 4. Decisiones del cierre del Sprint 1
 

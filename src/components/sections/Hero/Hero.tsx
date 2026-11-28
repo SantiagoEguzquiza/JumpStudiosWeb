@@ -1,7 +1,7 @@
 import Button from "@/components/ui/Button/Button";
 import Container from "@/components/ui/Container/Container";
 import Section from "@/components/ui/Section/Section";
-import SystemDiagram from "./SystemDiagram";
+import HeroFlow from "./HeroFlow";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -33,7 +33,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <SystemDiagram className={styles.diagram} />
+        <HeroFlow className={styles.diagram} />
       </Container>
     </Section>
   );

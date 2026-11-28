@@ -33,11 +33,6 @@
   stroke: var(--color-accent-border);
 }
 
-.bus {
-  fill: none;
-  stroke: var(--color-accent);
-}
-
 .link {
   fill: none;
   stroke: var(--color-text);
