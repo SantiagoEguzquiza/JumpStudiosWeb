@@ -8,6 +8,11 @@ import LabToolbar from "./_components/LabToolbar";
 import Blueprint from "./_experiments/Blueprint";
 import InputOutput from "./_experiments/InputOutput";
 import SystemAssembly from "./_experiments/SystemAssembly";
+import ImageReveal from "./_experiments/micro/ImageReveal";
+import MagneticButton from "./_experiments/micro/MagneticButton";
+import SignalPaths from "./_experiments/micro/SignalPaths";
+import SurfaceTransition from "./_experiments/micro/SurfaceTransition";
+import TextReveal from "./_experiments/micro/TextReveal";
 import styles from "./lab.module.css";
 
 // En producción la ruta devuelve 404 y no publica metadatos propios.
@@ -83,6 +88,9 @@ export default function MotionLabPage() {
             <li>
               <a href="#blueprint">C · Interactive Blueprint</a>
             </li>
+            <li>
+              <a href="#micro">Microinteracciones</a>
+            </li>
           </ul>
         </nav>
         <LabToolbar />
@@ -127,6 +135,22 @@ export default function MotionLabPage() {
         ]}
       >
         <Blueprint />
+      </Experiment>
+
+      <Experiment
+        id="micro"
+        index="Microinteracciones"
+        title="Efectos independientes"
+        concept="Cada efecto se evalúa por separado y puede reutilizarse en distintas secciones."
+        tech={["CSS", "SVG", "Web Animations API", "Pointer Events"]}
+      >
+        <div className={styles.micro}>
+          <TextReveal />
+          <MagneticButton />
+          <ImageReveal />
+          <SurfaceTransition />
+          <SignalPaths />
+        </div>
       </Experiment>
     </main>
   );
