@@ -133,7 +133,10 @@ Durante las pruebas y el rediseño se comprobará que:
 
 - Incorporar al repositorio el manual de identidad. Los
   logotipos oficiales en SVG ya están en public/assets/logos.
-- Obtener capturas reales de Wis Barbers y
-  Peninsula Constructora con autorización para su uso.
+- Confirmar la autorización de uso de las capturas de
+  public/assets/images. La captura completa de Peninsula
+  Constructora no se incorpora: muestra datos de contacto
+  provisionales (000 000 000, RUT de ejemplo) y fotografías
+  identificables del equipo.
 - Definir el estilo concreto de los diagramas técnicos
   durante la primera implementación.
