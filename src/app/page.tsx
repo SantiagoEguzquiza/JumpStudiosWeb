@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header/Header";
 import Featured from "@/components/sections/Featured/Featured";
+import Hardware from "@/components/sections/Hardware/Hardware";
 import Hero from "@/components/sections/Hero/Hero";
 import Services from "@/components/sections/Services/Services";
 import Container from "@/components/ui/Container/Container";
@@ -21,6 +22,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Featured />
+        <Hardware />
         {placeholders.map(({ id, title, context }) => (
           <Section
             key={id}
