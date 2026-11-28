@@ -17,8 +17,10 @@ clientes.
 Sprint 1 — Planificación y definición técnica: completado.
 Documentación técnica y documentación de diseño integradas.
 
-Sprint 2 — Primera implementación funcional: pendiente.
-La base de Next.js está pendiente de integración en main.
+Sprint 2 — Primera implementación funcional: en desarrollo.
+
+- Etapa 1 — Base técnica de Next.js: integrada en main.
+- Etapa 2: en desarrollo.
 
 No se elaborará un wireframe definitivo en esta etapa. La
 estructura conceptual aprobada se documenta en
@@ -28,15 +30,20 @@ Seguimiento de los sprints: docs/03-roadmap.md.
 
 ## Stack tecnológico
 
-- Next.js (App Router).
-- React.
-- TypeScript.
-- CSS Modules.
-- CSS Custom Properties.
-- Node.js.
-- npm.
-- ESLint.
-- Prettier.
+| Tecnología | Versión |
+|---|---|
+| Next.js (App Router) | 16.4.6 |
+| React | 19.3.0 |
+| TypeScript | 5.9.3 |
+| CSS Modules | — |
+| CSS Custom Properties | — |
+| Node.js | 22.23.1 (.nvmrc) |
+| npm | 10.9.8 |
+| ESLint | 9.39.5 |
+| Prettier | 3.10.1 |
+
+Las versiones exactas de todas las dependencias quedan
+registradas en package-lock.json.
 
 Las bibliotecas de animación se seleccionarán según
 los requisitos visuales aprobados.
@@ -50,6 +57,7 @@ los requisitos visuales aprobados.
 | content/ | Contenido comercial |
 | public/assets/ | Recursos gráficos y tipográficos |
 | src/ | Código fuente |
+| .github/workflows/ | Integración continua |
 | AGENTS.md | Directrices de desarrollo |
 | CLAUDE.md | Referencia a AGENTS.md |
 
@@ -93,6 +101,31 @@ docs/06-motion.md.
 - Ejecutar las comprobaciones disponibles antes de
   integrar cambios.
 
+Procedimiento habitual:
+
+1. Crear una rama desde main actualizada
+   (feature/, fix/, docs/ o refactor/).
+2. Ejecutar npm run check y npm run build antes de
+   publicar la rama.
+3. Abrir un Pull Request hacia main.
+4. Esperar la revisión del otro desarrollador y el
+   resultado de la integración continua.
+
+## Comprobaciones automáticas
+
+GitHub Actions ejecuta .github/workflows/ci.yml en cada
+Pull Request dirigido a main y en cada push a main:
+
+1. Instalación con npm ci, usando la versión de Node.js
+   de .nvmrc.
+2. npm run lint.
+3. npm run typecheck.
+4. npm run format:check.
+5. npm run build.
+
+El workflow solo tiene permisos de lectura, no utiliza
+secretos y no realiza despliegues.
+
 ## Uso de agentes de IA
 
 Todos los agentes deberán respetar las directrices
@@ -103,8 +136,67 @@ una única fuente de instrucciones.
 
 ## Instalación y ejecución
 
-Pendiente de inicialización del entorno de desarrollo
-durante el Sprint 2.
+### Requisitos previos
+
+- Node.js 22.23.1, indicada en .nvmrc.
+- npm 10, incluido con Node.js.
+- Git.
+
+### Instalación de Node.js
+
+Con nvm (Linux y macOS), desde la raíz del repositorio:
+
+```bash
+nvm install
+nvm use
+```
+
+En Windows puede utilizarse nvm-windows
+(`nvm install 22.23.1` y `nvm use 22.23.1`) o el
+instalador oficial de https://nodejs.org.
+
+### Instalación de dependencias
+
+```bash
+npm ci
+```
+
+npm ci instala exactamente las versiones registradas en
+package-lock.json. Para incorporar o actualizar una
+dependencia se utiliza npm install, con la aprobación
+previa del equipo.
+
+### Ejecución local
+
+```bash
+npm run dev
+```
+
+El sitio queda disponible en http://localhost:3000.
+
+### Compilación de producción
+
+```bash
+npm run build
+npm run start
+```
+
+### Scripts disponibles
+
+| Script | Finalidad |
+|---|---|
+| npm run dev | Servidor de desarrollo |
+| npm run build | Compilación de producción |
+| npm run start | Ejecución de la compilación de producción |
+| npm run lint | Verificación con ESLint |
+| npm run typecheck | Generación de tipos de rutas y verificación con TypeScript |
+| npm run format | Aplicación de Prettier |
+| npm run format:check | Comprobación de formato, sin modificar archivos |
+| npm run check | lint, typecheck y format:check, sin modificar archivos |
+
+Prettier no se aplica a la documentación (docs/ y
+archivos .md) ni a package-lock.json; ver
+.prettierignore.
 
 ## Despliegue
 
