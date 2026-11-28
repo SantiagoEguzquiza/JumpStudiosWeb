@@ -41,7 +41,8 @@
   transform: translateY(1px);
 }
 
-.button:disabled {
+.button:disabled,
+.button[aria-disabled="true"] {
   border-color: var(--color-border);
   color: var(--color-text-muted);
   background-color: transparent;

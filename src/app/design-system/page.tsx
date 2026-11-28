@@ -111,6 +111,9 @@ function ContextDemo({ context }: { context: "dark" | "light" }) {
             <Button variant="secondary" disabled>
               Deshabilitado
             </Button>
+            <Button href="#contexto-dark" disabled>
+              Enlace deshabilitado
+            </Button>
           </div>
           <p className={styles.note}>
             Un <a href="#paleta">enlace en línea</a> dentro de un párrafo.

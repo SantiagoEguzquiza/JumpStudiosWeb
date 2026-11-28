@@ -3,7 +3,7 @@ import styles from "./Button.module.css";
 
 // Con href se renderiza un enlace (navegación); sin href, un botón (acción).
 type ButtonProps = { variant?: "primary" | "secondary" } & (
-  | ({ href: string } & ComponentPropsWithoutRef<"a">)
+  | ({ href: string; disabled?: boolean } & ComponentPropsWithoutRef<"a">)
   | ({ href?: undefined } & ComponentPropsWithoutRef<"button">)
 );
 
@@ -17,7 +17,23 @@ export default function Button({
     .join(" ");
 
   if (props.href !== undefined) {
-    return <a className={classes} {...props} />;
+    const { disabled, href, onClick, ...anchorProps } = props;
+
+    // Sin href ni onClick: no navega, no recibe foco y no responde al clic.
+    if (disabled) {
+      return (
+        <a
+          className={classes}
+          role="link"
+          aria-disabled="true"
+          {...anchorProps}
+        />
+      );
+    }
+
+    return (
+      <a className={classes} href={href} onClick={onClick} {...anchorProps} />
+    );
   }
 
   return <button type="button" className={classes} {...props} />;
