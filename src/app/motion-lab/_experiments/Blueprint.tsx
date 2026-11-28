@@ -11,26 +11,28 @@ import styles from "./Blueprint.module.css";
 // la interpola un bucle de requestAnimationFrame que solo corre mientras
 // hay movimiento y escribe variables CSS, sin renderizar React.
 
-const MAX_TILT = 8;
+export const MAX_TILT = 8;
 
-const views = [
+export const views = [
   { id: "plan", label: "Planta" },
   { id: "iso", label: "Isométrica" },
   { id: "exploded", label: "Explosionada" },
 ] as const;
 
-type View = (typeof views)[number]["id"];
+export type View = (typeof views)[number]["id"];
 
-const modules = [
+export const modules = [
   { name: "Interfaz", x: 100, y: 110, width: 180, height: 100 },
   { name: "API", x: 330, y: 110, width: 140, height: 100 },
   { name: "Servicios", x: 520, y: 110, width: 180, height: 100 },
   { name: "Datos", x: 330, y: 300, width: 140, height: 110 },
 ];
 
-const pct = (value: number, total: number) => `${(value / total) * 100}%`;
+export const pct = (value: number, total: number) =>
+  `${(value / total) * 100}%`;
 
-function BaseLayer() {
+// grid=false omite la grilla para que C2 pueda dibujarla como imagen.
+export function BaseLayer({ grid = true }: { grid?: boolean }) {
   const minor: string[] = [];
   const major: string[] = [];
   for (let x = 20; x < 800; x += 20)
@@ -44,8 +46,8 @@ function BaseLayer() {
   return (
     <svg viewBox="0 0 800 520" className={styles.svg} aria-hidden="true">
       <rect className={styles.plate} width="800" height="520" />
-      <path className={styles.minor} d={minor.join("")} />
-      <path className={styles.major} d={major.join("")} />
+      {grid && <path className={styles.minor} d={minor.join("")} />}
+      {grid && <path className={styles.major} d={major.join("")} />}
       <rect className={styles.frame} x="20" y="20" width="760" height="480" />
       <path className={styles.frame} d={ticks.join("")} />
       {[100, 200, 300, 400, 500, 600, 700].map((x) => (
@@ -70,7 +72,7 @@ function BaseLayer() {
   );
 }
 
-function GuideLayer() {
+export function GuideLayer() {
   return (
     <svg viewBox="0 0 800 520" className={styles.svg} aria-hidden="true">
       <path className={styles.guide} d="M400 60V470M60 260H740" />
@@ -83,7 +85,7 @@ function GuideLayer() {
   );
 }
 
-function PartsLayer() {
+export function PartsLayer() {
   return (
     <svg viewBox="0 0 800 520" className={styles.svg} aria-hidden="true">
       <path

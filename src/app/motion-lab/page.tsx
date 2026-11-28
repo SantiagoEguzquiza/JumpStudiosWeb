@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import LabToolbar from "./_components/LabToolbar";
 import Mountable from "./_components/Mountable";
 import Blueprint from "./_experiments/Blueprint";
+import BlueprintOptimized from "./_experiments/BlueprintOptimized";
 import InputOutput from "./_experiments/InputOutput";
 import SystemAssembly from "./_experiments/SystemAssembly";
 import ImageReveal from "./_experiments/micro/ImageReveal";
@@ -90,6 +91,9 @@ export default function MotionLabPage() {
               <a href="#blueprint">C · Interactive Blueprint</a>
             </li>
             <li>
+              <a href="#blueprint-optimized">C2 · Optimizado</a>
+            </li>
+            <li>
               <a href="#micro">Microinteracciones</a>
             </li>
           </ul>
@@ -136,6 +140,22 @@ export default function MotionLabPage() {
         ]}
       >
         <Blueprint />
+      </Experiment>
+
+      <Experiment
+        id="blueprint-optimized"
+        index="Experimento C2"
+        title="Interactive Blueprint · optimizado"
+        concept="El mismo plano con optimizaciones que se activan por separado para compararlas con la versión original."
+        tech={[
+          "CSS 3D",
+          "@property",
+          "Pointer Events",
+          "requestAnimationFrame",
+          "contain",
+        ]}
+      >
+        <BlueprintOptimized />
       </Experiment>
 
       <Experiment
