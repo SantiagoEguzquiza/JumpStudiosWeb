@@ -36,7 +36,8 @@ probando la web.
 
 ## 3. Sprint 2 — Primera implementación funcional
 
-**Estado:** en curso.
+**Estado:** primera estructura de la landing completada;
+comienza la auditoría visual previa al rediseño (sección 3.5).
 
 Alcance: implementar una versión web funcional con el tema
 híbrido, según la estructura y el sistema de diseño
@@ -108,6 +109,21 @@ integración pendiente se muestra solo en desarrollo.
 - Migración a ESLint 10: bloqueada porque los plugins de
   eslint-config-next 16.4.6 no admiten ESLint 10 en sus peer
   dependencies. Se mantiene ESLint 9.39.5.
+
+### 3.5. Auditoría visual y preparación del rediseño (Sprint 2.5.1)
+
+**Estado:** en curso.
+
+- Informe inicial en design/review/visual-audit.md: auditoría
+  por sección, oportunidades de motion, evaluación técnica de
+  CSS nativo frente a GSAP, Motion y Three.js, línea base de
+  rendimiento y propuesta priorizada con tres conceptos para
+  el Hero.
+- Pendiente de revisión por el responsable del proyecto antes
+  de iniciar el rediseño.
+- La implementación visual no se modificó durante la
+  auditoría. Las capturas de referencia son locales y no se
+  versionan porque incluyen capturas de clientes.
 
 ## 4. Decisiones del cierre del Sprint 1
 
