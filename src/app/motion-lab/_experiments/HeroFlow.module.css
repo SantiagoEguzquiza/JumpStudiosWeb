@@ -1,0 +1,244 @@
+/* Modo scroll: recorrido corto (80 % de pantalla extra) con la escena fija. */
+.track {
+  height: 180svh;
+}
+
+.track .hero {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: var(--space-32);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin: var(--space-24) auto 0;
+  padding-block: var(--space-32);
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.label {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.title {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-heading);
+}
+
+.titleLine {
+  display: block;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.stages {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sin animación todas las etapas se leen completas. */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-12);
+  padding-inline-start: var(--space-16);
+}
+
+.stageBar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--focus-width);
+  background-color: var(--color-accent);
+  transform-origin: top;
+}
+
+.stageIndex {
+  grid-row: span 2;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: 2;
+  color: var(--color-accent);
+}
+
+.stageTitle {
+  font-weight: var(--font-weight-bold);
+}
+
+.stageText {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.backdrop {
+  fill: none;
+  stroke: var(--color-grid);
+}
+
+.terminal rect {
+  fill: none;
+  stroke: var(--color-text);
+}
+
+.terminal .result {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.terminal text,
+.tab {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-anchor: middle;
+  fill: var(--color-text-muted);
+}
+
+.tab {
+  font-size: 11px;
+  text-anchor: start;
+}
+
+.flow,
+.connector,
+.check {
+  fill: none;
+  stroke-dasharray: 1;
+}
+
+.flow {
+  stroke: var(--color-accent);
+}
+
+/* Estado final del marcado (sin animación). */
+.guides {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-dasharray: 4 4;
+  opacity: 0;
+}
+
+.fragment,
+.noise {
+  stroke: var(--color-text);
+}
+
+.fragment {
+  opacity: 0.2;
+}
+
+.noise {
+  stroke: var(--color-text-muted);
+  opacity: 0;
+}
+
+.scan {
+  fill: var(--color-accent);
+  opacity: 0;
+}
+
+.connector {
+  stroke: var(--color-text-muted);
+  opacity: 0.2;
+}
+
+.module {
+  opacity: 0.2;
+}
+
+.back {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+.front,
+.frontAccent {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+}
+
+.frontAccent {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.signal {
+  fill: var(--color-text);
+  opacity: 0;
+}
+
+.window {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+}
+
+.rule {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.fill {
+  fill: var(--color-accent);
+}
+
+.ok {
+  fill: none;
+  stroke: var(--color-accent);
+}
+
+.check {
+  stroke: var(--color-accent);
+}
+
+@media (max-width: 767px) {
+  .terminal text,
+  .tab {
+    display: none;
+  }
+
+  .stageText {
+    display: none;
+  }
+}
+
+/* Escritorio: texto en 5 columnas y gráfico protagonista en 7. */
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-48);
+  }
+}

@@ -8,6 +8,7 @@ import LabToolbar from "./_components/LabToolbar";
 import Mountable from "./_components/Mountable";
 import Blueprint from "./_experiments/Blueprint";
 import BlueprintOptimized from "./_experiments/BlueprintOptimized";
+import HeroFlowLab from "./_experiments/HeroFlowLab";
 import InputOutput from "./_experiments/InputOutput";
 import SystemAssembly from "./_experiments/SystemAssembly";
 import ImageReveal from "./_experiments/micro/ImageReveal";
@@ -88,6 +89,9 @@ export default function MotionLabPage() {
               <a href="#input-output">B · From Input to Output</a>
             </li>
             <li>
+              <a href="#hero-flow">B2 · Hero</a>
+            </li>
+            <li>
               <a href="#blueprint">C · Interactive Blueprint</a>
             </li>
             <li>
@@ -125,6 +129,22 @@ export default function MotionLabPage() {
         tech={["SVG", "Web Animations API", "IntersectionObserver"]}
       >
         <InputOutput />
+      </Experiment>
+
+      <Experiment
+        id="hero-flow"
+        index="Experimento B2"
+        title="From Input to Output · Hero"
+        concept="Variante para el Hero: necesidad, análisis y estructuración, desarrollo e integración y solución funcional. Compara la reproducción automática con la progresión por scroll."
+        tech={[
+          "SVG",
+          "Web Animations API",
+          "clip-path",
+          "IntersectionObserver",
+          "visibilitychange",
+        ]}
+      >
+        <HeroFlowLab />
       </Experiment>
 
       <Experiment
