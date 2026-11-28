@@ -1,10 +1,10 @@
 # Animaciones e interacciones — Jump Studios
 
 **Proyecto:** JumpStudiosWeb
-**Versión del documento:** 1.2
+**Versión del documento:** 1.3
 **Fecha:** 28/11/2026
-**Etapa:** Sprint 2.5.3
-**Estado:** Base para la primera implementación. Concepto del Hero provisional. Experimentación y validación en curso (secciones 10 y 11).
+**Etapa:** Integración de motion en la landing
+**Estado:** B2 integrado en el Hero y C2 en Servicios (sección 12). El laboratorio se conserva como herramienta de desarrollo (secciones 10 y 11).
 
 ## 1. Objetivo
 
@@ -35,8 +35,9 @@ tecnológica.
   estado visual estable, sin movimiento continuo.
 - Títulos con aparición escalonada.
 
-Este concepto es provisional y podrá cambiar durante el
-rediseño.
+Implementado con el concepto B2 «From Input to Output»
+(sección 12.1). La aparición escalonada de los títulos no se
+implementó.
 
 ## 4. Secciones
 
@@ -118,7 +119,6 @@ de docs/04-architecture.md, sección 9.2.
 
 ## 9. Pendientes
 
-- Diseño concreto del diagrama del Hero.
 - Valores exactos de las curvas.
 - Decisión sobre las ilustraciones técnicas de Hardware.
 - Validación del rendimiento en dispositivos móviles reales.
@@ -132,7 +132,7 @@ está aprobado para la landing.
 
 | Elemento | Animación | Archivo |
 |---|---|---|
-| Diagrama del Hero | Apilado inicial de las capas, escalonado (`--motion-reveal`, `--motion-stagger`) | src/components/sections/Hero/SystemDiagram.module.css |
+| Diagrama del Hero | Sustituido por B2 al integrar motion (sección 12.1); SystemDiagram se eliminó | — |
 | Button | Transición de color, fondo y borde; desplazamiento de 1 px en `:active` | src/components/ui/Button/Button.module.css |
 | Servicios | Transición del borde al pasar el puntero | src/components/sections/Services/Services.module.css |
 | Destacados | Transición del borde de las capturas al pasar el puntero | src/components/sections/Featured/Featured.module.css |
@@ -449,3 +449,167 @@ Comprobar en cada dispositivo:
   antes que el tamaño del gráfico.
 - No integrar hasta probar Chromium, Safari y al menos un móvil
   real.
+
+## 12. Integración en la landing
+
+El responsable probó B2 y C2 y aprobó la dirección: B2 en el
+Hero y C2 en Servicios. Decidió integrarlos antes de completar
+las pruebas en Chromium, Safari y móviles reales que
+recomendaba la sección 11.11; esas pruebas siguen pendientes
+antes de publicar.
+
+### 12.1. Hero: B2 en modalidad automática
+
+Archivos: src/components/sections/Hero/HeroFlow.tsx y
+HeroFlow.module.css. Sustituye a SystemDiagram, que se eliminó.
+
+- Composición: etiqueta, título, descripción y acciones sin
+  cambios. El diagrama ocupa la mitad derecha entre 1024 y
+  1279 px y 7 de 12 columnas desde 1280 px, con un máximo de
+  48rem; en móvil y tableta va debajo del texto. Entre 1024 y
+  1279 px, con 5 columnas, el título necesitaba 5 líneas y
+  dejaba las acciones fuera de la primera pantalla.
+- Leyenda: las cuatro etapas (Necesidad, Análisis y
+  estructuración, Desarrollo e integración, Solución
+  funcional) son una lista ordenada real en el `figcaption`,
+  con una barra de progreso horizontal por etapa. Las frases
+  descriptivas del laboratorio no se trasladaron: no son
+  contenido comercial aprobado.
+- Línea de tiempo: la misma del laboratorio (7 s, Web
+  Animations API). Diferencia: las etapas no se atenúan al
+  terminar; el estado final deja todas completas, igual que el
+  marcado.
+- Control «Pausar» / «Reanudar» / «Repetir»: la animación dura
+  más de 5 s y empieza sola (WCAG 2.2.2). Sin animación queda
+  oculto conservando su espacio.
+- Suspensión: solo avanza con al menos el 40 % del diagrama
+  en pantalla y la pestaña visible. Si el diagrama carga bajo
+  el pliegue (320 px), espera en el estado inicial hasta
+  entrar en pantalla.
+- Movimiento reducido: no se crean animaciones; el marcado es
+  el estado final. Si la preferencia se activa durante la
+  reproducción, las animaciones se cancelan.
+- Sin JavaScript: estado final completo. Con JavaScript, el
+  gráfico se oculta hasta preparar la animación
+  (`@media (scripting: enabled) and (prefers-reduced-motion:
+  no-preference)`) para no mostrar el estado final y saltar al
+  inicial al hidratar. Los navegadores sin esa consulta ven ese
+  salto, sin pérdida de contenido.
+- Optimizaciones: se descartó un fundido de opacidad sobre el
+  SVG completo (55,4–57,6 FPS frente a 58,6–58,7 sin él) y se
+  limitó el ancho a 48rem (1920 px: 56,9 FPS a 830 px de
+  ancho; 58,9–59,4 FPS a 768 px). El SVG animado se repinta
+  completo en cada fotograma: el coste crece con su área.
+- La modalidad scroll queda solo en el laboratorio.
+
+### 12.2. Servicios: C2 en Software a medida
+
+Archivos: src/components/sections/Services/ServiceBlueprint.tsx
+y ServiceBlueprint.module.css.
+
+- Ubicación: dentro de la tarjeta Midnight de Software a
+  medida, el servicio principal. En escritorio la tarjeta
+  ocupa todo el ancho con la proporción del Hero (texto en 5
+  columnas, plano en 7). Debajo, Desarrollo web a la izquierda
+  y los servicios complementarios apilados a la derecha. En
+  móvil y tableta, el plano va bajo las capacidades.
+- Tamaño: el plano mide el 80 % de su columna, con un máximo
+  de 40rem (unidades de contenedor `cqi`). Es el tamaño que la
+  sección 11.7 midió a 60 FPS. En móvil ocupa el 88 % y la
+  pieza llega a los bordes de la tarjeta; por debajo de 480 px
+  las etiquetas se compactan y omiten el índice para no
+  pisarse.
+- Optimizaciones de C2 conservadas: trazos escalables
+  (sin `vector-effect: non-scaling-stroke` en las capas 3D,
+  grosor de 1,5 unidades del viewBox) y etiquetas elevadas una
+  a una, sin capa completa. En móvil se mantiene
+  `non-scaling-stroke`: con el plano pequeño los trazos
+  escalados quedarían por debajo de 1 px y el área es baja.
+  Descartadas: transformación directa, grilla como imagen y
+  contención (sin mejora o peor, sección 11.7).
+- Interacción: inclinación con puntero fino (máximo 8°) y
+  separación de capas al acercarlo. El gesto táctil desplaza
+  la página. Los botones Planta, Isométrica y Explosionada
+  (`aria-pressed`, 44 px de alto) son el equivalente táctil y
+  de teclado. Se quitó `touch-action: pan-y` para no impedir
+  el zoom con dos dedos.
+- Suspensión: el bucle de inclinación solo corre mientras el
+  puntero se mueve sobre el plano; las vistas cambian con
+  transiciones CSS. No hay nada en ejecución fuera de
+  pantalla.
+- Movimiento reducido: sin inclinación; las vistas cambian sin
+  transición (tokens a 0 ms).
+
+### 12.3. Código retirado
+
+- src/components/sections/Hero/SystemDiagram.tsx y su CSS:
+  diagrama anterior del Hero y su animación de apilado.
+- Diagrama «Integration» de ServiceDiagram y el estilo `.bus`,
+  sin uso tras el cambio.
+- No se añadieron ni retiraron dependencias: no había
+  dependencias de animación instaladas.
+- /motion-lab se conserva sin cambios hasta que se apruebe su
+  eliminación.
+
+### 12.4. Rendimiento (build de producción, Firefox 161 sin interfaz)
+
+Mismas condiciones que la sección 11.5 (Intel Core Ultra 7
+155U, composición por software). Mediciones reales de
+intervalos de `requestAnimationFrame`; CPU en % de un núcleo,
+de todos los procesos de Firefox.
+
+| Ancho | Página, scroll 6 s | Hero, reproducción (FPS / > 20 ms / CPU) | Plano, puntero 5 s (FPS / CPU) | Plano, cambio de vistas | Servicios, scroll |
+|---|---|---|---|---|---|
+| 320 | 60,2 | 60,1 / 0 / 55 % | 60,2 / 50 % | 60 | 60 |
+| 390 | 60,2 | 59,9 / 1 / 62 % | 60 / 44 % | 60 | 60 |
+| 768 | 60,2 | 59,9 / 1 / 114 % | 60 / 77 % | 60 | 60 |
+| 1024 | 60,2 | 59,9 / 1 / 86 % | 60 / 60 % | 60 | 60 |
+| 1440 | 60,2 | 58,6–58,7 / 10–11 / 101–104 % | 60 / 87 % | 60 | 60 |
+| 1920 | 60,2 | 58,9–59,4 / 5–9 / 89–90 % | 60 / 102 % | 60 | 60 |
+
+- Plano: 60 FPS en todos los anchos (C en el laboratorio, a
+  56rem: 45–49 FPS).
+- Hero a 1440 px: máximo 34 ms por fotograma, ninguno
+  > 50 ms (B2 en el laboratorio: 57,7 FPS, 15 > 20 ms).
+- Hero fuera de pantalla: animación en pausa, CPU 1,6 %.
+  Pestaña oculta: en pausa, CPU 1,0 %; se reanuda al volver.
+- Gesto táctil sobre el plano: inclinación 0°.
+- JavaScript: el fragmento que contiene ambos componentes pesa
+  34,5 KB (11,2 KB comprimido con gzip).
+- Ejecución prolongada, 126 s a 1440 px (9 ciclos de
+  reproducción del Hero, puntero sobre el plano, cambio de
+  vista y scroll de la página): Hero 55,9–58,7 FPS por ciclo;
+  CPU media 92 %; memoria 643 → 737 → 730 → 733 MB PSS
+  (estable tras el primer ciclo); escuchas, observadores,
+  animaciones y rAF pendientes constantes, ninguna animación en
+  curso al terminar cada ciclo.
+
+### 12.5. Accesibilidad comprobada
+
+Firefox 161, build de producción, 1440 px:
+
+- Teclado: orden de tabulación Saltar al contenido, cabecera,
+  Iniciar proyecto, Ver proyectos, Pausar, Planta, Isométrica,
+  Explosionada; todos con `:focus-visible` (contorno de 2 px).
+  Enter pausa el Hero («Reanudar»); Espacio activa Planta y
+  actualiza `aria-pressed`.
+- Movimiento reducido (`ui.prefersReducedMotion`): 0
+  animaciones; diagrama y leyenda en estado final; control del
+  Hero oculto y desactivado; vistas del plano sin transición;
+  el puntero no inclina la escena.
+- Sin JavaScript: Hero con la solución y las cuatro etapas
+  completas; plano en vista isométrica.
+- Sin errores ni avisos del sitio en consola.
+- Sin desplazamiento horizontal en 320, 390, 768, 1024, 1440 y
+  1920 px. Sin scroll hijacking: ninguna animación depende del
+  scroll.
+
+### 12.6. Pendiente
+
+- Chromium, Safari y móviles reales (procedimientos en las
+  secciones 11.9 y 11.10, ahora sobre la landing:
+  http://127.0.0.1:3111/ con `npx next start -H 127.0.0.1 -p
+  3111` tras `npm run build`).
+- Medir en un equipo con composición por GPU.
+- Revisión visual del responsable.
+- Aprobar la eliminación de /motion-lab.
