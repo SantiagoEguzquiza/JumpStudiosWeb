@@ -25,6 +25,10 @@ button {
   font: inherit;
 }
 
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   font-family: var(--font-family-base);
   font-size: var(--font-size-body);

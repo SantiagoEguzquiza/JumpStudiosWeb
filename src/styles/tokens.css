@@ -52,6 +52,9 @@
   --content-max-width: 90rem;
   --section-space: var(--space-64);
 
+  /* Altura del Header fijo; también desplaza los destinos de las anclas. */
+  --header-height: 5rem;
+
   /* Bordes y radios */
   --border-width: 1px;
   --radius-none: 0;

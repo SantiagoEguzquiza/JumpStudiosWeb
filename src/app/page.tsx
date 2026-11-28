@@ -1,11 +1,42 @@
-// Página provisional: solo verifica Next.js, CSS Modules y el alias @/*.
-import styles from "@/app/page.module.css";
+import Header from "@/components/layout/Header/Header";
+import Hero from "@/components/sections/Hero/Hero";
+import Container from "@/components/ui/Container/Container";
+import Section from "@/components/ui/Section/Section";
+import SectionHeading from "@/components/ui/SectionHeading/SectionHeading";
+
+// Secciones provisionales: solo existen para probar la navegación del
+// Header. Se sustituirán por los componentes de src/components/sections.
+const placeholders = [
+  { id: "servicios", title: "Servicios", context: "light" },
+  { id: "destacados", title: "Destacados", context: "light" },
+  { id: "nosotros", title: "Nosotros", context: "light" },
+  { id: "contacto", title: "Contacto", context: "dark" },
+] as const;
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <h1>Jump Studios</h1>
-      <p>Base técnica en construcción.</p>
-    </main>
+    <>
+      <Header />
+      <main id="contenido">
+        <Hero />
+        {placeholders.map(({ id, title, context }) => (
+          <Section
+            key={id}
+            id={id}
+            context={context}
+            aria-labelledby={`${id}-titulo`}
+          >
+            <Container>
+              <SectionHeading
+                id={`${id}-titulo`}
+                label="Sección provisional"
+                title={title}
+                intro="Pendiente de implementación."
+              />
+            </Container>
+          </Section>
+        ))}
+      </main>
+    </>
   );
 }
