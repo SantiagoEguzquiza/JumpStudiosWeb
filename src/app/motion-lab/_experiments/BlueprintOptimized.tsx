@@ -41,19 +41,50 @@ const optimizations = [
     label: "Contención",
     detail: "contain: strict en el visor y backface-visibility: hidden.",
   },
+  {
+    id: "notes",
+    label: "Etiquetas sin capa completa",
+    detail:
+      "Las etiquetas se elevan una a una; desaparece una capa 3D transparente del tamaño del plano.",
+  },
+  {
+    id: "compact",
+    label: "Plano compacto",
+    detail:
+      "40rem en lugar de 56rem. Reduce el área que se compone en cada fotograma; cambia el diseño, solo para comparar.",
+  },
 ] as const;
 
 type Optimization = (typeof optimizations)[number]["id"];
+
+function notes(className: string) {
+  return modules.map(({ name, x, y }, index) => (
+    <span
+      key={name}
+      className={className}
+      style={{ left: pct(x, 800), top: pct(y, 520) }}
+      data-note
+    >
+      <span className={base.noteIndex}>
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      {name}
+    </span>
+  ));
+}
 
 export default function BlueprintOptimized() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<View>("iso");
   const [enabled, setEnabled] = useState<Record<Optimization, boolean>>({
-    direct: true,
+    // Activadas por defecto solo las que no empeoraron las mediciones.
+    direct: false,
     strokes: true,
-    raster: true,
-    contain: true,
+    raster: false,
+    contain: false,
+    notes: true,
+    compact: false,
   });
 
   useEffect(() => {
@@ -61,7 +92,6 @@ export default function BlueprintOptimized() {
     const scene = sceneRef.current;
     if (!viewport || !scene) return;
 
-    const notes = scene.querySelectorAll<HTMLElement>("[data-note]");
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
     let frame = 0;
@@ -72,8 +102,13 @@ export default function BlueprintOptimized() {
       if (viewport.dataset.direct === "true") {
         // Solo cambian cinco elementos; el resto del árbol no se recalcula.
         scene.style.transform = `rotateX(calc(var(--view-rx) + ${y})) rotateZ(calc(var(--view-rz) + ${x}))`;
-        notes.forEach((note) => {
-          note.style.transform = `rotateZ(calc(-1 * (var(--view-rz) + ${x}))) rotateX(calc(-1 * (var(--view-rx) + ${y}))) translateY(calc(-100% - 8px))`;
+        // Las etiquetas sueltas conservan su elevación en Z.
+        const lift =
+          viewport.dataset.notes === "true"
+            ? "translateZ(calc(3 * (var(--spread) + var(--lift)) * var(--w) * 0.05)) "
+            : "";
+        scene.querySelectorAll<HTMLElement>("[data-note]").forEach((note) => {
+          note.style.transform = `${lift}rotateZ(calc(-1 * (var(--view-rz) + ${x}))) rotateX(calc(-1 * (var(--view-rx) + ${y}))) translateY(calc(-100% - 8px))`;
         });
       } else {
         scene.style.setProperty("--tilt-x", x);
@@ -180,6 +215,8 @@ export default function BlueprintOptimized() {
         data-strokes={enabled.strokes}
         data-raster={enabled.raster}
         data-contain={enabled.contain}
+        data-notes={enabled.notes}
+        data-compact={enabled.compact}
       >
         <div ref={sceneRef} className={base.scene} data-view={view}>
           <div
@@ -201,24 +238,16 @@ export default function BlueprintOptimized() {
           >
             <PartsLayer />
           </div>
-          <div
-            className={`${base.layer} ${styles.layer}`}
-            style={{ "--depth": 3 } as CSSProperties}
-          >
-            {modules.map(({ name, x, y }, index) => (
-              <span
-                key={name}
-                className={base.note}
-                style={{ left: pct(x, 800), top: pct(y, 520) }}
-                data-note
-              >
-                <span className={base.noteIndex}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {name}
-              </span>
-            ))}
-          </div>
+          {enabled.notes ? (
+            notes(`${base.note} ${styles.floating}`)
+          ) : (
+            <div
+              className={`${base.layer} ${styles.layer}`}
+              style={{ "--depth": 3 } as CSSProperties}
+            >
+              {notes(base.note)}
+            </div>
+          )}
         </div>
       </div>
     </>
