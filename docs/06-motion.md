@@ -1,10 +1,10 @@
 # Animaciones e interacciones — Jump Studios
 
 **Proyecto:** JumpStudiosWeb
-**Versión del documento:** 1.1
+**Versión del documento:** 1.2
 **Fecha:** 28/11/2026
-**Etapa:** Sprint 2.5.2
-**Estado:** Base para la primera implementación. Concepto del Hero provisional. Experimentación en curso (sección 10).
+**Etapa:** Sprint 2.5.3
+**Estado:** Base para la primera implementación. Concepto del Hero provisional. Experimentación y validación en curso (secciones 10 y 11).
 
 ## 1. Objetivo
 
@@ -220,3 +220,232 @@ gráfica verificada):
   `stroke-dashoffset` (el valor queda en 0); los trazos que se
   dibujan a partir de variables deben usar
   `calc(... * 1px)`.
+
+## 11. Validación y refinamiento (Sprint 2.5.3)
+
+Ningún concepto está aprobado para la landing. Los resultados de
+esta sección corresponden al laboratorio, no a la página
+comercial.
+
+### 11.1. Evaluación del responsable
+
+- El laboratorio se valoró positivamente.
+- Interactive Blueprint (C) fue el concepto más impresionante
+  visualmente.
+- From Input to Output (B) se consideró el más adecuado para
+  Jump Studios.
+
+### 11.2. Selección provisional
+
+| Concepto | Uso candidato |
+|---|---|
+| B, en su variante B2 | Animación protagonista del Hero |
+| C | Interacción destacada dentro de Servicios |
+| A | Recurso secundario |
+
+### 11.3. Variante B2
+
+Ruta: /motion-lab#hero-flow. Se conserva B para comparar.
+
+- Composición tipo Hero: etiqueta, eslogan oficial y lista de
+  cuatro etapas sincronizada con un gráfico que ocupa 7 de 12
+  columnas.
+- Etapas: Necesidad (fragmentos dispersos), Análisis y
+  estructuración (una línea de lectura recorre la estructura y
+  una máscara revela las guías; los fragmentos sobrantes se
+  descartan), Desarrollo e integración (componentes con
+  volumen, conexiones y señales) y Solución funcional (una
+  interfaz conceptual se revela con una máscara y se activa la
+  salida).
+- La interfaz final es conceptual: sin datos, cifras ni marcas.
+- Una sola línea de tiempo de Web Animations API. Modalidad
+  automática: 7 s, se inicia al estar visible al 40 %, se
+  pausa fuera de pantalla y con la pestaña oculta y puede
+  repetirse. Modalidad scroll: recorrido de 180svh (80 % de una
+  pantalla adicional) que empieza con la etapa 1 visible.
+- El marcado inicial es el estado final: sin JavaScript o con
+  movimiento reducido se ven la solución y las cuatro etapas.
+
+### 11.4. Entorno de validación sobre producción
+
+- Copia temporal del commit actual fuera del repositorio (git
+  archive en el directorio temporal de la sesión, con una copia
+  de node_modules). Solo en esa copia la guarda de /motion-lab
+  admite una variable de entorno (`LAB_ALLOW=1`); la rama
+  mantiene el 404 en producción.
+- `next build` y `next start -H 127.0.0.1 -p 3110`: servidor
+  solo en la interfaz local.
+- Los nueve recursos JS y CSS que carga la landing son
+  idénticos byte a byte entre el build de la rama y el de la
+  copia: el laboratorio no altera la landing.
+- JavaScript exclusivo del laboratorio: un fragmento de 45,2 KB
+  (12,0 KB con gzip).
+
+### 11.5. Condiciones de medición
+
+- Equipo: Intel Core Ultra 7 155U (14 hilos), 32 GB de RAM,
+  gráfica integrada Intel Meteor Lake; Fedora 44.
+- Navegador: Firefox 161 sin interfaz gráfica. WebGL informa
+  «Intel(R) HD Graphics, or similar» (cadena genérica de
+  Firefox); el modo de composición no es observable desde la
+  página. Los resultados son coherentes con una composición
+  limitada por CPU (el coste crece con el área, sección 11.7).
+- Fotogramas: intervalos de requestAnimationFrame en la página.
+  «> 20 ms» cuenta fotogramas que superan el presupuesto de
+  16,7 ms con margen para la fluctuación del temporizador.
+- Tareas largas: Firefox no implementa `longtask` ni
+  `long-animation-frame`; se usan los fotogramas de más de
+  50 ms como aproximación.
+- CPU: suma de tiempo de CPU de todos los procesos de la
+  instancia de Firefox dividida por el tiempo real (100 % = un
+  núcleo). Memoria: PSS sumada de esos procesos.
+- No representan móviles reales, otros navegadores ni equipos
+  con composición acelerada por GPU.
+
+### 11.6. Resultados (build de producción)
+
+| Escenario | Ancho | FPS | Mediana / p95 / p99 (ms) | > 20 ms | > 50 ms | CPU |
+|---|---|---|---|---|---|---|
+| Landing, scroll de 6 s (referencia) | 1440 | 60 | 17,1 / 17,1 / 17,2 | 0 | 0 | 21 % |
+| A, scroll de ida y vuelta | 1440 | 59,3 | 17,1 / 17,1 / 33,2 | 4 | 0 | 144 % |
+| B, reproducción completa | 1440 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 41 % |
+| B2 automático | 1440 | 57,7 | 17,1 / 17,1 / 33,2 | 15 | 1 | 113 % |
+| B2 scroll de ida y vuelta | 1440 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 90 % |
+| C, puntero 5 s (4 pasadas) | 1440 | 45,2–48,6 | 17,1 / 33,2–34,1 / 34,2 | 57–74 | 0 | 122–127 % |
+| C, scroll | 1440 | 56,3–57,3 | 17,1 / 17,1–33,2 / 33,2 | 11–15 | 0 | 39–44 % |
+| Microinteracciones en reposo | 1440 | 60 | 17,1 / 17,1 / 17,2 | 0 | 0 | 3 % |
+| Landing, scroll de 6 s (referencia) | 390 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 18 % |
+| A, scroll de ida y vuelta | 390 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 65 % |
+| B, reproducción completa | 390 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 20 % |
+| B2 automático | 390 | 59,9 | 17,1 / 17,1 / 17,1 | 1 | 0 | 52 % |
+| B2 scroll de ida y vuelta | 390 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 55 % |
+| C, puntero 5 s | 390 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 45 % |
+| C, scroll | 390 | 60 | 17,1 / 17,1 / 17,1 | 0 | 0 | 19 % |
+
+Ejecución prolongada (1440 px, 125 s, 8 ciclos de B2
+automático, inclinación de C2 durante 3 s y scroll de A):
+
+- FPS de B2 por ciclo: 58,3–58,7, sin degradación.
+- CPU media: 121 %.
+- Memoria PSS: 632,8 MB al inicio, 705,1 MB a los 47 s,
+  701,5 MB a los 94 s y 703,0 MB al final: crece en el primer
+  ciclo y se estabiliza.
+- Listeners, observers, animaciones y fotogramas pendientes
+  constantes entre ciclos.
+
+Limpieza al desmontar (control «Desmontar» de cada experimento,
+con contadores instrumentados en la página): cada experimento
+retira al desmontarse sus listeners de ventana, documento y
+puntero, su IntersectionObserver y sus animaciones, y al volver
+a montarse los contadores regresan al mismo valor; no hay
+acumulación.
+
+Pestaña oculta: B2 pasa a pausa al ocultarse la pestaña y se
+reanuda al volver; con la pestaña del laboratorio oculta la
+instancia consume un 4 % de CPU.
+
+Táctil: con un puntero táctil simulado, C se inclina
+(0,109°); C2 ignora el puntero táctil y el gesto queda para el
+scroll.
+
+### 11.7. Optimización de C
+
+C se conserva sin cambios; C2 permite activar cada optimización
+por separado. Inclinación con el puntero durante 5 s a 1440 px:
+
+| Configuración de C2 | FPS (pasadas) | Scroll (FPS) |
+|---|---|---|
+| Sin optimizaciones | 43,2–48,2 | 57,3–59,3 |
+| Transformación directa | 46,8 | 56,5 |
+| Trazos escalables | 46,4–47,6 | 58,5–59,7 |
+| Grilla como imagen | 40,4 (peor) | 55,0 |
+| Contención | 47,2 | 56,3 |
+| Etiquetas sin capa completa | 47,6–48,0 | 58,3 |
+| Trazos escalables y etiquetas | 48,6–48,8 | 57,0–59,5 |
+| Todas salvo la grilla como imagen | 48,0–48,2 | 56,5–57,0 |
+
+Diagnóstico con C sin modificar, variando solo el ancho del
+plano: 56rem, 48,4 FPS; 40rem, 60 FPS (CPU 87 %); 28rem, 60 FPS
+(CPU 56 %). En la vista Planta, sin escorzo y con más píxeles
+visibles, 33,8 FPS.
+
+Conclusión: en este entorno el coste lo determina el área de
+las cuatro capas 3D que se componen en cada fotograma, no el
+JavaScript, los estilos ni la cantidad de elementos SVG.
+Ninguna optimización de código cambia el resultado más allá
+del ruido de medición; la grilla como imagen lo empeora.
+C2 activa por defecto solo trazos escalables y etiquetas sin
+capa completa (neutrales) e ignora el puntero táctil. La opción
+«Plano compacto» de 40rem alcanza 60 FPS pero cambia el diseño:
+queda solo para comparar. Antes de reducir el plano debe
+medirse en equipos con composición por GPU; en Servicios, una
+columna de unos 40rem encajaría sin forzar el diseño.
+
+### 11.8. Reproducción automática frente a scroll (B2)
+
+| | Automático | Scroll |
+|---|---|---|
+| Lectura del mensaje inicial | Inmediata, sin desplazarse | Inmediata: la etapa 1 está visible al llegar |
+| Coste de desplazamiento | Ninguno | 80 % de una pantalla adicional antes de la sección siguiente |
+| Control del usuario | Repetir; pausa fuera de pantalla y con la pestaña oculta | Total: avanza y retrocede con el scroll |
+| Riesgo | Pasar de largo antes de que termine (7 s) | Alarga el Hero y depende de que el usuario se desplace |
+| Rendimiento a 1440 px | 57,7 FPS; 15 fotogramas > 20 ms | 60 FPS; 0 fotogramas > 20 ms |
+
+### 11.9. Compatibilidad
+
+- Firefox 161: probado.
+- Chromium: no está instalado. Procedimiento propuesto sin
+  modificar el proyecto, pendiente de autorización porque
+  descarga o instala software: instalar el paquete del sistema
+  (`sudo dnf install chromium`) o descargar solo el navegador
+  de Playwright en un directorio temporal ajeno al repositorio
+  (`npx playwright install chromium`, que guarda el binario en
+  ~/.cache/ms-playwright). Después, abrir
+  http://127.0.0.1:3110/motion-lab sobre el build aislado.
+- WebKitGTK 2.54.2 (Epiphany 50.6, motor WebKit de Linux): se
+  intentó automatizarlo con WebKitWebDriver dentro de un
+  compositor sin pantalla aislado; la sesión se abrió, pero la
+  navegación agotó el tiempo (faltan servicios de escritorio en
+  ese entorno). No hay resultados. WebKitGTK no equivale a
+  Safari.
+- Safari (macOS e iOS): no probado; no hay un entorno
+  compatible.
+- Móviles reales: no probados.
+
+### 11.10. Prueba manual en un móvil real
+
+El servidor no se expone a la red sin autorización. Opciones:
+
+1. Android por USB, sin exponer el servidor: activar la
+   depuración USB, ejecutar `adb reverse tcp:3110 tcp:3110` y
+   abrir http://127.0.0.1:3110/motion-lab en Chrome del móvil.
+2. iPhone: requiere un Mac con Safari (Inspector web) o
+   autorizar temporalmente que el servidor escuche en la red
+   local.
+
+Comprobar en cada dispositivo:
+
+- B2 en modalidad Automático y Scroll: fluidez, legibilidad de
+  las etapas y si el mensaje se entiende sin esperar.
+- A: avance con el scroll y retroceso sin saltos.
+- C y C2: el gesto táctil desplaza la página; las vistas
+  Planta, Isométrica y Explosionada responden.
+- Ajuste de movimiento reducido del sistema: estado final sin
+  animaciones.
+- Orientación vertical y horizontal.
+- Temperatura y batería tras dos minutos de uso.
+
+### 11.11. Recomendaciones para el Hero
+
+- Usar B2 en modalidad automática: el Hero está en la primera
+  pantalla, se entiende sin desplazarse y no alarga la página.
+  La modalidad scroll encaja mejor en una sección posterior.
+- Mantener la lista de etapas como texto real visible y el
+  estado final en el marcado.
+- Conservar el gráfico en 7 de 12 columnas; es la mejora de
+  protagonismo que pedía la auditoría.
+- Si los móviles reales muestran tirones al revelar la
+  interfaz, reducir las animaciones simultáneas de la etapa 4
+  antes que el tamaño del gráfico.
+- No integrar hasta probar Chromium, Safari y al menos un móvil
+  real.
