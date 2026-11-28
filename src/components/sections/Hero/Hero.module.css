@@ -1,0 +1,89 @@
+.hero {
+  display: flex;
+  align-items: center;
+}
+
+.layout {
+  align-items: center;
+  row-gap: var(--space-64);
+}
+
+.content,
+.diagram {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.title {
+  margin-block-start: var(--space-24);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-black);
+}
+
+.line {
+  display: block;
+}
+
+/* Verde sobre Midnight: 6,6:1. */
+.accent {
+  color: var(--color-accent);
+}
+
+.description {
+  max-width: 32rem;
+  margin-block-start: var(--space-24);
+  font-size: var(--font-size-intro);
+  color: var(--color-text-muted);
+}
+
+/* Móvil: botones a todo el ancho, uno debajo del otro. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-block-start: var(--space-48);
+}
+
+.diagram {
+  justify-self: center;
+  width: 100%;
+  max-width: 30rem;
+}
+
+@media (min-width: 480px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .diagram {
+    grid-column: 2 / span 6;
+  }
+}
+
+/* Escritorio: contenido y diagrama en mitades de la grilla de 12 columnas. */
+@media (min-width: 1024px) {
+  /* Altura generosa sin forzar 100vh: se limita en pantallas altas. */
+  .hero {
+    min-height: min(calc(100svh - var(--header-height)), 60rem);
+  }
+
+  .content {
+    grid-column: 1 / span 6;
+  }
+
+  .diagram {
+    grid-column: 7 / span 6;
+    justify-self: end;
+    max-width: 28rem;
+  }
+}

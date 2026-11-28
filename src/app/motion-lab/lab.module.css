@@ -1,0 +1,232 @@
+/* Estilos del laboratorio. Se eliminan junto con la ruta. */
+
+.lab {
+  min-height: 100svh;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Movimiento reducido simulado: mismas duraciones nulas que tokens.css. */
+.lab[data-reduced="true"] {
+  --motion-instant: 0ms;
+  --motion-fast: 0ms;
+  --motion-normal: 0ms;
+  --motion-slow: 0ms;
+  --motion-reveal: 0ms;
+  --motion-stagger: 0ms;
+}
+
+/* Pausa global y suspensión de los experimentos fuera de pantalla. */
+.lab[data-paused="true"] *,
+.experiment[data-offscreen="true"] * {
+  animation-play-state: paused !important;
+}
+
+.intro,
+.heading {
+  display: grid;
+  gap: var(--space-16);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin-inline: auto;
+}
+
+.intro {
+  padding-block: var(--space-64) var(--space-48);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.index {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.labTitle {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-black);
+}
+
+.title {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-black);
+}
+
+.concept {
+  max-width: 44rem;
+  font-size: var(--font-size-intro);
+  color: var(--color-text-muted);
+}
+
+.nav,
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech li {
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-32);
+  padding-block-start: var(--space-16);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-accent);
+}
+
+.support {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: var(--space-4) var(--space-12);
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+.support dd {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.experiment {
+  padding-block: var(--space-96) var(--space-64);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.experiment > .heading {
+  margin-block-end: var(--space-48);
+}
+
+.mount {
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin: 0 auto var(--space-16);
+}
+
+/* Barra de control de cada experimento. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-24);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin-inline: auto;
+}
+
+.control {
+  min-height: 2.75rem;
+  padding-inline: var(--space-16);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-ease-state);
+}
+
+.control:hover {
+  border-color: var(--color-text);
+}
+
+.control[aria-pressed="true"] {
+  border-color: var(--color-accent);
+}
+
+.range {
+  display: inline-flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: var(--space-12);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+.range input {
+  flex: 1;
+  accent-color: var(--color-accent);
+}
+
+.readout {
+  min-width: 4ch;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  color: var(--color-text);
+}
+
+/* Microinteracciones: paneles independientes. */
+.micro {
+  display: grid;
+  gap: var(--space-24);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin-inline: auto;
+}
+
+.demo {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.demo > .control {
+  justify-self: start;
+}
+
+.demoTitle {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .micro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .micro {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  /* Tres paneles arriba y dos más anchos abajo. */
+  .micro > :nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .micro > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

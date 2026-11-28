@@ -1,11 +1,25 @@
-// Página provisional: solo verifica Next.js, CSS Modules y el alias @/*.
-import styles from "@/app/page.module.css";
+import Footer from "@/components/layout/Footer/Footer";
+import Header from "@/components/layout/Header/Header";
+import About from "@/components/sections/About/About";
+import Contact from "@/components/sections/Contact/Contact";
+import Featured from "@/components/sections/Featured/Featured";
+import Hardware from "@/components/sections/Hardware/Hardware";
+import Hero from "@/components/sections/Hero/Hero";
+import Services from "@/components/sections/Services/Services";
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <h1>Jump Studios</h1>
-      <p>Base técnica en construcción.</p>
-    </main>
+    <>
+      <Header />
+      <main id="contenido">
+        <Hero />
+        <Services />
+        <Featured />
+        <Hardware />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

@@ -1,0 +1,50 @@
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Trazos de 1 px reales a cualquier escala. */
+.svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.frame,
+.box {
+  fill: none;
+  stroke: var(--color-text);
+}
+
+.detail,
+.line {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.measure {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+/* Relleno de acento: solo como superficie, nunca como texto. */
+.fill {
+  fill: var(--color-accent);
+  stroke: var(--color-accent-border);
+}
+
+.bus {
+  fill: none;
+  stroke: var(--color-accent);
+}
+
+.link {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-dasharray: 4 3;
+}
+
+.node {
+  fill: var(--color-accent);
+  stroke: var(--color-accent-border);
+}

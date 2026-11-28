@@ -1,0 +1,154 @@
+.layout {
+  row-gap: var(--space-48);
+}
+
+.heading,
+.text,
+.strengths,
+.values {
+  grid-column: 1 / -1;
+}
+
+/* Tipografía protagonista: el título adopta la escala del h1 y supera el
+   ancho máximo de SectionHeading. */
+.layout .heading {
+  max-width: none;
+}
+
+.heading h2 {
+  font-size: var(--font-size-h1);
+}
+
+.line {
+  display: block;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-24);
+  max-width: 44rem;
+  color: var(--color-text-muted);
+}
+
+.lead {
+  font-size: var(--font-size-intro);
+  color: var(--color-text);
+}
+
+.label {
+  margin-block-end: var(--space-16);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding-block: var(--space-8);
+  border-block-start: var(--border-width) solid var(--color-border);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Valores: filas de una tabla arquitectónica alineadas con la grilla. */
+.values,
+.valueList,
+.value {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.values > *,
+.valueList,
+.value {
+  grid-column: 1 / -1;
+}
+
+.valueList {
+  margin: 0;
+}
+
+.value {
+  row-gap: var(--space-8);
+  padding-block: var(--space-24);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.value:first-child {
+  border-block-start-color: var(--color-text);
+}
+
+.valueName,
+.valueDescription {
+  grid-column: 1 / -1;
+}
+
+.valueName {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-heading);
+}
+
+.index {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+.valueDescription {
+  margin: 0;
+  font-size: var(--font-size-intro);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .valueName {
+    grid-column: 1 / span 4;
+  }
+
+  .valueDescription {
+    grid-column: 5 / span 4;
+  }
+}
+
+/* Escritorio: diferenciales a la izquierda y texto desplazado a la
+   derecha, con espacio negativo entre ambos. */
+@media (min-width: 1024px) {
+  .heading {
+    grid-column: 1 / span 10;
+  }
+
+  .strengths {
+    grid-row: 2;
+    grid-column: 1 / span 3;
+  }
+
+  .text {
+    grid-row: 2;
+    grid-column: 6 / span 7;
+  }
+
+  .values {
+    margin-block-start: var(--space-48);
+  }
+
+  .valueName {
+    grid-column: 1 / span 5;
+  }
+
+  .valueDescription {
+    grid-column: 6 / span 7;
+    align-self: center;
+  }
+}

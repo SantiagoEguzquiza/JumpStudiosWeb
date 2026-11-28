@@ -1,9 +1,9 @@
 # Roadmap y seguimiento — Jump Studios
 
 **Proyecto:** JumpStudiosWeb
-**Versión del documento:** 1.2
+**Versión del documento:** 1.3
 **Fecha:** 28/11/2026
-**Etapa:** Cierre del Sprint 1
+**Etapa:** Sprint 2 en curso
 
 ## 1. Flujo acordado
 
@@ -36,14 +36,108 @@ probando la web.
 
 ## 3. Sprint 2 — Primera implementación funcional
 
-**Estado:** no iniciado.
+**Estado:** primera estructura de la landing completada;
+comienza la auditoría visual previa al rediseño (sección 3.5).
 
-Alcance previsto: implementar una versión web funcional con
-el tema híbrido, según la estructura y el sistema de diseño
+Alcance: implementar una versión web funcional con el tema
+híbrido, según la estructura y el sistema de diseño
 documentados, para su posterior prueba en escritorio y móvil.
 
-La base de Next.js (desarrollador B) permanece pendiente de
-integración en main.
+### 3.1. Infraestructura técnica (desarrollador B)
+
+**Estado:** integrada en main.
+
+- Base de Next.js integrada mediante el Pull Request #6.
+- feature/technical-foundation (b60a42c) integrada mediante
+  el Pull Request #7 (merge 330827d).
+- Scripts `typecheck` (`next typegen && tsc --noEmit`) y
+  `check` (lint, typecheck y format:check).
+- GitHub Actions (.github/workflows/ci.yml) en Pull Requests
+  y pushes a main: npm ci, lint, typecheck, format:check y
+  build. Ejecuciones correctas para el Pull Request #7
+  (b60a42c) y el push a main (330827d), consultadas en la API
+  pública de GitHub. Las ramas del desarrollador A todavía no
+  se ejecutaron en CI porque no se publicaron.
+
+### 3.2. Implementación visual (desarrollador A)
+
+Rama feature/visual-foundation, sincronizada con main y sin
+publicar. Comprobado localmente con `npm run check` y
+`npm run build`.
+
+| Tarea | Estado | Commits |
+|---|---|---|
+| Fundación visual: tokens, componentes base y fuentes locales | Completada | 2e2708f, 13cf215 |
+| Logotipos oficiales en SVG | Incorporados | 6c9560c |
+| Capturas de Wis Barbers y Peninsula Constructora | Incorporadas en WebP; publicación pendiente de autorización | 46f2917, b88d227 |
+| Header y Hero | Primera versión funcional completada; sujeta a rediseño | c41508c |
+| Servicios | Primera versión funcional completada; sujeta a rediseño | c052dc7 |
+| Destacados (Wis Barbers y Peninsula Constructora) | Primera versión funcional completada; capturas solo para revisión local | 5f041a5 |
+| Hardware y soluciones complementarias | Primera versión funcional completada; sujeta a rediseño | f6910d2 |
+| Nosotros | Primera versión funcional completada; sujeta a rediseño | 43b4f8d |
+| Contacto y Footer | Primera versión visual completada; integración de canales pendiente | c387090 |
+
+La primera versión de la estructura completa de la landing
+(Header, Hero, Servicios, Destacados, Hardware, Nosotros,
+Contacto y Footer) está implementada y no quedan secciones
+provisionales.
+
+La integración de contacto no está completada: no hay canales
+oficiales confirmados. content/contact.ts está vacío, por lo
+que Contacto y Footer no muestran correos, teléfonos, WhatsApp
+ni redes sociales, y no existe formulario. Un aviso de
+integración pendiente se muestra solo en desarrollo.
+
+### 3.3. Pendiente
+
+- Integración de los canales oficiales de contacto en
+  content/contact.ts, una vez confirmados y autorizados.
+- Motion design avanzado (docs/06-motion.md): revelados al
+  hacer scroll, revelado progresivo de capturas, transiciones
+  entre secciones e interacciones gráficas. Las secciones solo
+  incluyen transiciones básicas y marcan con `data-reveal` los
+  elementos preparados para esos efectos.
+- Sección de metodología: pendiente de aprobación
+  (docs/08-structure.md, sección 5).
+- Selector de temas.
+- Rediseño iterativo tras las pruebas en escritorio y móvil.
+- Autorización de publicación de las capturas: hasta
+  obtenerla, Destacados solo se revisa en local.
+
+### 3.4. Deuda técnica
+
+- Migración a ESLint 10: bloqueada porque los plugins de
+  eslint-config-next 16.4.6 no admiten ESLint 10 en sus peer
+  dependencies. Se mantiene ESLint 9.39.5.
+
+### 3.5. Auditoría visual y laboratorio de motion (Sprint 2.5)
+
+**Auditoría visual (2.5.1):** completada y revisada. El
+diagnóstico se aceptó: la landing funciona, pero presenta
+monotonía, diagramas pequeños, composiciones repetitivas e
+identidad insuficientemente diferenciada. Informe en
+design/review/visual-audit.md (bff819d).
+
+**Laboratorio de motion (2.5.2):** completado como laboratorio.
+
+- Ruta de desarrollo /motion-lab con los conceptos A, B y C y
+  cinco microinteracciones. En producción devuelve 404.
+- Solo tecnología nativa; no se instaló ninguna dependencia.
+
+**Validación y refinamiento (2.5.3):** en curso.
+
+- Evaluación del responsable: C, el más impresionante; B, el
+  más adecuado. Selección provisional: B2 para el Hero, C para
+  Servicios y A como recurso secundario.
+- Variante B2 (Hero) con modalidad automática y por scroll, y
+  variante C2 con optimizaciones medidas por separado.
+- Validación en Firefox sobre un build de producción aislado:
+  rendimiento, ejecución prolongada, limpieza al desmontar,
+  pestaña oculta, movimiento reducido, contenido sin
+  JavaScript y teclado (docs/06-motion.md, sección 11).
+- Pendiente: pruebas en Chromium (no instalado), Safari (sin
+  entorno compatible) y móviles reales. La landing no se
+  modificó.
 
 ## 4. Decisiones del cierre del Sprint 1
 
@@ -75,9 +169,10 @@ integración en main.
 ## 6. Bloqueos y decisiones pendientes
 
 - Decisiones pendientes de docs/04-architecture.md (sección 20).
-- Integración en main de la base de Next.js.
-- Logotipos oficiales en SVG: no existen en el repositorio.
+- Manual de identidad: no incorporado.
 - Dossier corporativo original: no incorporado.
 - Canales y datos de contacto.
-- Capturas reales de Wis Barbers y Peninsula Constructora.
+- Autorización de publicación de las capturas. La captura
+  completa de Peninsula Constructora queda excluida
+  (docs/07-art-direction.md, sección 9).
 - Material aprobado de Provider.

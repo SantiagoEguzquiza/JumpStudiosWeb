@@ -1,0 +1,96 @@
+.options {
+  display: grid;
+  gap: var(--space-12);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin: var(--space-24) auto 0;
+  padding: var(--space-16);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.legend {
+  padding-inline: var(--space-8);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.option {
+  display: flex;
+  align-items: start;
+  gap: var(--space-12);
+  cursor: pointer;
+}
+
+.option input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.option > span {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.optionLabel {
+  font-weight: var(--font-weight-bold);
+}
+
+.optionDetail {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+/* Trazos escalables: el contenido de cada capa no se vuelve a rasterizar
+   para mantener el grosor de 1 px al cambiar la transformación. */
+.viewport[data-strokes="true"] svg * {
+  vector-effect: none;
+}
+
+.viewport[data-compact="true"] {
+  --w: min(40rem, 86vw);
+}
+
+.viewport[data-contain="true"] {
+  contain: strict;
+}
+
+.viewport[data-contain="true"] .layer {
+  backface-visibility: hidden;
+}
+
+/* Etiquetas elevadas una a una, sin una capa del tamaño del plano. */
+.viewport .floating {
+  transform: translateZ(
+      calc(3 * (var(--spread) + var(--lift)) * var(--w) * 0.05)
+    )
+    rotateZ(calc(-1 * var(--rz-total))) rotateX(calc(-1 * var(--rx-total)))
+    translateY(calc(-100% - 8px));
+}
+
+/* Grilla de la base como imagen repetida. Un data URI no puede leer
+   variables CSS: los colores reproducen --color-grid y --color-border del
+   contexto oscuro (White al 8 % y al 16 %). */
+.gridImage {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M20 0V100M40 0V100M60 0V100M80 0V100M0 20H100M0 40H100M0 60H100M0 80H100' fill='none' stroke='rgba(255,255,255,0.08)'/%3E%3Cpath d='M0 0V100M0 0H100' fill='none' stroke='rgba(255,255,255,0.16)'/%3E%3C/svg%3E");
+  background-size: 12.5% 19.2308%;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

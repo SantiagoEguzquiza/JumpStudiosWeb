@@ -1,0 +1,192 @@
+/* Propiedades registradas: permiten transicionar las vistas en CSS. */
+@property --view-rx {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --view-rz {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --spread {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.viewport {
+  --w: min(56rem, 86vw);
+
+  display: grid;
+  place-items: center;
+  height: calc(var(--w) * 0.82);
+  margin-block-start: var(--space-32);
+  overflow: hidden;
+  perspective: 2200px;
+  touch-action: pan-y;
+}
+
+.scene {
+  --rx-total: calc(var(--view-rx) + var(--tilt-y, 0deg));
+  --rz-total: calc(var(--view-rz) + var(--tilt-x, 0deg));
+
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 0.65);
+  transform: rotateX(var(--rx-total)) rotateZ(var(--rz-total));
+  transform-style: preserve-3d;
+  transition:
+    --view-rx var(--motion-slow) var(--motion-ease-state),
+    --view-rz var(--motion-slow) var(--motion-ease-state),
+    --spread var(--motion-slow) var(--motion-ease-state),
+    --lift var(--motion-normal) var(--motion-ease-state);
+}
+
+.scene[data-view="plan"] {
+  --view-rx: 0deg;
+  --view-rz: 0deg;
+  --spread: 0;
+}
+
+.scene[data-view="iso"] {
+  --view-rx: 52deg;
+  --view-rz: -30deg;
+  --spread: 1;
+}
+
+.scene[data-view="exploded"] {
+  --view-rx: 58deg;
+  --view-rz: -34deg;
+  --spread: 1.8;
+}
+
+/* Al acercar el puntero, las capas se separan un poco más. */
+.viewport[data-hover="true"] .scene {
+  --lift: 0.5;
+}
+
+/* Cada capa se eleva según su profundidad: paralaje al inclinar. */
+.layer {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(
+    calc(var(--depth) * (var(--spread) + var(--lift)) * var(--w) * 0.05)
+  );
+  transform-style: preserve-3d;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.plate {
+  fill: var(--color-surface);
+}
+
+.minor {
+  stroke: var(--color-grid);
+}
+
+.major,
+.guide,
+.detail {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+.guide {
+  stroke-dasharray: 6 6;
+}
+
+.frame,
+.dimension {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.ruler,
+.titleBlock text {
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: var(--color-text-muted);
+}
+
+.ruler {
+  text-anchor: middle;
+}
+
+.titleBlock rect,
+.titleBlock path {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.wire {
+  fill: none;
+  stroke: var(--color-accent);
+}
+
+.module,
+.moduleAccent {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+}
+
+.moduleAccent {
+  stroke: var(--color-accent);
+}
+
+.joint {
+  fill: var(--color-accent);
+}
+
+/* Etiquetas que giran en sentido contrario a la escena para mirar
+   siempre de frente y seguir legibles. */
+.note {
+  position: absolute;
+  display: inline-flex;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-width) solid var(--color-border);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transform: rotateZ(calc(-1 * var(--rz-total)))
+    rotateX(calc(-1 * var(--rx-total))) translateY(calc(-100% - 8px));
+  transform-origin: 0 0;
+}
+
+.noteIndex {
+  color: var(--color-accent);
+}
+
+@media (max-width: 767px) {
+  .viewport {
+    --w: 72vw;
+  }
+
+  .ruler,
+  .titleBlock text {
+    display: none;
+  }
+}

@@ -131,9 +131,14 @@ Durante las pruebas y el rediseño se comprobará que:
 
 ## 9. Pendientes
 
-- Incorporar al repositorio el manual de identidad y los
-  logotipos oficiales en SVG (public/assets/logos está vacío).
-- Obtener capturas reales de Wis Barbers y
-  Peninsula Constructora con autorización para su uso.
+- Incorporar al repositorio el manual de identidad. Los
+  logotipos oficiales en SVG ya están en public/assets/logos.
+- Confirmar la autorización de uso de las capturas. Los PNG
+  originales se conservan en design/screenshots y solo las
+  copias WebP se sirven desde public/assets/images. La
+  captura completa de Peninsula Constructora queda fuera de
+  public/ y del control de versiones: muestra datos de
+  contacto provisionales (000 000 000, RUT de ejemplo) y
+  fotografías identificables del equipo.
 - Definir el estilo concreto de los diagramas técnicos
   durante la primera implementación.

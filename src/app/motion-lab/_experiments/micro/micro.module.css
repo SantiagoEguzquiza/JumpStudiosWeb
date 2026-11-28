@@ -1,0 +1,245 @@
+.note {
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+/* Revelado tipográfico. */
+.reveal {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-heading);
+}
+
+.mask {
+  display: block;
+  padding-block-end: 0.08em;
+  overflow: hidden;
+}
+
+.line {
+  display: block;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.reveal[data-state="hidden"] .line {
+  transform: translateY(110%);
+}
+
+.reveal[data-state="play"] .line {
+  animation: rise var(--motion-reveal) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * var(--motion-stagger) * 2);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+/* Botón magnético: el botón mantiene su caja; solo se mueve la cara. */
+.magnetZone {
+  display: grid;
+  place-items: center;
+  min-height: 9rem;
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.magnet {
+  padding: var(--space-8);
+  border: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.magnetFace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: 3rem;
+  padding-inline: var(--space-24);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+.arrow {
+  transition: transform var(--motion-fast) var(--motion-ease-state);
+}
+
+.magnet:hover .arrow,
+.magnet:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+/* Revelado de imagen. */
+.figure {
+  position: relative;
+  margin: 0;
+}
+
+.figure[data-state="hidden"][data-variant="sweep"] .art {
+  clip-path: inset(0 100% 0 0);
+}
+
+.figure[data-state="hidden"][data-variant="aperture"] .art {
+  clip-path: circle(0% at 50% 50%);
+}
+
+.figure[data-state="play"][data-variant="sweep"] .art {
+  animation: sweep var(--motion-reveal) cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.figure[data-state="play"][data-variant="aperture"] .art {
+  animation: aperture var(--motion-reveal) cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes aperture {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+
+.art {
+  width: 100%;
+  height: auto;
+}
+
+.art * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.artBg {
+  fill: var(--color-surface);
+}
+
+.artGrid {
+  stroke: var(--color-grid);
+}
+
+.artLine,
+.artCircle {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.artAccent {
+  fill: var(--color-accent);
+}
+
+/* Transición entre superficies. */
+.surfaces {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.surface {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: end;
+  gap: var(--space-8);
+  min-height: 11rem;
+  padding: var(--space-24);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+.incoming {
+  clip-path: circle(0% at 50% 100%);
+}
+
+.surfaceLabel {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.surfaceTitle {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-black);
+}
+
+/* Señales sobre conexiones. */
+.signals {
+  width: 100%;
+  height: auto;
+}
+
+.signals * {
+  vector-effect: non-scaling-stroke;
+}
+
+.route {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: var(--border-width);
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3px;
+  stroke-dasharray: 0.06 0.94;
+  stroke-dashoffset: 1.06;
+  stroke-linecap: square;
+  animation: pulse 2.4s var(--motion-ease-flow) infinite;
+  animation-delay: calc(var(--i) * -0.48s);
+}
+
+@keyframes pulse {
+  to {
+    stroke-dashoffset: 0.06;
+  }
+}
+
+.terminal,
+.hub {
+  fill: var(--color-bg);
+  stroke: var(--color-text);
+  stroke-width: var(--border-width);
+}
+
+.hub {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+/* Las señales son un bucle: con movimiento reducido no se muestran. */
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}
+
+:global(#motion-lab[data-reduced="true"]) .pulse {
+  display: none;
+}

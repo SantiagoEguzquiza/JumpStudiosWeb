@@ -1,0 +1,125 @@
+.layout {
+  row-gap: var(--space-64);
+  align-items: end;
+}
+
+.content,
+.aside {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Misma escala y acento que el título del Hero. */
+.title {
+  margin-block-start: var(--space-24);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-black);
+}
+
+.line {
+  display: block;
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.description {
+  max-width: 32rem;
+  margin-block-start: var(--space-24);
+  font-size: var(--font-size-intro);
+  color: var(--color-text-muted);
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-32);
+  max-width: 20rem;
+}
+
+.svg {
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+}
+
+.svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.grid {
+  fill: none;
+  stroke: var(--color-grid);
+}
+
+.trace {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.link {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-dasharray: 4 3;
+}
+
+.joint {
+  fill: var(--color-bg);
+  stroke: var(--color-text-muted);
+}
+
+.node {
+  fill: var(--color-accent);
+}
+
+.channels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channels li {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-12);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.channelLabel {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Aviso de revisión local, diferenciado del contenido de la landing. */
+.pending {
+  padding: var(--space-16);
+  border: var(--border-width) dashed var(--color-border);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .content {
+    grid-column: 1 / span 8;
+  }
+
+  .aside {
+    grid-column: 10 / span 3;
+  }
+
+  .svg {
+    max-width: none;
+  }
+}

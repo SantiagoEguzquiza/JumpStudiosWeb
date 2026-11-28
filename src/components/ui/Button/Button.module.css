@@ -1,0 +1,51 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding-inline: var(--space-24);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--motion-ease-state),
+    background-color var(--motion-fast) var(--motion-ease-state),
+    border-color var(--motion-fast) var(--motion-ease-state);
+}
+
+/* Texto oscuro sobre verde; en contexto claro se añade borde Midnight. */
+.primary {
+  border-color: var(--color-accent-border);
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+}
+
+/* Borde con el color del texto: los controles requieren 3:1. */
+.secondary {
+  border-color: var(--color-text);
+  color: var(--color-text);
+  background-color: transparent;
+}
+
+.button:hover {
+  border-color: var(--color-text);
+  color: var(--color-bg);
+  background-color: var(--color-text);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  background-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+}

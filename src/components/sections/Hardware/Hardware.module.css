@@ -1,0 +1,74 @@
+/* Sección compacta: protagonismo inferior al área de software. */
+.layout {
+  row-gap: var(--space-32);
+  padding-block-start: var(--space-48);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.heading,
+.details,
+.diagram {
+  grid-column: 1 / -1;
+}
+
+.heading h2 {
+  font-size: var(--font-size-h3);
+}
+
+.capabilities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilities li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding-block: var(--space-8);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.index {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: inherit;
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin-block-start: var(--space-16);
+  color: var(--color-text-muted);
+}
+
+.diagram {
+  width: 100%;
+  max-width: 16rem;
+}
+
+@media (min-width: 768px) {
+  .details {
+    grid-column: 1 / span 5;
+  }
+
+  .diagram {
+    grid-column: 6 / span 3;
+    align-self: center;
+  }
+}
+
+/* Escritorio: una sola banda horizontal. */
+@media (min-width: 1024px) {
+  .heading {
+    grid-column: 1 / span 5;
+  }
+
+  .details {
+    grid-column: 6 / span 4;
+  }
+
+  .diagram {
+    grid-column: 10 / span 3;
+    justify-self: end;
+  }
+}

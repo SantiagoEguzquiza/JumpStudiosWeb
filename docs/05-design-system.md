@@ -1,9 +1,9 @@
 # Sistema de diseño — Jump Studios
 
 **Proyecto:** JumpStudiosWeb
-**Versión del documento:** 1.0
-**Fecha:** 27/11/2026
-**Etapa:** Sprint 1
+**Versión del documento:** 1.1
+**Fecha:** 28/11/2026
+**Etapa:** Sprint 2
 **Estado:** Base para la primera implementación. Sujeto a rediseño iterativo.
 
 ## 1. Objetivo
@@ -58,10 +58,14 @@ Reglas derivadas:
   3:1 sobre blanco.
 - En fondos blancos, el indicador de foco será Midnight.
   En fondos Midnight, será Green (6,62:1) o White (16,12:1).
+  Se implementa con --color-focus: Green en contexto oscuro y
+  Midnight en contexto claro.
 - En contexto claro, un botón verde sobre fondo blanco tiene
   un contraste de borde de 2,44:1. Si el relleno es necesario
   para identificar el control, se añadirá un borde de 1 px
-  con contraste suficiente. Validar durante la implementación.
+  con contraste suficiente. Se implementa con
+  --color-accent-border: Green en contexto oscuro y Midnight
+  en contexto claro (16,12:1 sobre blanco).
 
 ## 3. Temas
 
@@ -93,6 +97,8 @@ nunca valores HEX directos.
 | --color-on-accent | Texto sobre acento | Midnight | Midnight |
 | --color-border | Bordes de 1 px | White al 16% | Midnight al 16% |
 | --color-grid | Líneas de grilla visibles | White al 8% | Midnight al 8% |
+| --color-accent-border | Borde de controles con relleno de acento | Green | Midnight |
+| --color-focus | Indicador de foco (:focus-visible) | Green | Midnight |
 
 Los valores con transparencia derivan de la paleta oficial y
 deberán validarse visualmente. Los bordes de controles
@@ -103,6 +109,7 @@ un contraste mínimo de 3:1; en esos casos se utilizará
 La superficie del contexto claro queda pendiente de
 definición: la paleta no incluye un gris claro y no se
 incorporarán colores fuera del manual sin aprobación.
+Por ahora se mantiene en White.
 
 ### 3.2. Contextos cromáticos por sección
 
@@ -145,13 +152,15 @@ híbrido no requiere atributo.
 ### 4.1. Familias
 
 - Principal: Lato. Pesos 400, 700 y 900.
-- Complementaria: IBM Plex Mono (valor inicial, sujeto a
-  validación) para etiquetas técnicas, numeraciones y
-  diagramas. No se utilizará en párrafos.
+- Complementaria: IBM Plex Mono, peso 400 (valor inicial,
+  sujeto a validación) para etiquetas técnicas, numeraciones
+  y diagramas. No se utilizará en párrafos.
 
-Los pesos de IBM Plex Mono y el método de carga de ambas
-fuentes se definirán durante la implementación, comprobando
-sus licencias de uso.
+Ambas fuentes se distribuyen bajo la licencia SIL Open Font
+License 1.1. Se cargan con next/font/local desde archivos
+WOFF2 locales (subconjunto latin, que incluye los caracteres
+del español) ubicados en public/assets/fonts, junto con sus
+licencias. La compilación no requiere acceso a internet.
 
 ### 4.2. Escala
 
@@ -169,8 +178,13 @@ Los valores fluidos interpolan entre un viewport de 375 px
 y 1440 px, con una base de 16 px. Se expresan en rem para
 respetar el tamaño de texto configurado por el usuario.
 
-Interlineados, pesos por estilo y espaciado entre letras se
-ajustarán durante la primera implementación.
+Valores iniciales, sujetos a validación visual:
+
+| Propiedad | Valor |
+|---|---|
+| Interlineado de títulos | 1.1 |
+| Interlineado de párrafos | 1.5 |
+| Espaciado entre letras de etiquetas técnicas | 0.08em |
 
 ## 5. Grilla y espaciado
 
@@ -249,9 +263,30 @@ Conjunto propuesto: Lucide (valor inicial, sujeto a
 validación). No se instalará ninguna dependencia todavía; la
 forma de incorporarlo se decidirá durante la implementación.
 
+### 6.4. Enlaces
+
+- Los enlaces de texto se subrayan con el color del texto de
+  su contexto (--color-text o el color heredado), nunca en
+  verde, porque el verde no alcanza 3:1 sobre blanco.
+- Al pasar el puntero, el subrayado aumenta de 1 a 2 px.
+- Un enlace con apariencia de botón deshabilitado no tiene
+  href, no recibe foco y se marca con aria-disabled.
+
 ## 7. Logotipo
 
-- Utilizar los archivos SVG oficiales.
+- Utilizar los archivos SVG oficiales de public/assets/logos:
+
+| Archivo | Contenido | Fondo |
+| --- | --- | --- |
+| jump-logo-blanco.svg | Símbolo Green y texto White | Oscuro (Midnight, Black) |
+| jump-logo-negro.svg | Símbolo Green y texto Black | Claro (White) |
+| jump-isologo-verde.svg | Símbolo Green | Oscuro preferentemente |
+
+- El símbolo Green sobre White alcanza 2,4:1. Mientras no se
+  disponga del manual de identidad, el isologo independiente
+  se usa preferentemente sobre fondos oscuros.
+- Los PNG de la misma carpeta son copias rasterizadas; en la
+  web se prefieren los SVG.
 - Ancho mínimo orientativo del logotipo horizontal: 160 px.
 - Tamaño mínimo del símbolo independiente: 24 px.
 - Área de protección: 1/10 de la altura del logotipo.
@@ -260,9 +295,9 @@ forma de incorporarlo se decidirá durante la implementación.
 
 ## 8. Pendientes
 
-- Incorporar los SVG oficiales del logotipo y sus variantes
-  (no existen en el repositorio).
-- Definir el método de carga de Lato e IBM Plex Mono.
+- Incorporar el manual de identidad (no existe en el
+  repositorio) y confirmar con él el uso del isologo sobre
+  fondos claros.
 - Definir la superficie del contexto claro.
 - Validar breakpoints, márgenes, separaciones, IBM Plex Mono
   y Lucide durante la implementación.

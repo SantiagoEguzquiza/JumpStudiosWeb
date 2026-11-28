@@ -1,0 +1,154 @@
+.heading {
+  grid-column: 1 / -1;
+  margin-block-end: var(--space-64);
+}
+
+/* Cada proyecto hereda las columnas de la grilla del Container. */
+.project {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: var(--space-32);
+  align-items: start;
+}
+
+.project + .project {
+  margin-block-start: var(--space-96);
+  padding-block-start: var(--space-64);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.meta,
+.main,
+.secondary {
+  grid-column: 1 / -1;
+}
+
+.mobile {
+  grid-column: 1 / span 2;
+}
+
+.meta {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.index {
+  padding-block-end: var(--space-8);
+  border-block-end: var(--border-width) solid var(--color-border);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.name {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-black);
+}
+
+.type {
+  font-weight: var(--font-weight-bold);
+}
+
+.description {
+  color: var(--color-text-muted);
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  padding-block: var(--space-8);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.shot {
+  display: grid;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+/* Sin marcos de dispositivo ni sombras: borde fino sobre la captura. */
+.image {
+  width: 100%;
+  height: auto;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  transition: border-color var(--motion-fast) var(--motion-ease-state);
+}
+
+.shot:hover .image {
+  border-color: var(--color-text);
+}
+
+.caption {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .meta {
+    grid-column: 1 / span 6;
+  }
+
+  .secondary {
+    grid-row: 3;
+    grid-column: 1 / span 6;
+  }
+
+  .mobile {
+    grid-row: 3;
+    grid-column: 7 / span 2;
+  }
+}
+
+/* Escritorio: datos junto a la captura principal y capturas secundarias
+   desplazadas; el segundo proyecto invierte la composición. */
+@media (min-width: 1024px) {
+  .meta {
+    grid-row: 1;
+    grid-column: 1 / span 4;
+    padding-inline-end: var(--space-24);
+  }
+
+  .main {
+    grid-row: 1;
+    grid-column: 5 / span 8;
+  }
+
+  .secondary {
+    grid-row: 2;
+    grid-column: 5 / span 6;
+  }
+
+  .mobile {
+    grid-row: 2;
+    grid-column: 11 / span 2;
+  }
+
+  .alternate .meta {
+    grid-column: 9 / span 4;
+    padding-inline: var(--space-24) 0;
+  }
+
+  .alternate .main {
+    grid-column: 1 / span 8;
+  }
+
+  .alternate .secondary {
+    grid-column: 3 / span 6;
+  }
+
+  .alternate .mobile {
+    grid-column: 9 / span 2;
+  }
+}

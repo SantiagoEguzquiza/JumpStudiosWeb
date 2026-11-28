@@ -1,0 +1,109 @@
+.diagram {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Trazos de 1 px reales a cualquier escala. */
+.svg * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.grid {
+  fill: none;
+  stroke: var(--color-grid);
+}
+
+.plane {
+  fill: var(--color-bg);
+  stroke: var(--color-text-muted);
+}
+
+/* Cantos del plano: dan grosor sin sombras. */
+.side {
+  fill: var(--color-surface);
+  stroke: var(--color-text-muted);
+}
+
+.leader {
+  stroke: var(--color-border);
+}
+
+.block,
+.line {
+  fill: none;
+  stroke: var(--color-border);
+}
+
+.blockFilled {
+  fill: var(--color-grid);
+  stroke: var(--color-border);
+}
+
+.edge {
+  stroke: var(--color-text-muted);
+}
+
+.node {
+  fill: var(--color-accent);
+}
+
+.solid {
+  fill: var(--color-bg);
+  stroke: var(--color-text-muted);
+}
+
+.connector {
+  stroke: var(--color-accent);
+  stroke-dasharray: 4 3;
+}
+
+.via {
+  fill: var(--color-bg);
+  stroke: var(--color-accent);
+}
+
+/*
+ * Animación inicial (docs/06-motion.md, sección 3): las capas se apilan
+ * de abajo arriba y el diagrama queda estable. Con movimiento reducido
+ * las duraciones valen 0 y se muestra el estado final.
+ */
+.layer {
+  animation: stack var(--motion-reveal) var(--motion-ease-enter) both;
+  animation-delay: calc(var(--layer) * 2 * var(--motion-stagger));
+}
+
+@keyframes stack {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.label {
+  position: absolute;
+  display: grid;
+  gap: var(--space-4);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  letter-spacing: var(--letter-spacing-label);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-text);
+  transform: translateY(-50%);
+}
+
+.index {
+  color: var(--color-accent);
+}

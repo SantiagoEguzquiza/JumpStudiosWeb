@@ -1,0 +1,136 @@
+/* Sticky opaco con borde fino: sin cápsula flotante ni glassmorphism. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-block-end: var(--border-width) solid var(--color-border);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Visible solo al recibir el foco con el teclado. */
+.skip {
+  position: absolute;
+  top: var(--space-12);
+  left: var(--grid-margin);
+  z-index: 1;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-accent);
+  background-color: var(--color-accent);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  /* El borde inferior completa --header-height. */
+  height: calc(var(--header-height) - var(--border-width));
+}
+
+.brand {
+  flex-shrink: 0;
+}
+
+/* Ancho mínimo del logotipo horizontal: 160 px (docs/05-design-system.md). */
+.logo {
+  width: 10rem;
+  height: auto;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 3rem;
+  padding-inline: var(--space-16);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  border-color: var(--color-text);
+}
+
+.toggleIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Móvil: panel desplegable bajo la barra. */
+.nav {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  padding: var(--space-16) var(--grid-margin) var(--space-32);
+  border-block-end: var(--border-width) solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.nav[data-open="true"] {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding-block: var(--space-12);
+  border-block-end: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Tablet y escritorio: composición horizontal. */
+@media (min-width: 768px) {
+  .toggle {
+    display: none;
+  }
+
+  .nav,
+  .nav[data-open="true"] {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-32);
+    padding: 0;
+    border: 0;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-24);
+  }
+
+  .link {
+    padding-block: var(--space-8);
+    border: 0;
+    font-size: var(--font-size-body);
+  }
+}

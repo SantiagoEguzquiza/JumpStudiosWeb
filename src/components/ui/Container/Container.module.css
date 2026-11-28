@@ -1,0 +1,10 @@
+.container {
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}

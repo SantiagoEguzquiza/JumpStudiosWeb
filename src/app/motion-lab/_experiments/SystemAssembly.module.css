@@ -1,0 +1,296 @@
+/* Progreso de la secuencia: registrado para poder animarlo con el scroll. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Recorrido de scroll: la escena queda fija mientras se atraviesa. */
+.track {
+  height: 320svh;
+  margin-block-start: var(--space-32);
+  view-timeline: --assembly block;
+}
+
+.stage {
+  --size: min(30rem, 40vw);
+  --gap-min: calc(var(--size) * 0.3);
+
+  /* Fases derivadas de --p, con suavizado smoothstep. */
+  --a: clamp(0, calc(var(--p) / 0.5), 1);
+  --ea: calc(var(--a) * var(--a) * (3 - 2 * var(--a)));
+  --c: clamp(0, calc((var(--p) - 0.5) / 0.3), 1);
+  --s: clamp(0, calc((var(--p) - 0.8) / 0.2), 1);
+  --gap: calc(var(--gap-min) + var(--size) * 0.3 * (1 - var(--ea)));
+
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(14rem, 22rem) 1fr;
+  align-items: center;
+  gap: var(--space-32);
+  width: min(100% - 2 * var(--grid-margin), var(--content-max-width));
+  height: 100svh;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+@supports (animation-timeline: view()) {
+  .stage[data-mode="scroll"] {
+    animation: progress linear both;
+    animation-timeline: --assembly;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+@keyframes progress {
+  from {
+    --p: 0;
+  }
+
+  to {
+    --p: 1;
+  }
+}
+
+/* Movimiento reducido (real o simulado): estado final, sin animación. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    --p: 1;
+
+    animation: none !important;
+  }
+}
+
+:global(#motion-lab[data-reduced="true"]) .stage {
+  --p: 1;
+
+  animation: none;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada paso se enfatiza cerca de su punto de la secuencia, sin desaparecer. */
+.steps li {
+  --near: clamp(
+    0,
+    calc(1 - max(var(--p) - var(--at), var(--at) - var(--p)) * 4),
+    1
+  );
+
+  display: grid;
+  gap: var(--space-4);
+  padding-inline-start: var(--space-16);
+  border-inline-start: var(--focus-width) solid
+    color-mix(
+      in srgb,
+      var(--color-accent) calc(var(--near) * 100%),
+      transparent
+    );
+  opacity: calc(0.4 + 0.6 * var(--near));
+}
+
+.stepIndex {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  color: var(--color-accent);
+}
+
+.stepTitle {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-heading);
+}
+
+.stepText {
+  color: var(--color-text-muted);
+}
+
+.viewport {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  perspective: 1800px;
+}
+
+.scene {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform: scale(calc(0.9 + 0.1 * var(--ea)))
+    rotateX(calc(62deg - 6deg * var(--ea)))
+    rotateZ(calc(-58deg + 18deg * var(--ea)));
+  transform-style: preserve-3d;
+}
+
+.plane {
+  position: absolute;
+  inset: 0;
+  border: var(--border-width) solid
+    color-mix(
+      in srgb,
+      var(--color-text) calc(30% + var(--s) * 30%),
+      transparent
+    );
+  background-color: color-mix(in srgb, var(--color-bg) 62%, transparent);
+  transform: translate3d(
+      calc(var(--dx) * (1 - var(--ea))),
+      calc(var(--dy) * (1 - var(--ea))),
+      calc(var(--z) * var(--gap))
+    )
+    rotateZ(calc(var(--rz) * (1 - var(--ea))));
+}
+
+.planeLabel {
+  position: absolute;
+  top: var(--space-12);
+  left: var(--space-12);
+  font-family: var(--font-family-mono);
+  font-size: calc(var(--size) * 0.04);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.drawing {
+  width: 100%;
+  height: 100%;
+}
+
+.drawing * {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--border-width);
+}
+
+.outline,
+.detail {
+  fill: none;
+  stroke: var(--color-text-muted);
+}
+
+.detail {
+  stroke: var(--color-border);
+}
+
+.solid {
+  fill: color-mix(
+    in srgb,
+    var(--color-accent) calc(var(--c) * 16%),
+    transparent
+  );
+  stroke: var(--color-text-muted);
+}
+
+/* Las conexiones lógicas se trazan durante la fase de conexión. El
+   desplazamiento lleva unidad: Firefox invalida calc() sin unidades en
+   stroke-dashoffset. */
+.edge {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc((1 - var(--c)) * 1px);
+}
+
+.node {
+  fill: var(--color-bg);
+  stroke: color-mix(
+    in srgb,
+    var(--color-accent) calc(40% + var(--c) * 60%),
+    var(--color-text-muted)
+  );
+}
+
+/* Pilares verticales: se crean en el eje Z al girar 90° sobre X. */
+.pillar {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 2px;
+  height: calc(var(--gap-min) * 2);
+  transform: translate(-50%, -50%) rotateX(90deg);
+  transform-style: preserve-3d;
+}
+
+.beam {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+  transform: scaleY(var(--c));
+  transform-origin: top;
+}
+
+.signal {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-text);
+  opacity: var(--s);
+  animation: travel 1.6s var(--motion-ease-flow) infinite;
+  animation-delay: var(--delay);
+}
+
+.reverse {
+  animation-direction: reverse;
+  animation-delay: calc(var(--delay) - 0.8s);
+}
+
+.stage[data-paused="true"] .signal {
+  animation-play-state: paused;
+}
+
+@keyframes travel {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(var(--gap-min) * 2 - 8px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal {
+    animation: none;
+  }
+}
+
+:global(#motion-lab[data-reduced="true"]) .signal {
+  animation: none;
+}
+
+/* Móvil y tablet: escena arriba y pasos compactos debajo. */
+@media (max-width: 1023px) {
+  .stage {
+    --size: min(18rem, 64vw);
+
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: var(--space-16);
+    padding-block-end: var(--space-24);
+  }
+
+  .viewport {
+    grid-row: 1;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+
+  .stepTitle {
+    font-size: var(--font-size-body);
+  }
+
+  .stepText {
+    display: none;
+  }
+}
