@@ -51,22 +51,10 @@
   margin-block-start: var(--space-48);
 }
 
-.diagram {
-  justify-self: center;
-  width: 100%;
-  max-width: 30rem;
-}
-
 @media (min-width: 480px) {
   .actions {
     flex-direction: row;
     flex-wrap: wrap;
-  }
-}
-
-@media (min-width: 768px) {
-  .diagram {
-    grid-column: 2 / span 6;
   }
 }
 
@@ -83,7 +71,22 @@
 
   .diagram {
     grid-column: 7 / span 6;
+  }
+}
+
+/* Escritorio amplio: el diagrama gana una columna sin que el título
+   necesite más líneas. */
+@media (min-width: 1280px) {
+  .content {
+    grid-column: 1 / span 5;
+  }
+
+  /* Límite de ancho: el SVG animado se repinta completo en cada
+     fotograma y su coste crece con el área (docs/06-motion.md, 12.4). */
+  .diagram {
+    grid-column: 6 / span 7;
     justify-self: end;
-    max-width: 28rem;
+    width: 100%;
+    max-width: 48rem;
   }
 }
