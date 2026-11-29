@@ -135,6 +135,7 @@ está aprobado para la landing.
 | Diagrama del Hero | Sustituido por B2 al integrar motion (sección 12.1); SystemDiagram se eliminó | — |
 | Button | Transición de color, fondo y borde; desplazamiento de 1 px en `:active` | src/components/ui/Button/Button.module.css |
 | Servicios | Transición del borde al pasar el puntero | src/components/sections/Services/Services.module.css |
+| «Iniciar proyecto» (Hero) | Botón magnético: la cara sigue al puntero hasta 8 px (sección 12.7) | src/components/ui/Button/MagneticButton.tsx |
 | Destacados | Transición del borde de las capturas al pasar el puntero | src/components/sections/Featured/Featured.module.css |
 
 Los atributos `data-reveal` de Servicios, Destacados, Hardware,
@@ -613,3 +614,33 @@ Firefox 161, build de producción, 1440 px:
 - Medir en un equipo con composición por GPU.
 - Revisión visual del responsable.
 - Aprobar la eliminación de /motion-lab.
+
+### 12.7. Botón magnético en «Iniciar proyecto»
+
+Aprobado por el responsable a partir del prototipo del
+laboratorio (sección 10.2). Archivos:
+src/components/ui/Button/MagneticButton.tsx y
+MagneticButton.module.css. Solo se aplica a la acción
+principal del Hero.
+
+- Estructura: el enlace conserva su caja sin aspecto propio y
+  es la única zona de clic. La cara visual reutiliza los
+  estilos del botón primario, se desplaza con `transform` y
+  tiene `pointer-events: none`: desplazada, no mueve ni amplía
+  la zona de clic.
+- Movimiento: hasta 8 px hacia el puntero (15 % de la
+  distancia horizontal al centro y 30 % de la vertical),
+  interpolado con requestAnimationFrame; el bucle solo corre
+  mientras la cara se mueve y vuelve al centro al salir.
+- Solo con puntero fino. El gesto táctil y el movimiento
+  reducido no desplazan la cara.
+- Hover y foco: los colores de hover se activan desde el
+  enlace; el contorno de foco se dibuja en la caja fija.
+- Diferencia con Button: la cara no recibe `:active`, así que
+  se pierde el desplazamiento de 1 px al pulsar.
+- Comprobado en Firefox 161 a 1440 px: desplazamiento de
+  7,95 × 5,94 px con el puntero en una esquina; la parte de la
+  cara fuera de la caja no responde al clic y la esquina
+  opuesta de la caja sí; el clic navega a #contacto; sin
+  desplazamiento con el gesto táctil ni con movimiento
+  reducido; foco visible de 2 px; sin errores en consola.

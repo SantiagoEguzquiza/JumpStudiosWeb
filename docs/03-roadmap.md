@@ -140,8 +140,7 @@ design/review/visual-audit.md (bff819d).
 
 ### 3.6. Integración de motion en la landing
 
-**Estado:** implementada en la rama feature/motion-integration;
-pendiente de revisión del responsable.
+**Estado:** integrada en main (PR #9).
 
 - B2 integrado en el Hero (modalidad automática, leyenda de
   etapas y control de pausa) en sustitución de SystemDiagram.
@@ -151,6 +150,8 @@ pendiente de revisión del responsable.
   rendimiento, ejecución prolongada, teclado, movimiento
   reducido y contenido sin JavaScript (docs/06-motion.md,
   sección 12).
+- Botón magnético en «Iniciar proyecto» (rama
+  feature/magnetic-cta; docs/06-motion.md, sección 12.7).
 - /motion-lab se conserva hasta que se apruebe su eliminación.
 - Pendiente: Chromium, Safari y móviles reales antes de
   publicar.
