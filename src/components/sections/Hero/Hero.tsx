@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button/Button";
+import MagneticButton from "@/components/ui/Button/MagneticButton";
 import Container from "@/components/ui/Container/Container";
 import Section from "@/components/ui/Section/Section";
 import HeroFlow from "./HeroFlow";
@@ -26,7 +27,7 @@ export default function Hero() {
             reales de cada organización.
           </p>
           <div className={styles.actions}>
-            <Button href="#contacto">Iniciar proyecto</Button>
+            <MagneticButton href="#contacto">Iniciar proyecto</MagneticButton>
             <Button href="#destacados" variant="secondary">
               Ver proyectos
             </Button>

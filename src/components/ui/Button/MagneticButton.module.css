@@ -1,0 +1,20 @@
+/* El enlace no tiene aspecto propio: su caja es la zona de clic fija. */
+.magnetic {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+/* La cara lleva el aspecto del botón primario y no recibe el puntero:
+   desplazada, no amplía ni mueve la zona de clic. */
+.face {
+  flex: 1;
+  pointer-events: none;
+}
+
+/* Los estados se activan desde el enlace, que es quien recibe el puntero. */
+.magnetic:hover .face {
+  border-color: var(--color-text);
+  color: var(--color-bg);
+  background-color: var(--color-text);
+}
