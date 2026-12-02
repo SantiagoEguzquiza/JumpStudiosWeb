@@ -1,44 +1,81 @@
+/* Botón en forma de píldora (docs/05-design-system.md, sección 6.5): alto
+   fijo --h y relleno lateral de medio alto. */
 .button {
+  --h: 60px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding-inline: var(--space-24);
+  height: var(--h);
+  /* --button-pad permite a un contenedor reducir el relleno. */
+  padding-inline: var(--button-pad, calc(var(--h) / 2 - 2px));
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-bold);
   line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    color var(--motion-fast) var(--motion-ease-state),
-    background-color var(--motion-fast) var(--motion-ease-state),
-    border-color var(--motion-fast) var(--motion-ease-state);
+    scale var(--motion-fast) var(--motion-ease-control),
+    box-shadow var(--motion-fast) var(--motion-ease-control),
+    background-color var(--motion-fast) var(--motion-ease-control),
+    border-color var(--motion-fast) var(--motion-ease-control);
 }
 
-/* Texto oscuro sobre verde; en contexto claro se añade borde Midnight. */
+.sm {
+  --h: 48px;
+
+  font-size: 0.9375rem;
+}
+
+.md {
+  --h: 56px;
+
+  font-size: 1rem;
+}
+
+/* Verde con un filo de luz arriba y una sombra difusa tintada debajo,
+   proporcional al alto (10/30/−12 px y 14/36/−12 px a 52 px en la
+   referencia); el hover la acerca. */
 .primary {
-  border-color: var(--color-accent-border);
+  --glow: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --glow-hover: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  --highlight: inset 0 1px
+    color-mix(in srgb, var(--color-text) 50%, transparent);
+
   color: var(--color-on-accent);
   background-color: var(--color-accent);
+  box-shadow:
+    var(--highlight),
+    0 calc(var(--h) * 0.19) calc(var(--h) * 0.58) calc(var(--h) * -0.23)
+      var(--glow);
 }
 
-/* Borde con el color del texto: los controles requieren 3:1. */
+/* Fondo translúcido claro y borde al 34 % (3,08:1 sobre Midnight). */
 .secondary {
-  border-color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-text) 34%, transparent);
   color: var(--color-text);
-  background-color: transparent;
+  background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 
-.button:hover {
-  border-color: var(--color-text);
-  color: var(--color-bg);
-  background-color: var(--color-text);
+.primary:hover {
+  box-shadow:
+    var(--highlight),
+    0 calc(var(--h) * 0.27) calc(var(--h) * 0.69) calc(var(--h) * -0.23)
+      var(--glow-hover);
+}
+
+.secondary:hover {
+  border-color: color-mix(in srgb, var(--color-text) 48%, transparent);
+  background-color: color-mix(in srgb, var(--color-text) 13%, transparent);
 }
 
 .button:active {
-  transform: translateY(1px);
+  scale: 0.97;
 }
 
 .button:disabled,
@@ -46,6 +83,13 @@
   border-color: var(--color-border);
   color: var(--color-text-muted);
   background-color: transparent;
+  box-shadow: none;
   cursor: not-allowed;
-  transform: none;
+  scale: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    scale: none;
+  }
 }

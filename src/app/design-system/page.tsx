@@ -69,7 +69,7 @@ const typeScale = [
 
 const spaces = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 
-const radii = ["--radius-none", "--radius-sm", "--radius-md"];
+const radii = ["--radius-none", "--radius-sm", "--radius-md", "--radius-pill"];
 
 // Un solo contexto, oscuro (docs/05-design-system.md, sección 3).
 function ContextDemo() {

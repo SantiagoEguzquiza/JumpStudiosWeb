@@ -11,9 +11,11 @@ const MAX_OFFSET = 8;
 
 export default function MagneticButton({
   href,
+  size = "lg",
   children,
 }: {
   href: string;
+  size?: "sm" | "md" | "lg";
   children: ReactNode;
 }) {
   const linkRef = useRef<HTMLAnchorElement>(null);
@@ -74,7 +76,9 @@ export default function MagneticButton({
     <a ref={linkRef} href={href} className={styles.magnetic}>
       <span
         ref={faceRef}
-        className={`${button.button} ${button.primary} ${styles.face}`}
+        className={[button.button, button.primary, button[size], styles.face]
+          .filter(Boolean)
+          .join(" ")}
       >
         {children}
       </span>

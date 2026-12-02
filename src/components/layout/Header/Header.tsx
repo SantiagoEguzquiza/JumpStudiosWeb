@@ -92,7 +92,12 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Button href="#contacto" className={styles.cta} onClick={close}>
+          <Button
+            href="#contacto"
+            size="sm"
+            className={styles.cta}
+            onClick={close}
+          >
             Hablemos
           </Button>
         </nav>
