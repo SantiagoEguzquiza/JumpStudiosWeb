@@ -76,10 +76,13 @@ definen una sola vez en :root.
 
 - Todas las secciones, el Header y el Footer usan --color-bg
   (Midnight).
-- Las tarjetas, la placa del plano de Servicios y el fondo de
-  las capturas también usan --color-bg y se distinguen con un
-  borde de 1 px (--color-border). No hay superficies más claras,
-  otros azules, grises ni blanco como fondo.
+- Las tarjetas y la placa del plano de Servicios también usan
+  --color-bg y se distinguen con un borde de 1 px
+  (--color-border). No hay superficies más claras, otros azules,
+  grises ni blanco como fondo.
+- Excepción: las tarjetas de Destacados llevan sobre Midnight un
+  brillo con el color de marca de cada cliente y maquetas de
+  dispositivo (docs/07-art-direction.md, sección 6.2).
 - Las secciones se separan con un borde de 1 px
   (--color-border) además del espaciado (sección 5.2).
 

@@ -131,6 +131,21 @@ Aprobada por el responsable (01/12/2026), acotada al Hero.
 - Implementación: src/components/sections/Hero/HeroStage.tsx;
   animaciones en docs/06-motion.md, sección 12.9.
 
+### 6.2. Excepción: tarjetas de Destacados
+
+Aprobada por el responsable (02/12/2026), acotada a Destacados.
+
+- Las tarjetas apiladas muestran cada proyecto en una maqueta de
+  monitor y de teléfono (bisel negro y marco metálico derivado
+  de White y Midnight) y llevan un brillo radial con el color de
+  marca del cliente al 40 % sobre Midnight.
+- Se admiten aquí las sombras de la tarjeta y del monitor, que
+  dan la profundidad del apilado, y ese degradado radial, que la
+  sección 6 evita.
+- Los colores de marca se toman de las capturas de cada cliente
+  (content/projects.ts) y solo se usan en ese brillo.
+- Implementación y movimiento: docs/06-motion.md, sección 12.11.
+
 ## 7. Identidad visual
 
 Se respetará el manual de identidad visual de Jump Studios:
