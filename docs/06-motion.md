@@ -735,8 +735,41 @@ HeroStage.module.css; imágenes en public/assets/images/hero/.
   movimiento reducido), --motion-reveal con
   --motion-ease-enter: el grupo central, con opacidad y
   `transform` desde 40 px más abajo; las manos, desde 40 px
-  hacia fuera, con retraso --motion-stagger. El texto no tiene
-  entrada: es el LCP y se pinta en el primer fotograma.
+  hacia fuera, con retraso --motion-stagger.
+- Entrada del texto (aprobada el 02/12/2026, tomada de
+  profitize.com.br). Solo CSS; el título se divide en palabras
+  en el servidor:
+  - Título palabra por palabra: cada palabra entra con
+    desenfoque de 16 px a nitidez y de opacidad 0,01 a 1, en
+    1,1 s con cubic-bezier(0.25, 1, 0.5, 1) y un retraso de
+    120 ms + 45 ms por palabra (índice --i correlativo en las
+    dos líneas). Opacidad inicial 0,01 y no 0: con el
+    desenfoque se ve igual y deja el título como candidato a LCP
+    desde el primer fotograma.
+  - Las palabras son elementos en línea (`display: inline`), no
+    `inline-block`: así cada línea sigue siendo un solo bloque de
+    texto y el título es el candidato a LCP. Como no hay
+    `overflow: hidden`, el desenfoque no se recorta; en Chromium
+    los fotogramas a 300 y 600 ms son idénticos píxel a píxel a
+    los de la versión con `inline-block`.
+  - Descripción y acciones, después: desenfoque de 10 px,
+    opacidad 0 y 12 px más abajo, en 1,65 s con la misma curva y
+    un retraso de 435 ms + 45 ms × --j (0 descripción, 1
+    acciones). El desplazamiento va en el contenedor de las
+    acciones, no en el botón magnético.
+  - Excepción a la sección 5: duraciones, curva y retrasos son
+    valores literales, no los tokens --motion-*.
+  - Accesibilidad: el título lleva `aria-label` con el texto
+    completo y sus líneas `aria-hidden`, para que no se lea
+    palabra por palabra.
+  - Movimiento reducido: solo un fundido de opacidad de 0,4 s,
+    sin desenfoque ni desplazamiento. Sin JavaScript
+    (`@media (scripting: enabled)`): el texto visible desde el
+    principio.
+  - Verificado en Chromium, WebKit y Firefox a 375, 1366 y
+    1920 px, con movimiento reducido y sin JavaScript: estado
+    final con opacidad 1 y sin desenfoque, sin scroll
+    horizontal y sin errores en consola.
 - Salida vinculada al scroll, solo desde 1024 px:
   `animation-timeline: scroll(root)` con
   `animation-range: 0 60svh` y curva --motion-ease-flow. Se
@@ -778,16 +811,25 @@ HeroStage.module.css; imágenes en public/assets/images/hero/.
   | | Móvil (412×823, DPR 1,75) | Escritorio (1350×940) |
   |---|---|---|
   | Puntuación | 100 | 100 |
-  | LCP | 0,9 s, título («Ingeniería de software.») | 0,2 s, título |
+  | LCP | 0,9 s, título | 0,2 s, título |
   | CLS | 0 | 0 |
   | TBT | 40 ms | 0 ms |
   | centro.png | 640 px, WebP, 37,5 KB | 640 px, WebP, 37,5 KB |
   | mano-izq.png | 640 px, WebP, 17,9 KB | 384 px, WebP, 14,6 KB |
   | mano-der.png | 384 px, WebP, 13,6 KB | 384 px, WebP, 13,6 KB |
 
-  Con el texto también animado al entrar, todo el Hero
-  empezaba con opacidad 0 y el LCP pasaba al logotipo de la
-  cabecera (3,0 s en móvil).
+  Pruebas descartadas: con las palabras en `inline-block` cada
+  una era un bloque propio, más pequeño que el grupo central,
+  que pasaba a ser el LCP en móvil: 3,1 s simulados con la red
+  lenta de Lighthouse (0,2 s observados en local), tanto con la
+  opacidad inicial del título en 0 (puntuación 94) como en 0,01
+  (puntuación 93).
+- `sizes` del grupo central en móvil: 67vw coincide con su ancho
+  real (251 px a 375 px). Con DPR 1,75 hacen falta 439 px y
+  next/image sirve 640w, porque los anchos por defecto saltan de
+  384 a 640. Descartado añadir 480 a `images.imageSizes` en
+  next.config.ts: el ahorro (unos 15 KB) no justifica cambiar la
+  configuración global de imágenes.
 - FPS durante el scroll, Chromium sin interfaz con la CPU
   limitada 4 veces (intervalos de `requestAnimationFrame`,
   6 s de rueda):
