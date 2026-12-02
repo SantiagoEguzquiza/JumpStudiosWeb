@@ -186,6 +186,14 @@ Valores iniciales, sujetos a validación visual:
 | Interlineado de párrafos | 1.5 |
 | Espaciado entre letras de etiquetas técnicas | 0.08em |
 
+Las etiquetas técnicas se usan en diagramas, listas y en el
+tipo de servicio de las tarjetas de Servicios («Servicio
+principal», «Servicio complementario»). Los títulos del Hero,
+de las secciones y de las tarjetas no llevan numeración ni una
+etiqueta encima (eyebrow), salvo ese tipo de servicio: decisión
+del responsable del 01/12/2026. SectionHeading solo recibe
+título e introducción.
+
 ## 5. Grilla y espaciado
 
 ### 5.1. Grilla

@@ -106,6 +106,31 @@ tratamiento consistente y sin alterar su contenido.
 Cualquier excepción deberá justificarse con una decisión
 de diseño documentada, según lo indicado en AGENTS.md.
 
+### 6.1. Excepción: ilustración del Hero
+
+Aprobada por el responsable (01/12/2026), acotada al Hero.
+
+- Recurso: boceto propio en Canva (lienzo de 1366 × 768 px)
+  con una mano que dibuja en una tableta, otra que sostiene un
+  teléfono y un grupo central de iconos 3D (código, engranaje,
+  base de datos, servidor, nube, gráfico, cubos).
+- Se admiten en esta ilustración el acabado fotorrealista, el
+  vidrio y el brillo verde, que la sección 6 evita, y no se
+  aplica la sección 5.3 (diagramas SVG propios).
+- Función: presentar en la primera pantalla el desarrollo web y
+  de software (tableta, teléfono, infraestructura).
+- Composición: la ilustración encabeza el Hero y el texto va
+  debajo, en todos los tamaños. En escritorio todo cabe en la
+  primera pantalla: el grupo central arriba, el título, la
+  descripción y las acciones debajo, y las manos en las
+  esquinas inferiores. El título queda por encima de las manos;
+  la descripción y las acciones, entre ellas.
+- Límites: la ilustración no lleva texto ni sostiene contenido;
+  el texto del Hero no se superpone a ella. El resto del sitio
+  sigue las reglas de este documento.
+- Implementación: src/components/sections/Hero/HeroStage.tsx;
+  animaciones en docs/06-motion.md, sección 12.9.
+
 ## 7. Identidad visual
 
 Se respetará el manual de identidad visual de Jump Studios:

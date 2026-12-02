@@ -32,11 +32,12 @@ escritorio y móvil, se realizará un rediseño iterativo.
 | 1 | Header | layout/Header | Oscuro |
 | 2 | Hero | sections/Hero | Oscuro |
 | 3 | Servicios de software | sections/Services | Claro |
-| 4 | Destacados | sections/Featured | Claro |
-| 5 | Hardware y soluciones complementarias | sections/Hardware | Claro |
-| 6 | Nosotros | sections/About | Claro |
-| 7 | Contacto | sections/Contact | Oscuro (cierre) |
-| 8 | Footer | layout/Footer | Oscuro (cierre) |
+| 4 | Cómo trabajamos | sections/Process | Oscuro |
+| 5 | Destacados | sections/Featured | Claro |
+| 6 | Hardware y soluciones complementarias | sections/Hardware | Claro |
+| 7 | Nosotros | sections/About | Claro |
+| 8 | Contacto | sections/Contact | Oscuro (cierre) |
+| 9 | Footer | layout/Footer | Oscuro (cierre) |
 
 Los contextos cromáticos corresponden al tema híbrido
 descrito en docs/05-design-system.md.
@@ -58,8 +59,9 @@ descrito en docs/05-design-system.md.
   y software a medida.
 - Acción principal: contacto.
 - Acción secundaria: Destacados.
-- Diagrama técnico (concepto provisional, ver
-  docs/06-motion.md).
+- Ilustración (docs/07-art-direction.md, sección 6.1, y
+  docs/06-motion.md, sección 12.9). El diagrama técnico pasó a
+  «Cómo trabajamos» (docs/06-motion.md, sección 12.10).
 
 ### 4.3. Servicios de software
 
@@ -132,6 +134,9 @@ Su incorporación, posición y formato (por ejemplo, como
 diagrama técnico) se decidirán durante el rediseño
 iterativo. No forma parte de la estructura aprobada ni
 existe un componente asignado en docs/04-architecture.md.
+
+La sección «Cómo trabajamos» (sección 3) muestra el diagrama
+B2 de cuatro etapas; no incorpora estos siete pasos.
 
 ## 6. Información corporativa de referencia
 
