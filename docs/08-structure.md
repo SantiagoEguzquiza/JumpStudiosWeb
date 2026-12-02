@@ -84,6 +84,9 @@ tarjetas idénticas (ver docs/07-art-direction.md).
 | Provider | Producto propio de gestión comercial y operativa para empresas distribuidoras | Se incorporará posteriormente |
 
 - Utilizar capturas reales de los proyectos.
+- Presentación: tarjetas apiladas con la captura de escritorio
+  en un monitor y la móvil en un teléfono
+  (docs/06-motion.md, sección 12.11).
 - Los datos se gestionarán de forma estructurada
   (docs/04-architecture.md, sección 11).
 - No se publicarán métricas ni resultados no confirmados.

@@ -139,7 +139,7 @@ está aprobado para la landing.
 | Button | Transición de color, fondo y borde; desplazamiento de 1 px en `:active` | src/components/ui/Button/Button.module.css |
 | Servicios | Transición del borde al pasar el puntero | src/components/sections/Services/Services.module.css |
 | «Iniciar proyecto» (Hero) | Botón magnético: la cara sigue al puntero hasta 8 px (sección 12.7) | src/components/ui/Button/MagneticButton.tsx |
-| Destacados | Transición del borde de las capturas al pasar el puntero | src/components/sections/Featured/Featured.module.css |
+| Destacados | Tarjetas apiladas con el scroll (sección 12.11) | src/components/sections/Featured/ |
 
 Los atributos `data-reveal` de Servicios, Destacados, Hardware,
 Nosotros y Contacto no tienen todavía ningún efecto.
@@ -870,3 +870,66 @@ Hero/HeroFlow.*).
   12 px; con 80 % llega a 4,71:1 (texto blanco 10,72:1).
 - Pendiente: repetir las mediciones de la sección 12.4 en la
   nueva posición.
+
+### 12.11. Destacados: tarjetas apiladas
+
+Aprobado por el responsable (02/12/2026), tomado de la sección
+de proyectos de profitize.com.br. Sustituye a la composición de
+tres capturas por proyecto. Excepción de dirección de arte en
+docs/07-art-direction.md, sección 6.2.
+
+Archivos: src/components/sections/Featured/Featured.tsx
+(tarjetas, componente de servidor), FeaturedStack.tsx (apilado,
+componente de cliente) y Featured.module.css.
+
+- Estructura: una lista ordenada con una tarjeta por proyecto.
+  Cada tarjeta tiene una franja superior de 64 px con el nombre
+  y el tipo de proyecto (el tipo se oculta en móvil), la
+  descripción y las características como etiquetas (fuente de
+  cuerpo a 14 px, en una línea desde 1024 px), un monitor
+  con la captura principal de escritorio y un teléfono
+  superpuesto con la captura móvil. La captura secundaria de
+  escritorio deja de mostrarse; sigue en content/projects.ts.
+- Sin enlace «Ver en vivo» ni logotipos: content/projects.ts no
+  tiene URL públicas ni logotipos de los clientes.
+- Apilado: las tarjetas son `position: sticky`, con `top:
+  --stack-top + --i × --peek` (--peek: 46 px en móvil y 20 px
+  desde 1024 px): las franjas de las anteriores asoman
+  apiladas. Altura clamp(480px, 100svh − --stack-top − 64px,
+  660px); en móvil es una altura mínima, para que el texto no
+  se recorte. Un espacio vacío de un tercio de tarjeta tras la
+  última permite que el apilado se vea quieto antes de salir:
+  el sticky solo usa la caja de contenido de la lista.
+- Scroll vinculado con requestAnimationFrame, sin scroll
+  hijacking: FeaturedStack calcula en cada fotograma cuánto
+  cubre cada tarjeta a la anterior (0–1) y escribe la suma de
+  las siguientes en --cover. La tarjeta cubierta se reduce a
+  1 − --cover × 0,035 (`scale`, origen arriba) y una capa negra
+  la oscurece hasta min(0,5, --cover × 0,22). El listener es
+  pasivo y solo está activo mientras la lista está en pantalla
+  (IntersectionObserver). React no se renderiza por fotograma.
+- La captura del monitor entra con un zoom de 1,08 a 1
+  vinculado a su aparición (`animation-timeline: view()`, de
+  `entry 0%` a `cover 35%`); sin soporte, no hay zoom.
+- Movimiento reducido: el script no se ejecuta, la tarjeta no
+  tiene sombra ni capa de oscurecido y no hay zoom; el sticky se
+  mantiene.
+- Valores literales tomados de Profitize (0,035, 0,22, 0,5, el
+  las sombras), no de los tokens --motion-*. El brillo de marca
+  sube del 26 % de Profitize al 40 % para que se perciba sobre
+  Midnight; el texto secundario mantiene al menos 6,51:1 en el
+  centro del brillo.
+- Verificación (02/12/2026, build de producción; Chromium,
+  WebKit y Firefox de Playwright a 375, 1366 y 1920 px):
+  - Con las dos tarjetas apiladas, la primera queda fija en
+    104 px, reducida al 96,5 % y oscurecida al 22 %; la
+    segunda, en 124 px (150 px en móvil). Igual en los tres
+    navegadores.
+  - Sin scroll horizontal, sin errores en consola y sin texto
+    recortado dentro de las tarjetas.
+  - Movimiento reducido: sticky sin escala ni oscurecido.
+  - FPS durante el scroll del apilado, Chromium con la CPU
+    limitada 4 veces: 58,8 (1366×768), 56,5 (1920×1080) y 60,0
+    (375×812); ningún fotograma > 50 ms.
+  - Lighthouse 13: rendimiento y accesibilidad 100 en móvil y
+    escritorio; LCP 0,9 s y 0,2 s (título), CLS 0.
