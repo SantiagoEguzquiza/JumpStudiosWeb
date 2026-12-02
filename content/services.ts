@@ -5,6 +5,9 @@ export type Service = {
   id: "software" | "web" | "mobile" | "consulting";
   title: string;
   tier: "Servicio principal" | "Servicio complementario";
+  // Solo el servicio destacado: continuación del título y descripción.
+  tagline?: string;
+  description?: string;
   capabilities: string[];
 };
 
@@ -13,6 +16,9 @@ export const services: Service[] = [
     id: "software",
     title: "Software a medida",
     tier: "Servicio principal",
+    tagline: "para tu negocio",
+    description:
+      "Diseñamos, desarrollamos e integramos soluciones que se adaptan a tus procesos, potencian tu operación y crecen con vos.",
     capabilities: [
       "Sistemas de gestión empresarial",
       "Digitalización de procesos internos",

@@ -76,10 +76,12 @@ definen una sola vez en :root.
 
 - Todas las secciones, el Header y el Footer usan --color-bg
   (Midnight).
-- Las tarjetas y la placa del plano de Servicios también usan
-  --color-bg y se distinguen con un borde de 1 px
-  (--color-border). No hay superficies más claras, otros azules,
-  grises ni blanco como fondo.
+- Las tarjetas usan también --color-bg y se distinguen con un
+  borde de 1 px (--color-border). No hay superficies más claras,
+  otros azules, grises ni blanco como fondo.
+- Excepción: el plano de Software a medida y el fondo de
+  Servicios llevan vidrio y brillos verdes derivados de Green
+  (docs/07-art-direction.md, sección 6.3; sección 6.6).
 - Excepción: las tarjetas de Destacados llevan sobre Midnight un
   brillo con el color de marca de cada cliente y maquetas de
   dispositivo (docs/07-art-direction.md, sección 6.2).
@@ -168,13 +170,14 @@ Valores iniciales, sujetos a validación visual:
 | Interlineado de párrafos | 1.5 |
 | Espaciado entre letras de etiquetas técnicas | 0.08em |
 
-Las etiquetas técnicas se usan en diagramas, listas y en el
-tipo de servicio de las tarjetas de Servicios («Servicio
-principal», «Servicio complementario»). Los títulos del Hero,
-de las secciones y de las tarjetas no llevan numeración ni una
-etiqueta encima (eyebrow), salvo ese tipo de servicio: decisión
-del responsable del 01/12/2026. SectionHeading solo recibe
-título e introducción.
+Las etiquetas técnicas se usan en diagramas y listas. Los
+títulos del Hero, de las secciones y de las tarjetas no llevan
+numeración ni una etiqueta encima (eyebrow): decisión del
+responsable del 01/12/2026. Desde el rediseño de Servicios
+(02/12/2026) tampoco se muestra el tipo de servicio («Servicio
+principal», «Servicio complementario»), que queda solo en
+content/services.ts. SectionHeading solo recibe título e
+introducción.
 
 ## 5. Grilla y espaciado
 
@@ -314,9 +317,42 @@ src/components/ui/Button/Button.tsx y MagneticButton.tsx.
   tiene el mismo radio.
 - Pulsación y transiciones: docs/06-motion.md, sección 5.
 - El botón del menú móvil y las vistas del plano de
-  Servicios usan el mismo radio; «Pausar» de «Cómo
+  Servicios (sección 6.6) usan el mismo radio; «Pausar» de «Cómo
   trabajamos» es un control de texto sin contorno y no
   cambia.
+
+### 6.6. Servicios
+
+Rediseño a partir del boceto del responsable (02/12/2026).
+Componentes: src/components/sections/Services/.
+
+- La sección lleva solo su título, sin introducción
+  (decisión del responsable del 02/12/2026), a 48 px del
+  bloque destacado.
+- Debajo del título de la sección, Software a medida es el
+  bloque destacado: en escritorio (desde 1024 px), texto en el
+  45 % y el plano de arquitectura en el resto; en móvil y
+  tableta, el texto primero y el plano debajo a todo el ancho,
+  con las vistas al pie.
+- Título en dos líneas al tamaño del h2: «Software a medida»
+  en --color-text y «para tu negocio» en --color-accent
+  (6,62:1). Descripción a tamaño de introducción y
+  capacidades con un círculo de verificación verde (SVG
+  propio, 24 px).
+- Acciones en tamaño md: «Hablemos del proyecto» con flecha
+  (#contacto) y «Ver casos de uso» (#destacados). Apiladas a
+  todo el ancho por debajo de 480 px, donde no entran en una
+  fila; en fila desde 480 px.
+- Vistas del plano (Planta, Isométrica, Explosionada): píldoras
+  de 44 px en la fuente del cuerpo (14 px, negrita), borde White
+  al 34 %; la activa, texto White, borde Green y brillo verde.
+- Resto de servicios (Desarrollo web, Aplicaciones móviles y
+  Consultoría tecnológica): grilla compacta de tres columnas en
+  escritorio con título, capacidades y su diagrama al pie; en
+  tableta, una fila por servicio con el diagrama a la derecha;
+  en móvil, sin diagrama.
+- Fondo: dos brillos radiales verdes (Green al 13 % arriba a la
+  derecha y al 9 % a la izquierda, a la altura del bloque).
 
 ## 7. Logotipo
 

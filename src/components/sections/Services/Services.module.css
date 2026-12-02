@@ -1,36 +1,108 @@
-.layout {
-  row-gap: var(--space-24);
+/* Brillos verdes difusos arriba a la derecha y abajo a la izquierda del
+   bloque destacado (docs/07-art-direction.md, sección 6.3). */
+.section {
+  background-image:
+    radial-gradient(
+      45% 32% at 100% 12%,
+      color-mix(in srgb, var(--color-accent) 13%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 28% at 0% 58%,
+      color-mix(in srgb, var(--color-accent) 9%, transparent),
+      transparent 70%
+    );
 }
 
+/* Solo título, sin introducción: el bloque destacado sigue de cerca. */
 .heading {
-  grid-column: 1 / -1;
-  margin-block-end: var(--space-24);
+  margin-block-end: var(--space-48);
 }
 
-/* Servicios principales: bloques con borde fino. */
+/* Bloque destacado: texto e ilustración; en móvil y tableta, apilados. */
+.featured {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.featuredTitle {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-black);
+  line-height: 1.05;
+}
+
+.tagline {
+  display: block;
+  color: var(--color-accent);
+}
+
+.description {
+  max-width: 34rem;
+  margin-block-start: var(--space-24);
+  font-size: var(--font-size-intro);
+  color: var(--color-text-muted);
+}
+
+.checklist {
+  display: grid;
+  gap: var(--space-16);
+  margin: var(--space-32) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.check {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Acciones apiladas a todo el ancho; en fila desde 480 px. */
+.actions {
+  display: grid;
+  gap: var(--space-12);
+  margin-block-start: var(--space-48);
+}
+
+.arrow {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-start: var(--space-8);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.blueprint {
+  min-width: 0;
+}
+
+/* Resto de servicios: grilla compacta bajo el bloque destacado. */
+.others {
+  display: grid;
+  gap: var(--space-48);
+  margin-block-start: var(--space-96);
+}
+
 .service {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-rows: auto auto auto 1fr;
-  gap: var(--space-24);
-  padding: var(--space-32) var(--space-24);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  transition: border-color var(--motion-fast) var(--motion-ease-state);
-}
-
-.service:hover {
-  border-color: var(--color-text);
-}
-
-.meta {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  gap: var(--space-16);
+  align-content: start;
+  padding-block-start: var(--space-24);
+  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 .title {
@@ -38,109 +110,72 @@
   font-weight: var(--font-weight-black);
 }
 
-.software .title {
-  font-size: var(--font-size-h2);
-}
-
 .capabilities {
   margin: 0;
   padding: 0;
   list-style: none;
+  color: var(--color-text-muted);
 }
 
 .capabilities li {
-  padding-block: var(--space-8);
-  border-block-start: var(--border-width) solid var(--color-border);
+  padding-block: var(--space-4);
 }
 
+/* En móvil se omite: alargaba la sección sin aportar información. */
 .diagram {
-  align-self: end;
+  display: none;
   width: 100%;
-  max-width: 26rem;
-}
-
-.blueprint {
-  min-width: 0;
-}
-
-/* Móvil: el plano llega a los bordes de la tarjeta para ganar ancho. */
-@media (max-width: 767px) {
-  .blueprint {
-    margin-inline: calc(-1 * var(--space-24));
-  }
-}
-
-/* Servicios complementarios: filas secundarias de menor altura, sin caja. */
-.mobile,
-.consulting {
-  grid-template-rows: none;
-  padding: var(--space-24) 0 0;
-  border-width: var(--border-width) 0 0;
-  border-color: var(--color-text);
-  border-radius: 0;
-}
-
-.mobile .diagram,
-.consulting .diagram {
   max-width: 12rem;
 }
 
-@media (min-width: 768px) {
-  .service {
-    padding: var(--space-48) var(--space-32);
-  }
-
-  .mobile,
-  .consulting {
-    grid-column: span 4;
-    grid-template-columns: 1fr 10rem;
-    align-content: start;
-    column-gap: var(--space-24);
-    padding: var(--space-24) 0 0;
-  }
-
-  .mobile .meta,
-  .consulting .meta {
-    grid-column: 1 / -1;
-  }
-
-  /* El diagrama acompaña al título y la lista, en la segunda columna. */
-  .mobile .diagram,
-  .consulting .diagram {
-    grid-column: 2;
-    grid-row: 2 / span 2;
-    align-self: start;
+@media (min-width: 480px) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
   }
 }
 
-/* Escritorio: Software a medida ocupa todo el ancho con la proporción
-   del Hero (texto en 5 columnas, plano en 7). Debajo, Desarrollo web y
-   los servicios complementarios apilados a su lado. */
+/* Tableta: cada servicio en una fila, diagrama a la derecha. */
+@media (min-width: 768px) {
+  .diagram {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .service {
+    grid-template-columns: 1fr 12rem;
+    column-gap: var(--space-32);
+  }
+
+  .diagram {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-block-start: 0;
+  }
+}
+
+/* Escritorio: texto en el 45 % y la ilustración en el resto; debajo,
+   tres columnas. */
 @media (min-width: 1024px) {
-  .software {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto 1fr;
+  .featured {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    column-gap: var(--space-48);
+    align-items: center;
+  }
+
+  .others {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--grid-gap);
   }
 
-  .software .blueprint {
-    grid-column: 2;
-    grid-row: 1 / -1;
-    align-self: center;
+  /* Diagramas alineados abajo aunque las listas tengan distinto largo. */
+  .service {
+    grid-template-rows: auto auto 1fr;
   }
 
-  .web {
-    grid-column: 1 / span 6;
-    grid-row: span 2;
-  }
-
-  .mobile,
-  .consulting {
-    grid-column: 7 / span 6;
-    grid-template-columns: 1fr 12rem;
-  }
-
-  .consulting {
-    margin-block-start: var(--space-24);
+  .diagram {
+    align-self: end;
+    margin-block-start: var(--space-16);
   }
 }

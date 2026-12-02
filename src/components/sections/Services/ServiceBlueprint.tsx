@@ -1,13 +1,15 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./ServiceBlueprint.module.css";
 
-// Plano técnico de Software a medida (docs/06-motion.md, sección 12):
-// capas con CSS 3D que se separan según la vista elegida y se inclinan
-// con un puntero fino. La inclinación la interpola un bucle de
-// requestAnimationFrame que solo corre mientras hay movimiento.
+// Plano de arquitectura de Software a medida (docs/06-motion.md, sección
+// 12.2): un piso de grilla con cuatro módulos de vidrio conectados a un
+// bloque central apilado, en CSS 3D. Las vistas separan las capas y un
+// puntero fino inclina la escena; la inclinación la interpola un bucle
+// de requestAnimationFrame que solo corre mientras hay movimiento.
 
 const MAX_TILT = 8;
 
@@ -19,104 +21,73 @@ const views = [
 
 type View = (typeof views)[number]["id"];
 
+// Iconos lineales de 24 × 24, con el trazo del texto de la tarjeta.
+const icons: Record<string, ReactNode> = {
+  Interfaz: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 8h18M6 6h.01M8.5 6h.01M7 12h4M7 15h3M13 12h4v4h-4z" />
+    </>
+  ),
+  API: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />,
+  Servicios: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" />
+    </>
+  ),
+  Datos: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="7" ry="2.5" />
+      <path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" />
+    </>
+  ),
+};
+
+// Posición de cada módulo en el piso (viewBox de 800 × 520): el punto
+// donde se apoya la tarjeta (su centro en planta) y del que sale su
+// conexión al núcleo.
 const modules = [
-  { name: "Interfaz", x: 100, y: 110, width: 180, height: 100 },
-  { name: "API", x: 330, y: 110, width: 140, height: 100 },
-  { name: "Servicios", x: 520, y: 110, width: 180, height: 100 },
-  { name: "Datos", x: 330, y: 300, width: 140, height: 110 },
+  { name: "Interfaz", x: 110, y: 330, wire: "M110 330H220V300H312" },
+  { name: "API", x: 250, y: 80, wire: "M250 80V130H360V172" },
+  { name: "Servicios", x: 600, y: 70, wire: "M600 70V130H440V172" },
+  { name: "Datos", x: 700, y: 330, wire: "M700 330H600V300H488" },
 ];
 
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
-function BaseLayer() {
+function Floor() {
   const minor: string[] = [];
   const major: string[] = [];
   for (let x = 20; x < 800; x += 20)
     (x % 100 ? minor : major).push(`M${x} 0V520`);
   for (let y = 20; y < 520; y += 20)
     (y % 100 ? minor : major).push(`M0 ${y}H800`);
-  const ticks: string[] = [];
-  for (let x = 40; x <= 760; x += 20)
-    ticks.push(`M${x} 20v${x % 100 ? 6 : 12}`);
 
   return (
     <svg viewBox="0 0 800 520" className={styles.svg} aria-hidden="true">
-      <rect className={styles.plate} width="800" height="520" />
+      <rect className={styles.plate} width="800" height="520" rx="12" />
       <path className={styles.minor} d={minor.join("")} />
       <path className={styles.major} d={major.join("")} />
-      <rect className={styles.frame} x="20" y="20" width="760" height="480" />
-      <path className={styles.frame} d={ticks.join("")} />
-      {[100, 200, 300, 400, 500, 600, 700].map((x) => (
-        <text key={x} className={styles.ruler} x={x} y="46">
-          {x}
-        </text>
-      ))}
-      <g className={styles.titleBlock}>
-        <rect x="560" y="440" width="220" height="60" />
-        <path d="M560 460H780M680 460V500" />
-        <text x="572" y="455">
-          JUMP STUDIOS
-        </text>
-        <text x="572" y="484">
-          PLANO 01
-        </text>
-        <text x="692" y="484">
-          ARQUITECTURA
-        </text>
-      </g>
-    </svg>
-  );
-}
-
-function GuideLayer() {
-  return (
-    <svg viewBox="0 0 800 520" className={styles.svg} aria-hidden="true">
-      <path className={styles.guide} d="M400 60V470M60 260H740" />
-      <circle className={styles.guide} cx="400" cy="260" r="170" />
-      <path className={styles.dimension} d="M100 86H700M100 80v12M700 80v12" />
-      <text className={styles.ruler} x="400" y="78">
-        600
-      </text>
-    </svg>
-  );
-}
-
-function PartsLayer() {
-  return (
-    <svg viewBox="0 0 800 520" className={styles.svg} aria-hidden="true">
+      <rect className={styles.edgeGlow} width="800" height="520" rx="12" />
+      <rect className={styles.edge} width="800" height="520" rx="12" />
       <path
         className={styles.wire}
-        d="M280 160H330M470 160H520M400 210V300M610 210V355H470"
+        d={modules.map(({ wire }) => wire).join("")}
       />
-      {modules.map(({ name, x, y, width, height }) => (
-        <g key={name}>
-          <rect
-            className={name === "API" ? styles.moduleAccent : styles.module}
-            x={x}
-            y={y}
-            width={width}
-            height={height}
-          />
-          <path
-            className={styles.detail}
-            d={`M${x + 16} ${y + 24}h${width / 2}M${x + 16} ${y + 44}h${width / 3}`}
-          />
-        </g>
+      {modules.map(({ name, x, y }) => (
+        <circle key={name} className={styles.joint} cx={x} cy={y} r="5" />
       ))}
-      {[
-        [330, 160],
-        [520, 160],
-        [400, 300],
-        [470, 355],
-      ].map(([cx, cy]) => (
-        <circle
-          key={`${cx}-${cy}`}
-          className={styles.joint}
-          cx={cx}
-          cy={cy}
-          r="5"
-        />
-      ))}
+      <g className={styles.plaque}>
+        <rect x="520" y="430" width="250" height="60" rx="6" />
+        <text x="538" y="456">
+          ARQUITECTURA DEL SISTEMA
+        </text>
+        <circle cx="542" cy="472" r="3.5" />
+        <text x="552" y="477">
+          v1.0.0
+        </text>
+      </g>
     </svg>
   );
 }
@@ -187,40 +158,51 @@ export default function ServiceBlueprint() {
         ref={viewportRef}
         className={styles.viewport}
         role="img"
-        aria-label="Plano técnico de un sistema con interfaz, API, servicios y datos, dispuesto en capas de profundidad."
+        aria-label="Arquitectura de un sistema: interfaz, API, servicios y datos conectados a un núcleo central."
       >
         <div ref={sceneRef} className={styles.scene} data-view={view}>
-          <div
-            className={styles.layer}
-            style={{ "--depth": 0 } as CSSProperties}
-          >
-            <BaseLayer />
+          <div className={styles.floor}>
+            <Floor />
           </div>
-          <div
-            className={styles.layer}
-            style={{ "--depth": 1 } as CSSProperties}
-          >
-            <GuideLayer />
-          </div>
-          <div
-            className={styles.layer}
-            style={{ "--depth": 2 } as CSSProperties}
-          >
-            <PartsLayer />
-          </div>
-          {/* Etiquetas elevadas una a una: evitan una capa 3D transparente
-              del tamaño del plano. */}
-          {modules.map(({ name, x, y }, index) => (
-            <span
+
+          {/* Núcleo: tres capas; las dos inferiores con brillo verde. */}
+          {[0, 1, 2].map((index) => (
+            <div
+              key={index}
+              className={
+                index < 2 ? `${styles.slab} ${styles.lit}` : styles.slab
+              }
+              style={{ "--n": index } as CSSProperties}
+            >
+              {index === 2 && (
+                <Image
+                  src="/assets/logos/jump-isologo-verde.svg"
+                  alt=""
+                  width={2048}
+                  height={2048}
+                  className={styles.logo}
+                />
+              )}
+            </div>
+          ))}
+
+          {/* Módulos: tarjetas que se giran hacia la cámara desde su
+              punto de apoyo en el piso. */}
+          {modules.map(({ name, x, y }) => (
+            <div
               key={name}
-              className={styles.note}
+              className={styles.card}
               style={{ left: pct(x, 800), top: pct(y, 520) }}
             >
-              <span className={styles.noteIndex}>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {name}
-            </span>
+              <span className={styles.cardName}>{name}</span>
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                {icons[name]}
+              </svg>
+            </div>
           ))}
         </div>
       </div>
