@@ -1,45 +1,94 @@
 .heading {
-  grid-column: 1 / -1;
   margin-block-end: var(--space-64);
 }
 
-/* Cada proyecto hereda las columnas de la grilla del Container. */
-.project {
+/* Apilado (docs/06-motion.md, sección 12.11). Las tarjetas son sticky y
+   las anteriores asoman --peek por encima de la siguiente. */
+.stack {
+  --stack-top: calc(var(--header-height) + var(--space-24));
+  --peek: 46px;
+  --strip: 64px;
+  --card-h: clamp(480px, 100svh - var(--stack-top) - 64px, 660px);
+  /* Maqueta de dispositivo: derivados de la paleta oficial. */
+  --bezel: var(--jump-black);
+  --frame: color-mix(in srgb, var(--jump-white) 62%, var(--jump-midnight));
+  --frame-dark: color-mix(in srgb, var(--jump-white) 30%, var(--jump-midnight));
+  --drop: color-mix(in srgb, var(--jump-black) 72%, transparent);
+
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  row-gap: var(--space-32);
-  align-items: start;
+  gap: var(--space-48);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.project + .project {
-  margin-block-start: var(--space-96);
-  padding-block-start: var(--space-64);
-  border-block-start: var(--border-width) solid var(--color-border);
+/* Recorrido tras la última tarjeta, dentro de la caja de contenido de la
+   lista (el sticky no usa el relleno): sin él, la última no llega a
+   quedar fija y arrastra a las anteriores en cuanto se apila. */
+.stack::after {
+  height: calc(var(--card-h) / 3);
+  content: "";
 }
 
-.meta,
-.main,
-.secondary {
-  grid-column: 1 / -1;
+.card {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--peek));
+  display: flex;
+  flex-direction: column;
+  min-height: var(--card-h);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      70% 80% at 50% 75%,
+      color-mix(in oklab, var(--tom) 40%, transparent),
+      transparent 70%
+    ),
+    var(--color-bg);
+  box-shadow: 0 -24px 48px -24px var(--drop);
+  transform-origin: 50% 0;
+  /* --cover lo escribe FeaturedStack: cuánto la cubren las siguientes. */
+  scale: calc(1 - var(--cover, 0) * 0.035);
 }
 
-.mobile {
-  grid-column: 1 / span 2;
+/* Franja superior: lo que asoma cuando la tarjeta queda apilada. */
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--strip);
+  padding-inline: var(--space-24);
+  border-block-end: var(--border-width) solid var(--color-border);
 }
 
-.meta {
-  display: grid;
-  gap: var(--space-16);
+.chip {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+  min-width: 0;
 }
 
 .name {
-  font-size: var(--font-size-h2);
+  flex: none;
+  font-size: var(--font-size-body);
   font-weight: var(--font-weight-black);
 }
 
 .type {
-  font-weight: var(--font-weight-bold);
+  display: none;
+  overflow: hidden;
+  font-size: var(--font-size-body);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  gap: var(--space-24);
+  padding: var(--space-24);
 }
 
 .description {
@@ -47,98 +96,168 @@
 }
 
 .features {
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: var(--space-16) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .features li {
-  padding-block: var(--space-8);
-  border-block-start: var(--border-width) solid var(--color-border);
-}
-
-.shot {
-  display: grid;
-  gap: var(--space-8);
-  margin: 0;
-}
-
-/* Sin marcos de dispositivo ni sombras: borde fino sobre la captura. */
-.image {
-  width: 100%;
-  height: auto;
+  padding: var(--space-4) var(--space-8);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: var(--color-bg);
-  transition: border-color var(--motion-fast) var(--motion-ease-state);
+  /* Fuente de cuerpo a 14 px, como en el contenido: sin el estilo de
+     etiqueta técnica (docs/05-design-system.md, sección 4.2). */
+  font-size: 0.875rem;
 }
 
-.shot:hover .image {
-  border-color: var(--color-text);
+/* Monitor con la captura de escritorio y teléfono con la móvil. */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block-end: var(--space-24);
 }
 
-.caption {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.monitor {
+  position: relative;
+  isolation: isolate;
+  width: min(92%, (var(--card-h) - var(--strip) - 96px) * 1.55);
+}
+
+.screen {
+  overflow: hidden;
+  padding: 1.6%;
+  border-radius: 12px;
+  background-color: var(--bezel);
+  box-shadow:
+    0 0 0 1.5px var(--frame),
+    0 30px 70px -20px var(--drop);
+}
+
+/* Pie del monitor: baja desde el 90 % y lo recorta la tarjeta. */
+.monitor::after {
+  position: absolute;
+  z-index: -1;
+  top: 90%;
+  left: 41%;
+  width: 18%;
+  height: 100vh;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    var(--frame-dark),
+    var(--frame) 50%,
+    var(--frame-dark)
+  );
+}
+
+.screenImage,
+.phoneImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.phone {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  width: clamp(64px, 18%, 132px);
+  padding: 2.5%;
+  border-radius: 14px;
+  background-color: var(--bezel);
+  box-shadow:
+    0 0 0 1.5px var(--frame),
+    0 20px 40px -16px var(--drop);
+}
+
+.phoneImage {
+  border-radius: 9px;
+}
+
+/* Capa que oscurece la tarjeta cubierta. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--jump-black);
+  opacity: min(0.5, var(--cover, 0) * 0.22);
 }
 
 @media (min-width: 768px) {
-  .meta {
-    grid-column: 1 / span 6;
+  .type {
+    display: block;
   }
 
-  .secondary {
-    grid-row: 3;
-    grid-column: 1 / span 6;
-  }
-
-  .mobile {
-    grid-row: 3;
-    grid-column: 7 / span 2;
+  .phone {
+    right: 6%;
   }
 }
 
-/* Escritorio: datos junto a la captura principal y capturas secundarias
-   desplazadas; el segundo proyecto invierte la composición. */
+/* Escritorio: altura fija, información a la izquierda y el monitor en el
+   resto. */
 @media (min-width: 1024px) {
-  .meta {
-    grid-row: 1;
-    grid-column: 1 / span 4;
-    padding-inline-end: var(--space-24);
+  .stack {
+    --peek: 20px;
   }
 
-  .main {
-    grid-row: 1;
-    grid-column: 5 / span 8;
+  .card {
+    height: var(--card-h);
   }
 
-  .secondary {
-    grid-row: 2;
-    grid-column: 5 / span 6;
+  /* Cada característica en una línea: la columna de información crece
+     hasta la más larga (min-content, que con nowrap es la etiqueta más
+     ancha; la descripción sigue partiendo en líneas). */
+  .features li {
+    white-space: nowrap;
   }
 
-  .mobile {
-    grid-row: 2;
-    grid-column: 11 / span 2;
+  .body {
+    grid-template-columns: minmax(min-content, 3fr) minmax(0, 7fr);
+    align-items: center;
+    min-height: 0;
+    padding: var(--space-32);
   }
 
-  .alternate .meta {
-    grid-column: 9 / span 4;
-    padding-inline: var(--space-24) 0;
+  .stage {
+    height: 100%;
+    padding-block-end: 0;
   }
 
-  .alternate .main {
-    grid-column: 1 / span 8;
+  .monitor {
+    width: min(86%, (var(--card-h) - var(--strip) - 96px) * 1.55);
+  }
+}
+
+/* La captura entra con un leve zoom al aparecer en pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .screenImage {
+      animation: acercar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes acercar {
+  from {
+    scale: 1.08;
+  }
+}
+
+/* Movimiento reducido: sin escala ni sombra; el sticky se mantiene. */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    box-shadow: none;
+    scale: none;
   }
 
-  .alternate .secondary {
-    grid-column: 3 / span 6;
-  }
-
-  .alternate .mobile {
-    grid-column: 9 / span 2;
+  .shade {
+    display: none;
   }
 }

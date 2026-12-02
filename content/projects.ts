@@ -15,6 +15,9 @@ export type Project = {
   name: string;
   type: string;
   description: string;
+  // Color de marca del cliente, tomado de sus capturas: da el brillo de
+  // su tarjeta en Destacados.
+  color: string;
   features: string[];
   images: {
     // Captura protagonista de escritorio.
@@ -36,6 +39,8 @@ export const projects: Project[] = [
     type: "Plataforma web y gestión de reservas",
     description:
       "Solución digital que integra la presencia comercial del negocio con herramientas de agendamiento y gestión de reservas.",
+    // Botón «Agendá tu turno».
+    color: "#8b6239",
     features: [
       "Presencia comercial",
       "Sistema de reservas",
@@ -69,6 +74,8 @@ export const projects: Project[] = [
     type: "Plataforma web corporativa",
     description:
       "Plataforma digital orientada a fortalecer la presencia institucional de una empresa del sector de la construcción.",
+    // Cabecera roja del sitio.
+    color: "#b51e23",
     features: [
       "Presentación institucional",
       "Presentación de servicios",
