@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import styles from "./HeroFlow.module.css";
+import styles from "./ProcessFlow.module.css";
 
-// Diagrama del Hero (docs/06-motion.md, sección 12): una necesidad se
-// analiza, se estructura, se desarrolla y termina en una solución. Una
+// Diagrama de «Cómo trabajamos» (docs/06-motion.md, secciones 12.1 y
+// 12.10): una necesidad se analiza, se estructura, se desarrolla y
+// termina en una solución. Una
 // sola línea de tiempo de Web Animations API mueve el gráfico y la
 // leyenda de etapas. El marcado es el estado final: sin JavaScript o con
 // movimiento reducido se ve la solución completa.
@@ -242,7 +243,7 @@ function build(root: HTMLElement): Animation[] {
   return all;
 }
 
-export default function HeroFlow({ className }: { className?: string }) {
+export default function ProcessFlow({ className }: { className?: string }) {
   const rootRef = useRef<HTMLElement>(null);
   const controlRef = useRef<{ toggle: () => void } | null>(null);
   // "static": estado final sin animación (servidor, sin JavaScript o con
