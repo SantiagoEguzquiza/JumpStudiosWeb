@@ -220,12 +220,13 @@ function build(root: HTMLElement): Animation[] {
 
   // Leyenda: cada etapa se enfatiza al empezar y su barra se completa
   // durante su tramo. Al terminar, todas quedan completas como en el
-  // marcado.
+  // marcado. Las pendientes, al 80 %: el índice verde mantiene 4,71:1
+  // (docs/06-motion.md, sección 12.10).
   each("[data-stage]").forEach((element, index) => {
     const { from } = stages[index];
     add(element, [
-      { opacity: 0.55, offset: 0 },
-      { opacity: 0.55, offset: from },
+      { opacity: 0.8, offset: 0 },
+      { opacity: 0.8, offset: from },
       { opacity: 1, offset: Math.min(from + 0.03, 1) },
       { opacity: 1, offset: 1 },
     ]);
