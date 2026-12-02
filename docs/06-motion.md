@@ -73,6 +73,14 @@ la sección «Cómo trabajamos» (sección 12.10).
 | Entradas | Ease-out |
 | Transiciones entre estados | Ease-in-out |
 | Flujos técnicos (conexiones, recorridos del diagrama) | Linear |
+| Respuesta de los botones (--motion-ease-control) | cubic-bezier(0.23, 1, 0.32, 1) |
+
+Botones (docs/05-design-system.md, sección 6.5): `scale`,
+sombra, fondo y borde cambian en --motion-fast con
+--motion-ease-control. Al pulsar, la escala baja a 0,97;
+con movimiento reducido no hay escala. La referencia usa
+160 ms para la escala y 200 ms para el resto; se unificó en
+el token existente de 180 ms.
 
 Los valores exactos (palabras clave de CSS o cubic-bezier)
 se ajustarán durante la primera implementación y se
@@ -136,7 +144,7 @@ está aprobado para la landing.
 | Elemento | Animación | Archivo |
 |---|---|---|
 | Diagrama del Hero | Sustituido por B2 al integrar motion (sección 12.1); SystemDiagram se eliminó | — |
-| Button | Transición de color, fondo y borde; desplazamiento de 1 px en `:active` | src/components/ui/Button/Button.module.css |
+| Button | Transición de sombra, fondo y borde; escala 0,97 en `:active` (sección 5.2) | src/components/ui/Button/Button.module.css |
 | Servicios | Transición del borde al pasar el puntero | src/components/sections/Services/Services.module.css |
 | «Iniciar proyecto» (Hero) | Botón magnético: la cara sigue al puntero hasta 8 px (sección 12.7) | src/components/ui/Button/MagneticButton.tsx |
 | Destacados | Tarjetas apiladas con el scroll (sección 12.11) | src/components/sections/Featured/ |
@@ -640,10 +648,12 @@ principal del Hero.
   mientras la cara se mueve y vuelve al centro al salir.
 - Solo con puntero fino. El gesto táctil y el movimiento
   reducido no desplazan la cara.
-- Hover y foco: los colores de hover se activan desde el
-  enlace; el contorno de foco se dibuja en la caja fija.
-- Diferencia con Button: la cara no recibe `:active`, así que
-  se pierde el desplazamiento de 1 px al pulsar.
+- Hover y foco: el hover se activa desde el enlace; el
+  contorno de foco se dibuja en la caja fija, con el radio de
+  la píldora.
+- Pulsación: la cara no recibe `:active`; la escala de 0,97
+  se activa desde el enlace con la propiedad `scale`, que no
+  choca con el `transform` del desplazamiento.
 - Comprobado en Firefox 161 a 1440 px: desplazamiento de
   7,95 × 5,94 px con el puntero en una esquina; la parte de la
   cara fuera de la caja no responde al clic y la esquina

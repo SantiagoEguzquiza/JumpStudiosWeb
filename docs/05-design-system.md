@@ -118,13 +118,16 @@ Pares medidos sobre Midnight (WCAG 2.2):
 | Texto secundario (White al 72 %) | 8,93:1 |
 | Acento (Green) como texto | 6,62:1 |
 | Botón primario (Midnight sobre Green) | 6,62:1 |
-| Botón secundario en hover (Midnight sobre White) | 16,12:1 |
+| Botón secundario (White sobre su fondo, White al 8 % sobre Midnight) | 12,72:1 |
+| Borde del botón secundario (White al 34 %) | 3,08:1 |
 | Índice de etapa pendiente en «Cómo trabajamos» (Green al 80 %) | 4,71:1 |
 | Borde decorativo (White al 16 %) | 1,66:1 |
 
 Todo el texto supera AA (4,5:1). Los bordes al 16 % son
 separadores decorativos; los controles se identifican por su
-texto.
+texto. El borde del botón secundario es el contorno del
+control y supera 3:1: al 32 % de la referencia daba 2,88:1,
+por eso se subió al 34 %.
 
 ## 4. Tipografía
 
@@ -223,9 +226,11 @@ justificación.
 ### 6.1. Criterios generales
 
 - Bordes de 1 px.
-- Radios de esquina de 0 a 4 px.
-- Botones de al menos 48 px de altura.
-- Sin sombras, salvo necesidad funcional.
+- Radios de esquina de 0 a 4 px, salvo botones y controles en
+  forma de píldora (--radius-pill, sección 6.5).
+- Botones de 48 a 60 px de altura (sección 6.5).
+- Sin sombras, salvo necesidad funcional y la luz del botón
+  primario (sección 6.5).
 - Navegación completa mediante teclado.
 - Contraste adecuado según WCAG 2.2 nivel AA.
 
@@ -262,6 +267,56 @@ forma de incorporarlo se decidirá durante la implementación.
 - Al pasar el puntero, el subrayado aumenta de 1 a 2 px.
 - Un enlace con apariencia de botón deshabilitado no tiene
   href, no recibe foco y se marca con aria-disabled.
+
+### 6.5. Botones
+
+Forma de píldora, tomada de la referencia Profitize a pedido
+del responsable (02/12/2026). Componentes:
+src/components/ui/Button/Button.tsx y MagneticButton.tsx.
+
+- Radio --radius-pill (999 px), alto fijo --h y relleno
+  lateral de --h / 2 − 2 px; texto en una línea, interletrado
+  de −0,01 em.
+- Peso 700 (Lato Bold): la referencia usa 500, que Lato no
+  tiene cargado; el responsable dejó la elección abierta y el
+  bold ya se carga.
+- Tamaños mayores que los de la referencia, a pedido del
+  responsable (02/12/2026).
+- Tamaños (prop `size`):
+
+| Tamaño | Alto | Texto | Uso |
+|---|---|---|---|
+| sm | 48 px | 15 px | CTA del Header |
+| md | 56 px | 16 px | Acciones del Hero |
+| lg (por defecto) | 60 px | 17 px (--font-size-button) | Resto |
+
+- Acciones del Hero en móvil (menos de 768 px): en una fila,
+  cada una en media columna (grid con `grid-auto-flow: column`
+  y `grid-auto-columns: 1fr`, separación de 12 px) y relleno
+  lateral de 10 px (variable --button-pad) para que el texto
+  entre en una línea; el botón magnético ocupa toda su
+  celda. Comprobado de 320 a 390 px: a 320 px «Iniciar
+  proyecto» entraba con 0,5 px de margen a 16 px, así que
+  por debajo de 360 px el texto baja a 15 px. Desde 768 px vuelven
+  a su ancho natural, centradas.
+- Primario: fondo --color-accent y texto --color-on-accent,
+  con un filo de luz arriba (sombra interior de 1 px, White
+  al 50 %) y una sombra difusa verde debajo (Green al 35 %);
+  en hover la sombra baja y llega al 50 %. Desplazamiento,
+  desenfoque y extensión son proporcionales al alto
+  (0,19/0,58/−0,23 × --h en reposo; 0,27/0,69/−0,23 en hover).
+- Secundario: fondo White al 8 % y borde White al 34 %; en
+  hover, 13 % y 48 %. Sin desenfoque de fondo.
+- Deshabilitado: sin fondo ni sombra, borde --color-border y
+  texto --color-text-muted.
+- Foco: el contorno global de 2 px sigue el radio de la
+  píldora; en el botón magnético lo dibuja el enlace, que
+  tiene el mismo radio.
+- Pulsación y transiciones: docs/06-motion.md, sección 5.
+- El botón del menú móvil y las vistas del plano de
+  Servicios usan el mismo radio; «Pausar» de «Cómo
+  trabajamos» es un control de texto sin contorno y no
+  cambia.
 
 ## 7. Logotipo
 

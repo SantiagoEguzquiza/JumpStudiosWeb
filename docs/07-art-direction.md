@@ -124,7 +124,9 @@ Aprobada por el responsable (01/12/2026), acotada al Hero.
   primera pantalla: el grupo central arriba, el título, la
   descripción y las acciones debajo, y las manos en las
   esquinas inferiores. El título queda por encima de las manos;
-  la descripción y las acciones, entre ellas.
+  la descripción y las acciones, entre ellas. En móvil las dos
+  acciones van en una fila (docs/05-design-system.md,
+  sección 6.5).
 - Límites: la ilustración no lleva texto ni sostiene contenido;
   el texto del Hero no se superpone a ella. El resto del sitio
   sigue las reglas de este documento.
