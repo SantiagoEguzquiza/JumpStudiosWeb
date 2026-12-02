@@ -78,8 +78,10 @@ export default function Hero() {
             reales de cada organización.
           </p>
           <div className={styles.actions} style={{ "--j": 1 } as CSSProperties}>
-            <MagneticButton href="#contacto">Iniciar proyecto</MagneticButton>
-            <Button href="#destacados" variant="secondary">
+            <MagneticButton href="#contacto" size="md">
+              Iniciar proyecto
+            </MagneticButton>
+            <Button href="#destacados" variant="secondary" size="md">
               Ver proyectos
             </Button>
           </div>

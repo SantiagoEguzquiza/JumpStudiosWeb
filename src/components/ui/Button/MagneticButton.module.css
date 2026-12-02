@@ -1,7 +1,8 @@
-/* El enlace no tiene aspecto propio: su caja es la zona de clic fija. */
+/* El enlace no tiene aspecto propio: su caja es la zona de clic fija. Con
+   el mismo radio que la cara, el anillo de foco sigue la píldora. */
 .magnetic {
   display: inline-flex;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   text-decoration: none;
 }
 
@@ -12,9 +13,22 @@
   pointer-events: none;
 }
 
-/* Los estados se activan desde el enlace, que es quien recibe el puntero. */
+/* Los estados se activan desde el enlace, que es quien recibe el puntero.
+   La escala usa la propiedad scale y no choca con el transform que
+   escribe el desplazamiento magnético. */
 .magnetic:hover .face {
-  border-color: var(--color-text);
-  color: var(--color-bg);
-  background-color: var(--color-text);
+  box-shadow:
+    var(--highlight),
+    0 calc(var(--h) * 0.27) calc(var(--h) * 0.69) calc(var(--h) * -0.23)
+      var(--glow-hover);
+}
+
+.magnetic:active .face {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnetic:active .face {
+    scale: none;
+  }
 }

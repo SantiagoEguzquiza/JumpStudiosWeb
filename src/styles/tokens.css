@@ -25,7 +25,7 @@
   --font-size-h3: clamp(1.5rem, 1.412rem + 0.3756vw, 1.75rem);
   --font-size-intro: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
   --font-size-body: 1rem;
-  --font-size-button: 1rem;
+  --font-size-button: 1.0625rem;
   --font-size-label: 0.75rem;
 
   /* Valores iniciales, pendientes de ajuste visual */
@@ -60,6 +60,8 @@
   --radius-none: 0;
   --radius-sm: 2px;
   --radius-md: 4px;
+  /* Botones y controles en forma de píldora. */
+  --radius-pill: 999px;
   --focus-width: 2px;
 
   /* Movimiento */
@@ -73,6 +75,8 @@
   --motion-ease-enter: ease-out;
   --motion-ease-state: ease-in-out;
   --motion-ease-flow: linear;
+  /* Respuesta de los botones: arranque rápido y frenado largo. */
+  --motion-ease-control: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Tablet: 768–1023 px */

@@ -43,17 +43,34 @@
   color: var(--color-text-muted);
 }
 
-/* Móvil: botones a todo el ancho, uno debajo del otro. */
+/* Móvil: las dos acciones en fila, cada una en media columna, con menos
+   relleno lateral para que el texto entre en una línea
+   (docs/05-design-system.md, sección 6.5). */
 .actions {
-  display: flex;
-  flex-direction: column;
+  --button-pad: 10px;
+
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   gap: var(--space-12);
   margin-block-start: var(--space-48);
 }
 
-@media (min-width: 480px) {
+/* Por debajo de 360 px, 15 px para dejar margen al texto (a 320 px con
+   16 px sobraba medio píxel). Alcanza también a la cara del botón
+   magnético. */
+@media (max-width: 359px) {
+  .actions a,
+  .actions a > span {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (min-width: 768px) {
   .actions {
-    flex-direction: row;
+    --button-pad: initial;
+
+    display: flex;
     flex-wrap: wrap;
     justify-content: center;
   }

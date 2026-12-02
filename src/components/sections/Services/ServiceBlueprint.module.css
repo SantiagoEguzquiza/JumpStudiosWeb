@@ -204,7 +204,7 @@
   min-height: 2.75rem;
   padding: var(--space-8) var(--space-16);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-label);
   letter-spacing: var(--letter-spacing-label);

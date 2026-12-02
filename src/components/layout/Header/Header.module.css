@@ -52,7 +52,7 @@
   min-height: 3rem;
   padding-inline: var(--space-16);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
   background-color: transparent;

@@ -2,17 +2,22 @@ import type { ComponentPropsWithoutRef } from "react";
 import styles from "./Button.module.css";
 
 // Con href se renderiza un enlace (navegación); sin href, un botón (acción).
-type ButtonProps = { variant?: "primary" | "secondary" } & (
+// Alturas: sm 48 px, md 56 px y lg 60 px (docs/05-design-system.md, 6.5).
+type ButtonProps = {
+  variant?: "primary" | "secondary";
+  size?: "sm" | "md" | "lg";
+} & (
   | ({ href: string; disabled?: boolean } & ComponentPropsWithoutRef<"a">)
   | ({ href?: undefined } & ComponentPropsWithoutRef<"button">)
 );
 
 export default function Button({
   variant = "primary",
+  size = "lg",
   className,
   ...props
 }: ButtonProps) {
-  const classes = [styles.button, styles[variant], className]
+  const classes = [styles.button, styles[variant], styles[size], className]
     .filter(Boolean)
     .join(" ");
 
