@@ -1,28 +1,19 @@
+/* La ilustración encabeza el Hero y el texto va debajo
+   (docs/07-art-direction.md, sección 6.1). El escenario mide sus capas
+   con el ancho del Hero (cqi). `clip` y no `hidden`: recorta las manos en
+   móvil sin crear un contenedor de scroll. */
 .hero {
-  display: flex;
-  align-items: center;
+  container-type: inline-size;
+  overflow-x: clip;
+  padding-block-start: var(--space-24);
 }
 
-.layout {
-  align-items: center;
-  row-gap: var(--space-64);
-}
-
-.content,
-.diagram {
-  grid-column: 1 / -1;
-}
-
-.label {
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.content {
+  margin-block-start: var(--space-24);
+  text-align: center;
 }
 
 .title {
-  margin-block-start: var(--space-24);
   font-size: var(--font-size-h1);
   font-weight: var(--font-weight-black);
 }
@@ -39,6 +30,7 @@
 .description {
   max-width: 32rem;
   margin-block-start: var(--space-24);
+  margin-inline: auto;
   font-size: var(--font-size-intro);
   color: var(--color-text-muted);
 }
@@ -55,38 +47,67 @@
   .actions {
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
-/* Escritorio: contenido y diagrama en mitades de la grilla de 12 columnas. */
+/* Escritorio: todo el Hero cabe en la primera pantalla (100svh menos la
+   cabecera), en columna: el grupo central arriba (HeroStage.module.css),
+   que se reduce si falta altura, y el texto debajo. Las manos se
+   apoyan en las esquinas inferiores. El bloque de descripción y acciones
+   mide al menos el alto de la mano izquierda (297/542 de su ancho) menos
+   el relleno inferior: así el título queda siempre por encima de las
+   manos y lo angosto, entre ellas. */
 @media (min-width: 1024px) {
-  /* Altura generosa sin forzar 100vh: se limita en pantallas altas. */
   .hero {
-    min-height: min(calc(100svh - var(--header-height)), 60rem);
+    --hand: clamp(260px, 30vw, 520px);
+
+    /* Bloque de referencia de las manos: el recorte horizontal del Hero
+       las contiene también al abrirse con el scroll. */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--header-height));
+    padding-block: var(--space-24);
   }
 
   .content {
-    grid-column: 1 / span 6;
+    order: 3;
+    margin-block-start: 0;
   }
 
-  .diagram {
-    grid-column: 7 / span 6;
+  /* Espacio sobrante en pantallas altas: se reparte por igual sobre el
+     grupo central (::before) y entre el grupo y el título (::after,
+     colocado entre ambos con `order`). Ese separador no supera
+     --space-96 junto con el margen del escenario; el resto va arriba. */
+  .hero::before,
+  .hero::after {
+    content: "";
+    flex: 1 1 0;
+  }
+
+  .hero::after {
+    order: 2;
+    max-height: calc(var(--space-96) - var(--space-24));
+  }
+
+  .lower {
+    min-height: calc(var(--hand) * 297 / 542 - var(--space-24));
   }
 }
 
-/* Escritorio amplio: el diagrama gana una columna sin que el título
-   necesite más líneas. */
-@media (min-width: 1280px) {
-  .content {
-    grid-column: 1 / span 5;
+/* Hasta 1439 px, manos más pequeñas: la tableta queda separada del grupo
+   central. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .hero {
+    --hand: 26vw;
   }
+}
 
-  /* Límite de ancho: el SVG animado se repinta completo en cada
-     fotograma y su coste crece con el área (docs/06-motion.md, 12.4). */
-  .diagram {
-    grid-column: 6 / span 7;
-    justify-self: end;
-    width: 100%;
-    max-width: 48rem;
+/* Pantallas bajas: el título baja a la escala de H2 para que el grupo
+   central conserve tamaño. */
+@media (min-width: 1024px) and (max-height: 720px) {
+  .title {
+    font-size: var(--font-size-h2);
   }
 }

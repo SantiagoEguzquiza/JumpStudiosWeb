@@ -39,6 +39,9 @@ Implementado con el concepto B2 «From Input to Output»
 (sección 12.1). La aparición escalonada de los títulos no se
 implementó.
 
+Desde la sección 12.9 el Hero usa una ilustración y B2 pasa a
+la sección «Cómo trabajamos» (sección 12.10).
+
 ## 4. Secciones
 
 | Sección | Comportamiento |
@@ -461,6 +464,9 @@ antes de publicar.
 
 ### 12.1. Hero: B2 en modalidad automática
 
+Trasladado a «Cómo trabajamos» (sección 12.10); la descripción
+siguiente corresponde a su integración en el Hero.
+
 Archivos: src/components/sections/Hero/HeroFlow.tsx y
 HeroFlow.module.css. Sustituye a SystemDiagram, que se eliminó.
 
@@ -644,3 +650,177 @@ principal del Hero.
   opuesta de la caja sí; el clic navega a #contacto; sin
   desplazamiento con el gesto táctil ni con movimiento
   reducido; foco visible de 2 px; sin errores en consola.
+
+### 12.9. Hero ilustrado
+
+Aprobado por el responsable (01/12/2026). Sustituye a B2 en el
+Hero. Excepción de dirección de arte en
+docs/07-art-direction.md, sección 6.1.
+
+Archivos: src/components/sections/Hero/HeroStage.tsx y
+HeroStage.module.css; imágenes en public/assets/images/hero/.
+
+- Capas: mano-izq.png, mano-der.png y centro.png, recortadas
+  del lienzo de 1366 × 768 px a su contenido. Cada capa es un
+  contenedor que se coloca y hace la salida (`translate`,
+  `scale`) con su imagen dentro, que hace la entrada
+  (`transform`, opacidad).
+- Orden: la ilustración encabeza el Hero y el texto (título,
+  descripción y acciones) va debajo, centrado. El escenario va
+  primero también en el DOM: el orden visual coincide con el
+  del marcado y, como está oculto a lectores de pantalla
+  (`aria-hidden`) y no tiene elementos enfocables, la lectura
+  y la tabulación empiezan en el título y en «Iniciar
+  proyecto».
+- Escritorio (≥ 1024 px): todo el Hero cabe en la primera
+  pantalla (100svh menos la cabecera), en columna, con
+  --space-24 arriba y abajo.
+  - Grupo central arriba, centrado con el título. Mide como
+    máximo min(654px, 42vw) y se reduce con el alto disponible:
+    el escenario cede espacio al texto (`flex-shrink`) hasta un
+    ancho de 300 px. Reducida por altura, la imagen es más
+    angosta que su capa; la capa ocupa el ancho del escenario y
+    la centra.
+  - Texto apoyado abajo. La descripción y las acciones van en
+    un bloque que mide al menos el alto de la mano izquierda
+    menos --space-24: el título queda siempre por encima de las
+    manos y lo angosto, entre ellas.
+  - Espacio sobrante (pantallas altas): se reparte por igual
+    sobre el grupo (`::before` del Hero) y entre el grupo y el
+    título (`::after`, colocado entre ambos con `order`). Ese
+    separador no supera --space-96 junto con el margen del
+    escenario; lo que exceda va arriba.
+  - Manos en las esquinas inferiores del Hero (que es su
+    bloque de referencia, con `position: relative`, para que
+    `overflow-x: clip` las contenga al abrirse). La izquierda
+    mide 26vw hasta 1439 px y clamp(260px, 30vw, 520px) desde
+    1440 px; la derecha conserva la proporción del lienzo
+    (396/542).
+  - Pantallas bajas (≤ 720 px de alto): el título usa la escala
+    de H2 (--font-size-h2).
+- Tableta y móvil (< 1024 px): el escenario reproduce el lienzo
+  a todo el ancho (al 140 % y con las manos recortadas en
+  móvil) y el texto va debajo. El grupo central se centra en
+  el escenario (en el lienzo estaba 33 px a la izquierda del
+  centro). El Hero empieza a --space-24 de
+  la cabecera y el texto a --space-24 del escenario, para que
+  a 375×812 se vean el título y «Iniciar proyecto».
+- Medidas (Chromium, build de producción). Separaciones con el
+  texto y entre capas medidas sobre píxeles opacos:
+
+  | Tamaño | Todo en la 1.ª pantalla | Grupo | Desvío grupo–título | Sobre el grupo | Grupo–título | Título–manos | Descripción–manos | Botones–manos | Tableta–grupo |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 1024×768 | Sí | 430 px | 0 | 37 px | 33 px | 97 px | 50 px | 85 px | 325 px |
+  | 1280×720 | Sí (título en H2) | 457 px | 0 | 24 px | 21 px | 150 px | 93 px | 148 px | 274 px |
+  | 1366×768 | Sí | 402 px | 0 | 24 px | 20 px | 94 px | 114 px | 168 px | 357 px |
+  | 1440×900 | Sí | 536 px | 0 | 24 px | 20 px | 106 px | 81 px | 126 px | 352 px |
+  | 1920×1080 | Sí | 654 px | 0 | 53 px | 49 px | 171 px | 232 px | 278 px | 436 px |
+  | 1920×1200 | Sí | 654 px | 0 | 130 px | 92 px | 171 px | 232 px | 278 px | 475 px |
+  | 375×812 | Título e «Iniciar proyecto»; «Ver proyectos» se corta 33 px | 251 px | 0 | 24 px | 136 px | 50 px | 253 px | 380 px | 40 px |
+
+  «Desvío grupo–título»: centro horizontal del grupo menos
+  centro del título. «Sobre el grupo»: desde la cabecera.
+  «Grupo–título»: del borde inferior de la imagen al de las
+  letras del título. En móvil, teléfono–grupo 21 px.
+  Sin scroll horizontal en ningún tamaño ni durante la salida.
+- Imágenes con next/image (WebP y `srcset` según `sizes`; AVIF
+  requeriría `images.formats` en next.config.ts) y `priority`
+  en el grupo central y en la mano izquierda. Todas las capas
+  tienen sus dimensiones reservadas.
+- Pendiente: originales a 2x. Los recortes salen del lienzo de
+  1366 × 768 px, así que la imagen más grande que sirve
+  next/image mide lo mismo que el recorte (el grupo, 654 px):
+  con DPR 2 el navegador pide 1200w o 1920w y recibe 654 px.
+- Entrada (CSS, solo con `@media (scripting: enabled)` y sin
+  movimiento reducido), --motion-reveal con
+  --motion-ease-enter: el grupo central, con opacidad y
+  `transform` desde 40 px más abajo; las manos, desde 40 px
+  hacia fuera, con retraso --motion-stagger. El texto no tiene
+  entrada: es el LCP y se pinta en el primer fotograma.
+- Salida vinculada al scroll, solo desde 1024 px:
+  `animation-timeline: scroll(root)` con
+  `animation-range: 0 60svh` y curva --motion-ease-flow. Se
+  eligió la línea de tiempo del documento y no `view()`: el
+  avance es 0 en el scroll 0 y se mueve desde el primer píxel,
+  sin depender de la altura del Hero. Valores finales: manos
+  ±85 px en horizontal; grupo central −40 px en vertical y
+  escala 0,92, sin atenuarse. El texto no tiene salida.
+- Sin salida en tableta ni en móvil.
+- Sin flotación ni brillo animado: el Hero queda estable al
+  terminar la entrada (sección 3).
+- Excepción a la sección 12.5 («ninguna animación depende del
+  scroll»), solo para la salida del Hero. No es scroll
+  hijacking: el scroll no se bloquea, no se suaviza ni se
+  alarga la página (sección 10.4).
+- Sin soporte de `animation-timeline`, con movimiento reducido
+  o sin JavaScript: la composición estática completa.
+- Verificación (01/12/2026, build de producción; Chromium y
+  WebKit de Playwright 1.65 —WebKit equivale a Safari 27.2— y
+  Firefox 159 de Playwright):
+
+  | Comprobación | Chromium | WebKit | Firefox |
+  |---|---|---|---|
+  | Scroll horizontal (320, 375, 768, 1024, 1280, 1366, 1440, 1920), también con scroll 200 y 500 | 0 | 0 | 0 |
+  | Choque manos/texto | No | No | No |
+  | Manos completas en la primera pantalla (≥ 1024 px) | Sí | Sí | Sí |
+  | `animation-timeline: scroll()` | Sí | Sí | Sí |
+  | Entrada: grupo central y después manos; texto sin entrada | Sí | Sí | Sí |
+  | Scroll 500 px a 1366×768: manos / grupo / texto | ±85 px / −40 px, 0,92 / opacidad 1 | igual | igual |
+  | Movimiento reducido: animaciones / opacidades | 0 / 1 | 0 / 1 | 0 / 1 |
+  | Errores en consola | 0 | 0 | 0 |
+
+- Sin soporte de `animation-timeline` (Firefox con
+  `layout.css.scroll-driven-animations.enabled` desactivado):
+  solo las entradas; a 500 px de scroll todo sigue con
+  opacidad 1 y sin desplazamiento.
+- Lighthouse 13 (rendimiento, Chromium 1255):
+
+  | | Móvil (412×823, DPR 1,75) | Escritorio (1350×940) |
+  |---|---|---|
+  | Puntuación | 100 | 100 |
+  | LCP | 0,9 s, título («Ingeniería de software.») | 0,2 s, título |
+  | CLS | 0 | 0 |
+  | TBT | 40 ms | 0 ms |
+  | centro.png | 640 px, WebP, 37,5 KB | 640 px, WebP, 37,5 KB |
+  | mano-izq.png | 640 px, WebP, 17,9 KB | 384 px, WebP, 14,6 KB |
+  | mano-der.png | 384 px, WebP, 13,6 KB | 384 px, WebP, 13,6 KB |
+
+  Con el texto también animado al entrar, todo el Hero
+  empezaba con opacidad 0 y el LCP pasaba al logotipo de la
+  cabecera (3,0 s en móvil).
+- FPS durante el scroll, Chromium sin interfaz con la CPU
+  limitada 4 veces (intervalos de `requestAnimationFrame`,
+  6 s de rueda):
+
+  | | Página completa | Hero, vaivén 0–600 px |
+  |---|---|---|
+  | 1366×768 | 59,8 FPS; 1 > 20 ms; máx. 33 ms | 60,0; 0; 17 ms |
+  | 1920×1080 | 59,8; 1; 33 ms | 60,0; 0; 17 ms |
+  | 375×812 | 60,0; 0; 17 ms | 60,0; 0; 17 ms |
+
+  Las animaciones vinculadas al scroll corren en el compositor:
+  la limitación de CPU no las afecta. Pendiente: medir en un
+  equipo con GPU y en un móvil real.
+
+### 12.10. «Cómo trabajamos»: B2 fuera del Hero
+
+Aprobado por el responsable (01/12/2026). B2 se traslada sin
+cambios a una sección propia, después de Servicios.
+
+Archivos: src/components/sections/Process/Process.tsx,
+ProcessFlow.tsx y ProcessFlow.module.css (antes
+Hero/HeroFlow.*).
+
+- Contexto oscuro, como en el Hero. Título «Cómo trabajamos»,
+  sin etiqueta sobre el título, como el resto de las secciones
+  (docs/05-design-system.md, sección 4.2).
+  No figura en la navegación.
+- Composición: título en 5 de 12 columnas y diagrama en 7
+  desde 1024 px, con el máximo de 48rem; en móvil, uno debajo
+  del otro.
+- Línea de tiempo, leyenda, control de pausa, suspensión fuera
+  de pantalla y movimiento reducido sin cambios (sección
+  12.1). Como la sección queda bajo el pliegue, la animación
+  empieza al tener el 40 % del diagrama en pantalla.
+- Pendiente: repetir las mediciones de la sección 12.4 en la
+  nueva posición.

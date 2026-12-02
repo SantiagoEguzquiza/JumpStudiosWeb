@@ -80,7 +80,6 @@ export default function Hardware() {
       <Container grid className={styles.layout}>
         <SectionHeading
           id="hardware-titulo"
-          label="03 / Más allá del software"
           title="Del código al mundo físico."
           intro="Complementamos nuestras capacidades de desarrollo con soluciones de informática, hardware y prototipado tecnológico."
           className={styles.heading}

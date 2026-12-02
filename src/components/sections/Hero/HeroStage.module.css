@@ -1,0 +1,173 @@
+/* Escenario con la escala del lienzo original (1366 × 768 px).
+   --k es la longitud de un píxel del lienzo: hasta 1366 px el escenario
+   reproduce la composición exacta; por encima, las capas conservan su
+   tamaño máximo, las manos quedan pegadas a los bordes y el grupo
+   central, al centro. Las medidas son las del recorte de cada capa. */
+.stage {
+  --scale: min(100cqi, 1366px);
+  --bleed: 0px;
+  --k: calc(var(--scale) / 1366);
+
+  position: relative;
+  height: calc(768 * var(--k));
+  /* Los 62 px superiores del lienzo están vacíos: el escenario encabeza
+     el Hero y el grupo central empieza en su borde superior. */
+  margin-block-start: calc(-62 * var(--k));
+}
+
+.layer {
+  position: absolute;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.center {
+  top: calc(62 * var(--k));
+  /* Centrado en el escenario, alineado con el título. En el lienzo
+     estaba 33 px a la izquierda del centro. */
+  left: calc(50% - 327 * var(--k));
+  width: calc(654 * var(--k));
+}
+
+.left {
+  top: calc(423 * var(--k));
+  left: calc(-1 * var(--bleed));
+  width: calc(542 * var(--k));
+}
+
+.right {
+  top: calc(471 * var(--k));
+  right: calc(-1 * var(--bleed));
+  width: calc(396 * var(--k));
+}
+
+/* Móvil: el escenario crece al 140 % y las manos se cortan en los bordes
+   (el Hero recorta el desborde) para que el grupo central sea legible. */
+@media (max-width: 767px) {
+  .stage {
+    --scale: 140cqi;
+    --bleed: 20cqi;
+  }
+}
+
+/* Escritorio: el Hero ocupa la primera pantalla en columna
+   (Hero.module.css). El escenario es su primera fila: deja de ser el
+   bloque de referencia, así que las manos se apoyan en las esquinas
+   inferiores del Hero. El grupo central mide como máximo
+   min(654px, 42vw) y se reduce con el alto disponible: el escenario
+   cede espacio al texto (flex-shrink) hasta un ancho de 300 px. Las
+   manos leen --hand del Hero. */
+@media (min-width: 1024px) {
+  .stage {
+    order: 1;
+    display: flex;
+    flex: 0 1 calc(min(654px, 42vw) * 409 / 654);
+    justify-content: center;
+    min-height: calc(300px * 409 / 654);
+    height: auto;
+    margin-block: 0 var(--space-24);
+    position: static;
+  }
+
+  /* La capa ocupa el ancho del escenario y centra la imagen: reducida
+     por altura, la imagen es más angosta que su ancho intrínseco. */
+  .center {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .center .image {
+    width: auto;
+    height: 100%;
+  }
+
+  .left {
+    top: auto;
+    bottom: 0;
+    width: var(--hand);
+  }
+
+  .right {
+    top: auto;
+    bottom: 0;
+    width: calc(var(--hand) * 396 / 542);
+  }
+}
+
+/* Entrada (docs/06-motion.md, sección 12.9): primero el grupo central y
+   después las manos, desde los costados. El texto no tiene entrada: es el
+   LCP. Solo con JavaScript disponible, como el resto de revelados
+   (sección 12.1). */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .image {
+    animation: entrada var(--motion-reveal) var(--motion-ease-enter) both;
+  }
+
+  .center .image {
+    --ey: 40px;
+  }
+
+  .left .image,
+  .right .image {
+    animation-delay: var(--motion-stagger);
+  }
+
+  .left .image {
+    --ex: -40px;
+  }
+
+  .right .image {
+    --ex: 40px;
+  }
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translate(var(--ex, 0), var(--ey, 0));
+  }
+}
+
+/* Salida vinculada al scroll del documento: el Hero es la primera
+   sección, así que el desplazamiento de la raíz es su salida y el
+   movimiento empieza en el primer píxel. Solo en escritorio, donde el
+   escenario ocupa la primera pantalla. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .layer {
+      animation: salida var(--motion-ease-flow) both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60svh;
+    }
+
+    /* El grupo central sube y se reduce sin atenuarse. */
+    .center {
+      --sy: -40px;
+      --ss: 0.92;
+    }
+
+    .left {
+      --sx: -85px;
+    }
+
+    .right {
+      --sx: 85px;
+    }
+  }
+}
+
+@keyframes salida {
+  to {
+    translate: var(--sx, 0) var(--sy, 0);
+    scale: var(--ss, 1);
+  }
+}

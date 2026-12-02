@@ -103,6 +103,11 @@ integración pendiente se muestra solo en desarrollo.
 - Rediseño iterativo tras las pruebas en escritorio y móvil.
 - Autorización de publicación de las capturas: hasta
   obtenerla, Destacados solo se revisa en local.
+- Ilustración del Hero a 2x: volver a exportar desde Canva las
+  tres capas (mano-izq, mano-der, centro) a 2732×1536 con fondo
+  transparente y recortarlas con los bbox ×2. Las actuales salen
+  de un lienzo de 1366×768 y se ven blandas en pantallas retina
+  (docs/06-motion.md, sección 12.9).
 
 ### 3.4. Deuda técnica
 

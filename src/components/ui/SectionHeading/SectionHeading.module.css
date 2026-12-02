@@ -4,16 +4,6 @@
   max-width: 48rem;
 }
 
-.label {
-  padding-block-end: var(--space-8);
-  border-block-end: var(--border-width) solid var(--color-border);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
 .title {
   font-size: var(--font-size-h2);
   font-weight: var(--font-weight-black);

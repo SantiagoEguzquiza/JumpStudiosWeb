@@ -1,0 +1,30 @@
+.layout {
+  align-items: start;
+  row-gap: var(--space-48);
+}
+
+.heading,
+.diagram {
+  grid-column: 1 / -1;
+}
+
+/* Escritorio: misma proporción que tenía el diagrama en el Hero. */
+@media (min-width: 1024px) {
+  .heading {
+    grid-column: 1 / span 5;
+  }
+
+  .diagram {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* Límite de ancho: el SVG animado se repinta completo en cada fotograma y
+   su coste crece con el área (docs/06-motion.md, 12.4). */
+@media (min-width: 1280px) {
+  .diagram {
+    justify-self: end;
+    width: 100%;
+    max-width: 48rem;
+  }
+}

@@ -10,7 +10,6 @@ export default function About() {
       <Container grid className={styles.layout}>
         <SectionHeading
           id="nosotros-titulo"
-          label="04 / Quiénes somos"
           title={
             <>
               <span className={styles.line}>Construimos soluciones.</span>{" "}
@@ -29,7 +28,7 @@ export default function About() {
         </div>
 
         <div className={styles.strengths} data-reveal>
-          <h3 className={styles.label}>Cómo trabajamos</h3>
+          <h3 className={styles.label}>Nuestro enfoque</h3>
           <ul className={styles.list}>
             {strengths.map((strength) => (
               <li key={strength}>{strength}</li>

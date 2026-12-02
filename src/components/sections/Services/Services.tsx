@@ -12,14 +12,13 @@ export default function Services() {
       <Container grid className={styles.layout}>
         <SectionHeading
           id="servicios-titulo"
-          label="01 / Nuestras soluciones"
           title="Tecnología que resuelve."
           intro="Diseñamos soluciones alrededor de las necesidades de tu negocio."
           className={styles.heading}
         />
 
         {/* data-reveal: punto de enganche para los revelados al hacer scroll. */}
-        {services.map(({ id, title, tier, capabilities }, index) => (
+        {services.map(({ id, title, tier, capabilities }) => (
           <article
             key={id}
             className={`${styles.service} ${styles[id]}`}
@@ -29,10 +28,7 @@ export default function Services() {
             data-reveal
             aria-labelledby={`servicio-${id}`}
           >
-            <p className={styles.meta}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <span>{tier}</span>
-            </p>
+            <p className={styles.meta}>{tier}</p>
             <h3 id={`servicio-${id}`} className={styles.title}>
               {title}
             </h3>
