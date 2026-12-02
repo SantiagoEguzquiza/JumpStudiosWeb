@@ -38,7 +38,6 @@ export default function Contact() {
     <Section context="dark" id="contacto" aria-labelledby="contacto-titulo">
       <Container grid className={styles.layout}>
         <div className={styles.content} data-reveal>
-          <p className={styles.label}>05 / Contacto</p>
           <h2 id="contacto-titulo" className={styles.title}>
             <span className={styles.line}>¿Qué podemos construir</span>{" "}
             <span className={`${styles.line} ${styles.accent}`}>juntos?</span>

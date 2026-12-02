@@ -42,7 +42,6 @@ export default function Featured() {
       <Container grid>
         <SectionHeading
           id="destacados-titulo"
-          label="02 / Proyectos destacados"
           title="Soluciones en acción."
           className={styles.heading}
         />
@@ -55,9 +54,6 @@ export default function Featured() {
             aria-labelledby={`proyecto-${project.id}`}
           >
             <div className={styles.meta}>
-              <p className={styles.index}>
-                Proyecto {String(index + 1).padStart(2, "0")}
-              </p>
               <h3 id={`proyecto-${project.id}`} className={styles.name}>
                 {project.name}
               </h3>

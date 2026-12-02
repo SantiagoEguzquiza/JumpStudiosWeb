@@ -26,9 +26,6 @@
 }
 
 .meta {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-16);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-label);
   letter-spacing: var(--letter-spacing-label);

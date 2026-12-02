@@ -83,7 +83,6 @@ function ContextDemo({ context }: { context: "dark" | "light" }) {
       <Container grid className={styles.rows}>
         <SectionHeading
           id={id}
-          label={`data-context="${context}"`}
           title={`Contexto ${name}`}
           intro="Los componentes son los mismos en ambos contextos; solo cambian las variables semánticas."
           className={styles.full}
