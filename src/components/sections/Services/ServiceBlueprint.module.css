@@ -23,13 +23,24 @@
   initial-value: 0;
 }
 
+/* Vidrio y brillo verdes: excepción de docs/07-art-direction.md,
+   sección 6.3. Derivados del acento oficial. */
 .blueprint {
+  --glow: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  /* Vidrio casi opaco: las conexiones del piso no atraviesan los iconos. */
+  --glass: color-mix(
+    in srgb,
+    var(--color-accent) 8%,
+    color-mix(in srgb, var(--color-bg) 86%, transparent)
+  );
+  --line: color-mix(in srgb, var(--color-accent) 70%, transparent);
+
   display: grid;
-  gap: var(--space-16);
+  gap: var(--space-24);
   container-type: inline-size;
 }
 
-/* El plano ocupa el 80 % de su columna (en isométrica gira y necesita
+/* El piso ocupa el 80 % de su columna (en isométrica gira y necesita
    margen) y no supera 40rem: el coste de componer las capas 3D crece con
    su área (docs/06-motion.md, sección 11.7). */
 .viewport {
@@ -37,7 +48,7 @@
 
   display: grid;
   place-items: center;
-  height: calc(var(--w) * 0.82);
+  height: calc(var(--w) * 0.8);
   overflow: hidden;
   perspective: 2200px;
 }
@@ -45,10 +56,14 @@
 .scene {
   --rx-total: calc(var(--view-rx) + var(--tilt-y, 0deg));
   --rz-total: calc(var(--view-rz) + var(--tilt-x, 0deg));
+  /* Unidad de altura: separación entre capas según la vista. */
+  --unit: calc((var(--spread) + var(--lift)) * var(--w) * 0.05);
 
   position: relative;
   width: var(--w);
   height: calc(var(--w) * 0.65);
+  /* En explosionada baja un poco: las tarjetas suben y necesitan aire. */
+  translate: 0 calc(var(--w) * 0.05 * max(0, var(--spread) - 1));
   transform: rotateX(var(--rx-total)) rotateZ(var(--rz-total));
   transform-style: preserve-3d;
   transition:
@@ -65,36 +80,32 @@
 }
 
 .scene[data-view="iso"] {
-  --view-rx: 52deg;
-  --view-rz: -30deg;
+  --view-rx: 55deg;
+  --view-rz: -32deg;
   --spread: 1;
 }
 
 .scene[data-view="exploded"] {
   --view-rx: 58deg;
   --view-rz: -34deg;
-  --spread: 1.8;
+  --spread: 2;
 }
 
 /* Al acercar el puntero, las capas se separan un poco más. */
 .viewport[data-hover="true"] .scene {
-  --lift: 0.5;
+  --lift: 0.4;
 }
 
-/* Cada capa se eleva según su profundidad: paralaje al inclinar. */
-.layer {
+.floor {
   position: absolute;
   inset: 0;
-  transform: translateZ(
-    calc(var(--depth) * (var(--spread) + var(--lift)) * var(--w) * 0.05)
-  );
-  transform-style: preserve-3d;
 }
 
 .svg {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 /* Sin vector-effect: non-scaling-stroke, que dentro de capas 3D obliga a
@@ -105,92 +116,156 @@
 }
 
 .plate {
-  fill: var(--color-bg);
+  fill: color-mix(in srgb, var(--color-accent) 4%, var(--color-bg));
 }
 
 .minor {
-  stroke: var(--color-grid);
+  stroke: color-mix(in srgb, var(--color-accent) 12%, transparent);
 }
 
-.major,
-.guide,
-.detail {
+.major {
+  stroke: color-mix(in srgb, var(--color-accent) 26%, transparent);
+}
+
+/* Borde luminoso: un trazo ancho y tenue bajo uno fino. */
+.edgeGlow,
+.edge {
   fill: none;
-  stroke: var(--color-border);
 }
 
-.guide {
-  stroke-dasharray: 6 6;
+.svg .edgeGlow {
+  stroke: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  stroke-width: 10;
 }
 
-.frame,
-.dimension {
-  fill: none;
-  stroke: var(--color-text-muted);
-}
-
-.ruler,
-.titleBlock text {
-  font-family: var(--font-family-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  fill: var(--color-text-muted);
-}
-
-.ruler {
-  text-anchor: middle;
-}
-
-.titleBlock rect,
-.titleBlock path {
-  fill: none;
-  stroke: var(--color-text-muted);
+.edge {
+  stroke: var(--line);
 }
 
 .wire {
   fill: none;
-  stroke: var(--color-accent);
+  stroke: var(--line);
 }
 
-.module,
-.moduleAccent {
-  fill: var(--color-bg);
-  stroke: var(--color-text);
-}
-
-.moduleAccent {
-  stroke: var(--color-accent);
+.svg .wire {
+  stroke-width: 2.5;
 }
 
 .joint {
   fill: var(--color-accent);
 }
 
-/* Etiquetas elevadas sobre las piezas que giran en sentido contrario a
-   la escena para mirar siempre de frente. */
-.note {
-  position: absolute;
-  display: inline-flex;
-  gap: var(--space-8);
-  padding: var(--space-4) var(--space-8);
-  border: var(--border-width) solid var(--color-border);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  transform: translateZ(
-      calc(3 * (var(--spread) + var(--lift)) * var(--w) * 0.05)
-    )
-    rotateZ(calc(-1 * var(--rz-total))) rotateX(calc(-1 * var(--rx-total)))
-    translateY(calc(-100% - 8px));
-  transform-origin: 0 0;
+.plaque rect {
+  fill: var(--color-bg);
+  stroke: var(--line);
 }
 
-.noteIndex {
-  color: var(--color-accent);
+.plaque text {
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  fill: var(--color-text);
+}
+
+.plaque circle {
+  fill: var(--color-accent);
+}
+
+/* Núcleo: capas apiladas en el centro del piso. Cada una tiene una cara
+   superior y, con ::before, una inferior que le da grosor. */
+.slab {
+  position: absolute;
+  top: calc(50% - var(--w) * 0.11);
+  left: 39%;
+  display: grid;
+  place-items: center;
+  width: 22%;
+  aspect-ratio: 1;
+  border: var(--border-width) solid var(--line);
+  border-radius: 14px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) 10%,
+    var(--color-bg)
+  );
+  transform: translateZ(
+    calc(var(--w) * 0.03 + var(--n) * (var(--w) * 0.03 + var(--unit) * 0.6))
+  );
+  transform-style: preserve-3d;
+}
+
+.slab::before {
+  position: absolute;
+  inset: -1px;
+  content: "";
+  border: inherit;
+  border-radius: inherit;
+  background-color: inherit;
+  transform: translateZ(calc(var(--w) * -0.02));
+}
+
+/* Las dos capas inferiores emiten el brillo verde. */
+.lit,
+.lit::before {
+  border-color: var(--color-accent);
+  background-color: color-mix(
+    in srgb,
+    var(--color-accent) 32%,
+    var(--color-bg)
+  );
+  box-shadow: 0 0 calc(var(--w) * 0.05) var(--glow);
+}
+
+.logo {
+  width: 42%;
+  height: auto;
+}
+
+/* Tarjetas de vidrio: se apoyan por su borde inferior en el punto del
+   piso y giran en sentido contrario a la escena para mirar a la cámara,
+   algo reclinadas. En planta quedan tendidas sobre el piso. */
+.card {
+  position: absolute;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: calc(var(--w) * 0.22);
+  height: calc(var(--w) * 0.16);
+  padding: calc(var(--w) * 0.014) calc(var(--w) * 0.018);
+  border: var(--border-width) solid var(--line);
+  border-radius: 10px;
+  color: var(--color-text);
+  background-color: var(--glass);
+  box-shadow:
+    0 0 calc(var(--w) * 0.03)
+      color-mix(in srgb, var(--color-accent) 30%, transparent),
+    inset 0 0 calc(var(--w) * 0.03)
+      color-mix(in srgb, var(--color-accent) 14%, transparent);
+  /* En planta, centrada en su punto; al inclinarse, apoyada en él. */
+  translate: -50% calc(-50% * (1 + min(1, var(--spread))));
+  /* Apoyadas en isométrica; en explosionada y con el puntero, elevadas. */
+  transform: translateZ(
+      calc(var(--w) * (0.14 * max(0, var(--spread) - 1) + 0.05 * var(--lift)))
+    )
+    rotateZ(calc(-1 * var(--rz-total))) rotateX(calc(-0.7 * var(--rx-total)));
+  transform-origin: 50% 100%;
+}
+
+.cardName {
+  font-family: var(--font-family-mono);
+  font-size: max(10px, calc(var(--w) * 0.019));
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.icon {
+  place-self: center;
+  width: 38%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .views {
@@ -202,36 +277,37 @@
 
 .view {
   min-height: 2.75rem;
-  padding: var(--space-8) var(--space-16);
-  border: var(--border-width) solid var(--color-border);
+  padding: var(--space-8) var(--space-24);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-text) 34%, transparent);
   border-radius: var(--radius-pill);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-label);
-  letter-spacing: var(--letter-spacing-label);
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text-muted);
   background: none;
   cursor: pointer;
   transition:
-    color var(--motion-fast) var(--motion-ease-state),
-    border-color var(--motion-fast) var(--motion-ease-state);
+    color var(--motion-fast) var(--motion-ease-control),
+    border-color var(--motion-fast) var(--motion-ease-control),
+    box-shadow var(--motion-fast) var(--motion-ease-control);
 }
 
 .view:hover {
   color: var(--color-text);
-  border-color: var(--color-text);
+  border-color: color-mix(in srgb, var(--color-text) 60%, transparent);
 }
 
 .view[aria-pressed="true"] {
   color: var(--color-text);
   border-color: var(--color-accent);
+  box-shadow: 0 0 18px -4px var(--glow);
 }
 
-/* Móvil: el plano es pequeño y los trazos escalados quedarían por debajo
+/* Móvil: la pieza es pequeña y los trazos escalados quedarían por debajo
    de 1 px; con poca área el coste de no escalarlos es bajo. */
 @media (max-width: 767px) {
   .viewport {
-    --w: 88cqi;
+    --w: 82cqi;
   }
 
   .svg * {
@@ -239,25 +315,21 @@
     stroke-width: var(--border-width);
   }
 
-  .ruler,
-  .titleBlock text {
+  .svg .edgeGlow {
+    stroke-width: 6;
+  }
+
+  .svg .wire {
+    stroke-width: 1.5;
+  }
+
+  .plaque {
     display: none;
   }
 }
 
-/* Pantallas estrechas: etiquetas más compactas para que no se pisen. */
 @media (max-width: 479px) {
-  .note {
-    gap: var(--space-4);
-    padding: var(--space-4);
-    letter-spacing: 0.04em;
-  }
-
-  .noteIndex {
-    display: none;
-  }
-
   .view {
-    padding-inline: var(--space-12);
+    padding-inline: var(--space-16);
   }
 }
