@@ -31,16 +31,16 @@ escritorio y móvil, se realizará un rediseño iterativo.
 |---|---|---|---|
 | 1 | Header | layout/Header | Oscuro |
 | 2 | Hero | sections/Hero | Oscuro |
-| 3 | Servicios de software | sections/Services | Claro |
+| 3 | Servicios de software | sections/Services | Oscuro |
 | 4 | Cómo trabajamos | sections/Process | Oscuro |
-| 5 | Destacados | sections/Featured | Claro |
-| 6 | Hardware y soluciones complementarias | sections/Hardware | Claro |
-| 7 | Nosotros | sections/About | Claro |
+| 5 | Destacados | sections/Featured | Oscuro |
+| 6 | Hardware y soluciones complementarias | sections/Hardware | Oscuro |
+| 7 | Nosotros | sections/About | Oscuro |
 | 8 | Contacto | sections/Contact | Oscuro (cierre) |
 | 9 | Footer | layout/Footer | Oscuro (cierre) |
 
-Los contextos cromáticos corresponden al tema híbrido
-descrito en docs/05-design-system.md.
+Toda la web usa el contexto oscuro, sobre Midnight
+(docs/05-design-system.md, sección 3).
 
 ## 4. Secciones
 

@@ -40,9 +40,9 @@ Relaciones de contraste calculadas según WCAG 2.2:
 
 | Combinación | Contraste | Uso |
 |---|---|---|
-| White sobre Midnight | 16,12:1 | Texto en contexto oscuro |
-| Midnight sobre White | 16,12:1 | Texto en contexto claro |
-| Green sobre Midnight | 6,62:1 | Acento y texto en contexto oscuro |
+| White sobre Midnight | 16,12:1 | Texto |
+| Midnight sobre White | 16,12:1 | Texto sobre fondos blancos (fuera de la web) |
+| Green sobre Midnight | 6,62:1 | Acento y texto |
 | Midnight sobre Green | 6,62:1 | Texto de botones verdes |
 | Black sobre Green | 8,62:1 | Texto de botones verdes |
 | White sobre Green | 2,44:1 | No permitido |
@@ -58,94 +58,70 @@ Reglas derivadas:
   3:1 sobre blanco.
 - En fondos blancos, el indicador de foco será Midnight.
   En fondos Midnight, será Green (6,62:1) o White (16,12:1).
-  Se implementa con --color-focus: Green en contexto oscuro y
-  Midnight en contexto claro.
-- En contexto claro, un botón verde sobre fondo blanco tiene
-  un contraste de borde de 2,44:1. Si el relleno es necesario
-  para identificar el control, se añadirá un borde de 1 px
-  con contraste suficiente. Se implementa con
-  --color-accent-border: Green en contexto oscuro y Midnight
-  en contexto claro (16,12:1 sobre blanco).
+  En la web, todo sobre Midnight, se implementa con
+  --color-focus: Green.
+- Sobre fondo blanco, un botón verde tiene un contraste de
+  borde de 2,44:1; si el relleno es necesario para identificar
+  el control, se añadirá un borde de 1 px con contraste
+  suficiente. En la web (sobre Midnight) --color-accent-border
+  es Green.
 
-## 3. Temas
+## 3. Color
 
-La web contará en el futuro con tres temas:
+Toda la web usa un solo contexto, oscuro, sobre Jump Midnight
+(#18222B): decisión del responsable del 02/12/2026, que
+sustituye al tema híbrido (secciones de contenido en contexto
+claro). No hay temas ni contextos alternativos: los tokens se
+definen una sola vez en :root.
 
-- Híbrido (predeterminado).
-- Oscuro.
-- Claro.
-
-Durante la primera implementación se trabajará
-exclusivamente con el tema híbrido:
-
-- Header, Hero y cierre (Contacto y Footer): contexto oscuro.
-- Contenido principal (Servicios, Destacados, Hardware,
-  Nosotros): contexto claro.
+- Todas las secciones, el Header y el Footer usan --color-bg
+  (Midnight).
+- Las tarjetas, la placa del plano de Servicios y el fondo de
+  las capturas también usan --color-bg y se distinguen con un
+  borde de 1 px (--color-border). No hay superficies más claras,
+  otros azules, grises ni blanco como fondo.
+- Las secciones se separan con un borde de 1 px
+  (--color-border) además del espaciado (sección 5.2).
 
 ### 3.1. Variables semánticas
 
 Los componentes utilizarán únicamente variables semánticas,
 nunca valores HEX directos.
 
-| Variable | Finalidad | Contexto oscuro | Contexto claro |
-|---|---|---|---|
-| --color-bg | Fondo de la sección | Midnight | White |
-| --color-surface | Superficies diferenciadas | Black | White |
-| --color-text | Texto principal | White | Midnight |
-| --color-text-muted | Texto secundario | White al 72% (8,92:1) | Midnight al 72% (6,38:1) |
-| --color-accent | Acento y acción principal | Green | Green (solo rellenos, ver 2.1) |
-| --color-on-accent | Texto sobre acento | Midnight | Midnight |
-| --color-border | Bordes de 1 px | White al 16% | Midnight al 16% |
-| --color-grid | Líneas de grilla visibles | White al 8% | Midnight al 8% |
-| --color-accent-border | Borde de controles con relleno de acento | Green | Midnight |
-| --color-focus | Indicador de foco (:focus-visible) | Green | Midnight |
+| Variable | Finalidad | Valor |
+|---|---|---|
+| --color-bg | Fondo de secciones, tarjetas y superficies | Midnight |
+| --color-text | Texto principal | White |
+| --color-text-muted | Texto secundario | White al 72 % |
+| --color-accent | Acento y acción principal | Green |
+| --color-on-accent | Texto sobre acento | Midnight |
+| --color-border | Bordes de 1 px | White al 16 % |
+| --color-grid | Líneas de grilla visibles | White al 8 % |
+| --color-accent-border | Borde de controles con relleno de acento | Green |
+| --color-focus | Indicador de foco (:focus-visible) | Green |
 
-Los valores con transparencia derivan de la paleta oficial y
-deberán validarse visualmente. Los bordes de controles
-interactivos (por ejemplo, campos de formulario) requieren
-un contraste mínimo de 3:1; en esos casos se utilizará
---color-text o un valor validado.
+Los valores con transparencia derivan de la paleta oficial.
+Los bordes de controles interactivos (por ejemplo, campos de
+formulario) requieren un contraste mínimo de 3:1; en esos
+casos se utilizará --color-text o un valor validado.
 
-La superficie del contexto claro queda pendiente de
-definición: la paleta no incluye un gris claro y no se
-incorporarán colores fuera del manual sin aprobación.
-Por ahora se mantiene en White.
+### 3.2. Contraste
 
-### 3.2. Contextos cromáticos por sección
+Pares medidos sobre Midnight (WCAG 2.2):
 
-Cada sección declara su contexto y redefine las variables
-semánticas. Los componentes se reutilizan sin cambios en
-cualquier contexto.
+| Par | Contraste |
+|---|---|
+| Texto (White) | 16,12:1 |
+| Texto secundario (White al 72 %) | 8,93:1 |
+| Acento (Green) como texto | 6,62:1 |
+| Botón primario (Midnight sobre Green) | 6,62:1 |
+| Botón secundario en hover (Midnight sobre White) | 16,12:1 |
+| Índice de etapa pendiente en «Cómo trabajamos» (Green al 80 %) | 4,71:1 |
+| Borde decorativo (White al 16 %) | 1,66:1 |
 
-Ejemplo orientativo (no es código del proyecto):
-
-```css
-:root {
-  --jump-midnight: #18222b;
-  --jump-green: #02bf60;
-  --jump-white: #ffffff;
-  --jump-black: #000000;
-}
-
-[data-context="dark"] {
-  --color-bg: var(--jump-midnight);
-  --color-text: var(--jump-white);
-  --color-accent: var(--jump-green);
-  --color-on-accent: var(--jump-midnight);
-  /* ... */
-}
-
-[data-context="light"] {
-  --color-bg: var(--jump-white);
-  --color-text: var(--jump-midnight);
-  /* ... */
-}
-```
-
-Los temas futuros se aplicarán mediante un atributo en el
-elemento raíz (por ejemplo, data-theme="dark"), que
-determinará el contexto asignado a cada sección. El tema
-híbrido no requiere atributo.
+Todo el texto supera AA (4,5:1). Los bordes al 16 % son
+separadores decorativos; los controles se identifican por su
+texto.
 
 ## 4. Tipografía
 
@@ -228,6 +204,10 @@ clamp(6rem, -1.385rem + 11.54vw, 9rem).
 Valores iniciales, sujetos a validación durante la
 implementación.
 
+Con un solo contexto todas las secciones comparten el fondo:
+entre dos secciones consecutivas hay además un borde superior
+de 1 px (--color-border), definido en el componente Section.
+
 ### 5.3. Escala de espaciado
 
 4, 8, 12, 16, 24, 32, 48, 64, 96 y 128 px.
@@ -306,6 +286,5 @@ forma de incorporarlo se decidirá durante la implementación.
 - Incorporar el manual de identidad (no existe en el
   repositorio) y confirmar con él el uso del isologo sobre
   fondos claros.
-- Definir la superficie del contexto claro.
 - Validar breakpoints, márgenes, separaciones, IBM Plex Mono
   y Lucide durante la implementación.
