@@ -148,6 +148,29 @@ Aprobada por el responsable (02/12/2026), acotada a Destacados.
   (content/projects.ts) y solo se usan en ese brillo.
 - Implementación y movimiento: docs/06-motion.md, sección 12.11.
 
+### 6.3. Excepción: plano de Servicios
+
+Aprobada por el responsable (02/12/2026) con su boceto,
+acotada al bloque de Software a medida y al fondo de
+Servicios.
+
+- Composición: el texto a la izquierda y, a la derecha, un
+  plano de arquitectura: piso de grilla verde con borde
+  luminoso, cuatro módulos (Interfaz, API, Servicios, Datos)
+  como tarjetas de vidrio con su icono, conectados a un núcleo
+  de tres capas con el isologo oficial y una placa
+  «Arquitectura del sistema · v1.0.0». Los módulos no se
+  numeran.
+- Se admiten aquí el vidrio, el brillo verde (borde del piso,
+  capas inferiores del núcleo, tarjetas, vista activa) y los
+  brillos radiales del fondo, que la sección 6 evita. Todos
+  derivan de Green; no hay otros colores.
+- Sigue siendo un diagrama propio en SVG y CSS 3D (sección
+  5.3), sin imágenes; el isologo se usa sin modificar.
+- Los demás servicios mantienen sus diagramas lineales.
+- Implementación y movimiento: docs/06-motion.md, sección 12.2;
+  diseño: docs/05-design-system.md, sección 6.6.
+
 ## 7. Identidad visual
 
 Se respetará el manual de identidad visual de Jump Studios:

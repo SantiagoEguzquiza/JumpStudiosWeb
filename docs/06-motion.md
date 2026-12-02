@@ -145,7 +145,7 @@ está aprobado para la landing.
 |---|---|---|
 | Diagrama del Hero | Sustituido por B2 al integrar motion (sección 12.1); SystemDiagram se eliminó | — |
 | Button | Transición de sombra, fondo y borde; escala 0,97 en `:active` (sección 5.2) | src/components/ui/Button/Button.module.css |
-| Servicios | Transición del borde al pasar el puntero | src/components/sections/Services/Services.module.css |
+| Servicios | Plano de arquitectura: vistas e inclinación (sección 12.2) | src/components/sections/Services/ServiceBlueprint.tsx |
 | «Iniciar proyecto» (Hero) | Botón magnético: la cara sigue al puntero hasta 8 px (sección 12.7) | src/components/ui/Button/MagneticButton.tsx |
 | Destacados | Tarjetas apiladas con el scroll (sección 12.11) | src/components/sections/Featured/ |
 
@@ -522,22 +522,35 @@ HeroFlow.module.css. Sustituye a SystemDiagram, que se eliminó.
 Archivos: src/components/sections/Services/ServiceBlueprint.tsx
 y ServiceBlueprint.module.css.
 
-- Ubicación: dentro de la tarjeta Midnight de Software a
-  medida, el servicio principal. En escritorio la tarjeta
-  ocupa todo el ancho con la proporción del Hero (texto en 5
-  columnas, plano en 7). Debajo, Desarrollo web a la izquierda
-  y los servicios complementarios apilados a la derecha. En
-  móvil y tableta, el plano va bajo las capacidades.
+- Ubicación: bloque destacado de Software a medida
+  (docs/05-design-system.md, sección 6.6). En escritorio el
+  plano ocupa la columna derecha (55 %); en móvil y tableta va
+  bajo el texto, a todo el ancho.
+- Estilo (desde el 02/12/2026, docs/07-art-direction.md,
+  sección 6.3): la escena se conserva y cambian sus piezas. El
+  piso es un SVG con grilla verde, borde luminoso, conexiones
+  y la placa del sistema. Sobre él, el núcleo son tres capas
+  (`div` con cara superior y una inferior en `::before` que da
+  grosor) con el isologo en la superior y brillo verde en las
+  dos inferiores. Los módulos son cuatro tarjetas de vidrio que
+  giran en sentido contrario a la escena (70 % de la
+  inclinación) y quedan algo reclinadas hacia la cámara.
+- Vistas:
+  - Planta: vista cenital; las tarjetas quedan tendidas y
+    centradas en su punto del piso.
+  - Isométrica (por defecto): 55° y −32°; tarjetas apoyadas
+    en su punto.
+  - Explosionada: 58° y −34°; las capas del núcleo se separan
+    y las tarjetas se elevan 0,14 del ancho del plano. La
+    escena baja un 5 % para dejarles espacio.
 - Tamaño: el plano mide el 80 % de su columna, con un máximo
   de 40rem (unidades de contenedor `cqi`). Es el tamaño que la
-  sección 11.7 midió a 60 FPS. En móvil ocupa el 88 % y la
-  pieza llega a los bordes de la tarjeta; por debajo de 480 px
-  las etiquetas se compactan y omiten el índice para no
-  pisarse.
+  sección 11.7 midió a 60 FPS. En móvil ocupa el 82 % para que
+  el piso girado no se recorte; la placa se oculta.
 - Optimizaciones de C2 conservadas: trazos escalables
   (sin `vector-effect: non-scaling-stroke` en las capas 3D,
-  grosor de 1,5 unidades del viewBox) y etiquetas elevadas una
-  a una, sin capa completa. En móvil se mantiene
+  grosor de 1,5 unidades del viewBox) y piezas elevadas una
+  a una (tarjetas y capas del núcleo), sin capa completa. En móvil se mantiene
   `non-scaling-stroke`: con el plano pequeño los trazos
   escalados quedarían por debajo de 1 px y el área es baja.
   Descartadas: transformación directa, grilla como imagen y
@@ -554,6 +567,11 @@ y ServiceBlueprint.module.css.
   pantalla.
 - Movimiento reducido: sin inclinación; las vistas cambian sin
   transición (tokens a 0 ms).
+- Medido con el nuevo estilo (Chromium, CPU limitada 4 veces,
+  puntero recorriendo el plano 5 s): 60 FPS sin fotogramas de
+  más de 20 ms a 1366 y 1920 px, igual que el plano anterior.
+  Lighthouse sin cambios frente a main: LCP 0,9 s en móvil y
+  0,2 s en escritorio (el título del Hero), CLS 0.
 
 ### 12.3. Código retirado
 
