@@ -35,7 +35,7 @@ export default function Header() {
   const close = () => setOpen(false);
 
   return (
-    <header className={styles.header} data-context="dark">
+    <header className={styles.header}>
       <a className={styles.skip} href="#contenido">
         Saltar al contenido
       </a>

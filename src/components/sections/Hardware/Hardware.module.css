@@ -1,8 +1,6 @@
 /* Sección compacta: protagonismo inferior al área de software. */
 .layout {
   row-gap: var(--space-32);
-  padding-block-start: var(--space-48);
-  border-block-start: var(--border-width) solid var(--color-border);
 }
 
 .heading,

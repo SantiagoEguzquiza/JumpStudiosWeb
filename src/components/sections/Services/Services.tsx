@@ -8,7 +8,7 @@ import styles from "./Services.module.css";
 
 export default function Services() {
   return (
-    <Section context="light" id="servicios" aria-labelledby="servicios-titulo">
+    <Section id="servicios" aria-labelledby="servicios-titulo">
       <Container grid className={styles.layout}>
         <SectionHeading
           id="servicios-titulo"
@@ -22,9 +22,6 @@ export default function Services() {
           <article
             key={id}
             className={`${styles.service} ${styles[id]}`}
-            // Software a medida se destaca sobre una superficie Midnight:
-            // reutiliza el contexto oscuro dentro de la sección clara.
-            data-context={id === "software" ? "dark" : undefined}
             data-reveal
             aria-labelledby={`servicio-${id}`}
           >

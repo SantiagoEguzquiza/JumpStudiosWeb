@@ -34,11 +34,7 @@ function Shot({
 
 export default function Featured() {
   return (
-    <Section
-      context="light"
-      id="destacados"
-      aria-labelledby="destacados-titulo"
-    >
+    <Section id="destacados" aria-labelledby="destacados-titulo">
       <Container grid>
         <SectionHeading
           id="destacados-titulo"

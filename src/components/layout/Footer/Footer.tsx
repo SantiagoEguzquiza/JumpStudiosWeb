@@ -13,7 +13,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className={styles.footer} data-context="dark">
+    <footer className={styles.footer}>
       <Container grid className={styles.layout}>
         <div className={styles.brand}>
           <a href="#inicio" aria-label="Jump Studios, inicio">

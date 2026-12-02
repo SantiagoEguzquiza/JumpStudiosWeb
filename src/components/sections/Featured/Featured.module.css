@@ -69,7 +69,7 @@
   height: auto;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   transition: border-color var(--motion-fast) var(--motion-ease-state);
 }
 

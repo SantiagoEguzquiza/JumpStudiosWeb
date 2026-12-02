@@ -24,7 +24,6 @@ const palette = [
 
 const semanticColors = [
   "--color-bg",
-  "--color-surface",
   "--color-text",
   "--color-text-muted",
   "--color-accent",
@@ -72,19 +71,18 @@ const spaces = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
 
 const radii = ["--radius-none", "--radius-sm", "--radius-md"];
 
-function ContextDemo({ context }: { context: "dark" | "light" }) {
-  const name = context === "dark" ? "oscuro" : "claro";
-  const id = `contexto-${context}`;
-  // Variante blanca sobre fondo oscuro y negra sobre fondo claro.
-  const logoVariant = context === "dark" ? "blanco" : "negro";
+// Un solo contexto, oscuro (docs/05-design-system.md, sección 3).
+function ContextDemo() {
+  const id = "contexto-oscuro";
+  const logoVariant = "blanco";
 
   return (
-    <Section context={context} aria-labelledby={id}>
+    <Section aria-labelledby={id}>
       <Container grid className={styles.rows}>
         <SectionHeading
           id={id}
-          title={`Contexto ${name}`}
-          intro="Los componentes son los mismos en ambos contextos; solo cambian las variables semánticas."
+          title="Contexto oscuro"
+          intro="Los componentes usan solo variables semánticas."
           className={styles.full}
         />
 
@@ -214,7 +212,7 @@ export default function DesignSystemPage() {
 
   return (
     <main>
-      <Section context="dark" aria-labelledby="sistema-de-diseno">
+      <Section aria-labelledby="sistema-de-diseno">
         <Container grid className={styles.rows}>
           <header className={`${styles.full} ${styles.lead}`}>
             <p className={styles.label}>Vista temporal · solo desarrollo</p>
@@ -245,8 +243,7 @@ export default function DesignSystemPage() {
         </Container>
       </Section>
 
-      <ContextDemo context="dark" />
-      <ContextDemo context="light" />
+      <ContextDemo />
     </main>
   );
 }

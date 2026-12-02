@@ -105,18 +105,11 @@
 }
 
 /*
- * Contextos cromáticos del tema híbrido. Cada sección declara
- * data-context="dark" o data-context="light"; el documento usa el
- * contexto oscuro por defecto.
- *
- * Los temas claro y oscuro se añadirán con un atributo data-theme en
- * <html> que reasigne estos mismos valores a cada contexto. El tema
- * híbrido no requiere atributo.
+ * Colores semánticos. Toda la web usa un solo contexto, oscuro, sobre
+ * Jump Midnight (docs/05-design-system.md, sección 3).
  */
-:root,
-[data-context="dark"] {
+:root {
   --color-bg: var(--jump-midnight);
-  --color-surface: var(--jump-black);
   --color-text: var(--jump-white);
   --color-text-muted: color-mix(in srgb, var(--jump-white) 72%, transparent);
   --color-accent: var(--jump-green);
@@ -125,19 +118,4 @@
   --color-border: color-mix(in srgb, var(--jump-white) 16%, transparent);
   --color-grid: color-mix(in srgb, var(--jump-white) 8%, transparent);
   --color-focus: var(--jump-green);
-}
-
-[data-context="light"] {
-  --color-bg: var(--jump-white);
-  /* Pendiente de definición: la paleta no incluye un gris claro. */
-  --color-surface: var(--jump-white);
-  --color-text: var(--jump-midnight);
-  --color-text-muted: color-mix(in srgb, var(--jump-midnight) 72%, transparent);
-  /* Verde solo como relleno: no alcanza 3:1 sobre blanco. */
-  --color-accent: var(--jump-green);
-  --color-accent-border: var(--jump-midnight);
-  --color-on-accent: var(--jump-midnight);
-  --color-border: color-mix(in srgb, var(--jump-midnight) 16%, transparent);
-  --color-grid: color-mix(in srgb, var(--jump-midnight) 8%, transparent);
-  --color-focus: var(--jump-midnight);
 }

@@ -76,7 +76,7 @@ function Components() {
 
 export default function Hardware() {
   return (
-    <Section context="light" id="hardware" aria-labelledby="hardware-titulo">
+    <Section id="hardware" aria-labelledby="hardware-titulo">
       <Container grid className={styles.layout}>
         <SectionHeading
           id="hardware-titulo"
