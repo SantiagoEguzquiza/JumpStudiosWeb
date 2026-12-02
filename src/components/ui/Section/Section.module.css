@@ -3,3 +3,9 @@
   color: var(--color-text);
   background-color: var(--color-bg);
 }
+
+/* Todas las secciones comparten el fondo Midnight: un borde fino las
+   separa (docs/05-design-system.md, sección 5.2). */
+.section + .section {
+  border-block-start: var(--border-width) solid var(--color-border);
+}

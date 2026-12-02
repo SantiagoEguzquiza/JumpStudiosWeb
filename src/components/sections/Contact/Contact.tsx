@@ -35,7 +35,7 @@ function Convergence() {
 
 export default function Contact() {
   return (
-    <Section context="dark" id="contacto" aria-labelledby="contacto-titulo">
+    <Section id="contacto" aria-labelledby="contacto-titulo">
       <Container grid className={styles.layout}>
         <div className={styles.content} data-reveal>
           <h2 id="contacto-titulo" className={styles.title}>

@@ -166,7 +166,9 @@ design/review/visual-audit.md (bff819d).
 - Numeración aceptada: docs/07-art-direction.md y
   docs/08-structure.md.
 - Las proporciones cromáticas del manual son orientativas.
-  Se mantiene el tema híbrido.
+  Se mantiene el tema híbrido. Sustituido el 02/12/2026 por un
+  solo contexto oscuro sobre Midnight
+  (docs/05-design-system.md, sección 3).
 - En fondos blancos, textos y enlaces en Midnight. Controles e
   indicadores de foco con contraste adecuado.
 - Nombres oficiales de los proyectos: Wis Barbers y

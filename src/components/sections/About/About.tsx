@@ -6,7 +6,7 @@ import styles from "./About.module.css";
 
 export default function About() {
   return (
-    <Section context="light" id="nosotros" aria-labelledby="nosotros-titulo">
+    <Section id="nosotros" aria-labelledby="nosotros-titulo">
       <Container grid className={styles.layout}>
         <SectionHeading
           id="nosotros-titulo"

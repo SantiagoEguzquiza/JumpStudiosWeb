@@ -30,12 +30,7 @@ const LINES = TITLE.map((line, index) => {
 
 export default function Hero() {
   return (
-    <Section
-      context="dark"
-      id="inicio"
-      aria-labelledby="hero-titulo"
-      className={styles.hero}
-    >
+    <Section id="inicio" aria-labelledby="hero-titulo" className={styles.hero}>
       {/* La ilustración encabeza el Hero. Va primero también en el DOM:
           el orden visual coincide con el del marcado, y como está oculta a
           lectores de pantalla y no tiene elementos enfocables, la lectura

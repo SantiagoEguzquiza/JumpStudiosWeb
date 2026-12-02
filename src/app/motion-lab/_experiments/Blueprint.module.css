@@ -95,7 +95,7 @@
 }
 
 .plate {
-  fill: var(--color-surface);
+  fill: var(--color-bg);
 }
 
 .minor {

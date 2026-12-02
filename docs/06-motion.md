@@ -864,5 +864,9 @@ Hero/HeroFlow.*).
   de pantalla y movimiento reducido sin cambios (sección
   12.1). Como la sección queda bajo el pliegue, la animación
   empieza al tener el 40 % del diagrama en pantalla.
+- Etapas pendientes de la leyenda al 80 % de opacidad, antes
+  55 % (02/12/2026): con 55 % el índice verde quedaba en
+  2,91:1 sobre Midnight y no cumplía WCAG AA para texto de
+  12 px; con 80 % llega a 4,71:1 (texto blanco 10,72:1).
 - Pendiente: repetir las mediciones de la sección 12.4 en la
   nueva posición.
